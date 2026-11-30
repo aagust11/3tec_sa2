@@ -14,3 +14,6 @@
 .formula-form .feedback[data-correct="true"] { color: #2f6241; font-weight: bold; }
 .notebook-entry pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 details + details { margin-top: 12px; }
+.trial-snapshot { margin: .65rem 0 0; padding: .5rem .75rem; }
+.trial-snapshot figure { margin: .75rem 0 0; }
+.trial-snapshot figcaption { color: var(--muted); }

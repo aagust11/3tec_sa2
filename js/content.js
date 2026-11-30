@@ -148,3 +148,44 @@ export const solutions = [
     steps: ['En una volta la mà recorre 2π · 40 mm ≈ 251,33 mm.', 'F = (300 N · 2 mm) / (2π · 40 mm) ≈ 2,39 N.', 'Per avançar 12 mm calen 12 mm / (2 mm per volta) = 6 voltes.']
   }
 ];
+
+// Each comparison changes one control relative to the indicated reference.
+export const investigations = {
+  palanca: [
+    ['A', 'Referència', {}], ['B', 'Duplica el braç de la força', {a:60}],
+    ['C', 'Triplica el braç de la força', {a:90}], ['D', 'Duplica el braç de la càrrega', {b:60}],
+    ['E', 'Redueix la càrrega a la meitat', {R:60}]
+  ],
+  politja: [
+    ['A', 'Fixa a 1 m', {}], ['B', 'Mòbil a 1 m', {k:2}],
+    ['C', 'Mòbil a 2 m · compara amb B', {k:2,h:2}],
+    ['D', 'Mòbil amb més càrrega · compara amb B', {k:2,R:180}]
+  ],
+  polispast: [
+    ['A', 'Una politja mòbil', {}], ['B', 'Dues politges mòbils', {n:2}],
+    ['C', 'Tres politges mòbils', {n:3}],
+    ['D', 'Dues politges amb més càrrega · compara amb B', {n:2,R:360}],
+    ['E', 'Dues politges a més alçada · compara amb B', {n:2,h:3}]
+  ],
+  torn: [
+    ['A', 'Referència', {}], ['B', 'Allarga la maneta', {L:30}], ['C', 'Duplica la maneta', {L:40}],
+    ['D', 'Duplica el radi del tambor', {r:20}], ['E', 'Augmenta la càrrega', {R:180}]
+  ],
+  rampa: [
+    ['A', 'Rampa de referència', {}], ['B', 'Rampa de 3 m', {L:3}], ['C', 'Rampa de 6 m', {L:6}],
+    ['D', 'Augmenta l’alçada de la rampa', {h:1.5}], ['E', 'Augmenta la càrrega', {R:240}]
+  ],
+  cargol: [
+    ['A', 'Pas de referència', {}], ['B', 'Redueix el pas a la meitat', {p:1}], ['C', 'Duplica el pas', {p:4}],
+    ['D', 'Duplica el braç de la maneta', {r:80}], ['E', 'Augmenta la càrrega axial', {R:600}]
+  ]
+};
+
+export const comparisons = {
+  palanca: 'Compara A amb D i amb E. Duplica primer dR i després redueix R a la meitat. Com es reflecteix cada canvi en el resultat?',
+  politja: 'Compara B amb D a la mateixa alçada. Explica per què canvia la força i la longitud de corda es manté.',
+  polispast: 'Compara B amb D i amb E. Quin canvi afecta la força de tracció? Quin afecta la llargada de corda estirada?',
+  torn: 'Compara A amb D i amb E. Quin canvi afecta tant la força com la corda recollida per volta? Què faries si volguessis recollir més corda per volta sense augmentar la força?',
+  rampa: 'Compara A amb D i amb E. Explica com canvien la força i el treball ideal quan s’incrementen l’alçada o la càrrega.',
+  cargol: 'Compara A amb D i amb E. Quin canvi redueix la força sense alterar el nombre de voltes? Justifica-ho amb les dades.'
+};

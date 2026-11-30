@@ -1,5 +1,6 @@
-import { labs, sessions, exercises, solutions, momentor, rube } from './content.js';
+import { labs, sessions, exercises, solutions, investigations, comparisons, momentor, rube } from './content.js';
 import { diagram } from './diagrams.js';
+import { captureTrial, trialFigure } from './snapshot.js';
 
 const main = document.querySelector('#main');
 const storageKey = '3tec-sa2-quadern-v1';
@@ -12,6 +13,7 @@ try {
 } catch {
   warning.hidden = false;
 }
+state.trials ??= {};
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
@@ -43,7 +45,7 @@ function cards() {
 
 function home() {
   return `<section class="hero"><div class="hero-copy"><p class="eyebrow">Situació d’aprenentatge 02</p><h1>Moure més<br><em>amb menys força.</em></h1><p>Com pujaries una càrrega que pesa més del que pots aixecar directament? Prova sis màquines simples i defensa la teva tria amb dades.</p>${btn('#previ','Comença l’itinerari')}</div><div class="blueprint">${diagram('palanca',{a:70,b:30})}</div></section>
-    <div class="intro-strip"><div><span class="intro-icon">◇</span><div><b>Prediu</b><small>Què passarà si canvies una variable?</small></div></div><div><span class="intro-icon">▤</span><div><b>Mesura</b><small>Compara tres proves en cada laboratori.</small></div></div><div><span class="intro-icon">✎</span><div><b>Explica</b><small>Justifica les decisions al quadern.</small></div></div></div>
+    <div class="intro-strip"><div><span class="intro-icon">◇</span><div><b>Prediu</b><small>Què passarà si canvies una variable?</small></div></div><div><span class="intro-icon">▤</span><div><b>Mesura</b><small>Canvia un control cada vegada.</small></div></div><div><span class="intro-icon">✎</span><div><b>Explica</b><small>Justifica les decisions al quadern.</small></div></div></div>
     <div class="section-heading"><div><h2>El teu itinerari</h2><p>Obre un laboratori o segueix les sessions de classe.</p></div><a href="#sessions">Veure les sessions →</a></div>${cards()}
     <section class="lab-banner"><div><h3>De la prova al prototip</h3><p>Aplica el que has descobert a una màquina en cadena.</p></div>${btn('#repte','Obre el repte final')}</section>`;
 }
@@ -86,39 +88,96 @@ function labPage(lab) {
   return head('Laboratori guiat',lab.title,lab.question) +
     `<nav class="lab-tabs" aria-label="Tria un laboratori">${labs.map(l => `<a class="btn secondary small"${lab.id === l.id ? ' aria-current="page"' : ''} href="#lab/${l.id}">${l.title}</a>`).join('')}</nav>` +
     box('read','Prepara la prova','Què estem modelitzant?',`<p>${lab.idea}</p><p><strong>${lab.formula}</strong></p><p>Model ideal en equilibri o a velocitat constant, amb fregament nul i sense comptar el pes dels components.</p>`) +
-    box('experiment','1 · Prediu','Abans de tocar els controls',`<p>${lab.fixed}</p>${note(lab.id+'-pred','Com creus que canviaran els resultats? Justifica-ho.')}`) +
-    `<section class="lab-grid"><div class="lab-visual"><figure><div id="lab-diagram"></div><figcaption>Esquema del muntatge. Les proporcions són orientatives.</figcaption></figure></div><form id="simulation" class="lab-controls"><h2>Simulador</h2>${lab.controls.map(control).join('')}<div class="lab-result"><output id="lab-result" aria-live="polite"></output></div></form></section>` +
-    box('experiment','2 · Mesura','Registra tres proves',`<p>Configura els controls, anota el resultat i compara’l amb el que has calculat. Pots copiar la lectura del simulador quan hagis configurat cada cas.</p><div class="table-wrap"><table class="experiment-record"><thead><tr><th scope="col">Configuració</th><th scope="col">Lectura del simulador</th><th scope="col">Acció</th></tr></thead><tbody>${lab.trials.map((trial,i) => `<tr><th scope="row"><label for="trial-${i}">${trial}</label></th><td><input id="trial-${i}" data-reading="${lab.id}-${i}" value="${esc(state.readings[lab.id+'-'+i])}"></td><td><button type="button" class="btn secondary small" data-record="${i}" aria-label="Copia la lectura a ${trial}">Copia la lectura</button></td></tr>`).join('')}</tbody></table></div>`) +
-    box('practice','3 · Explica','Què demostren les dades?',`<p>${lab.reflect}</p>${note(lab.id+'-ref','Respon amb un càlcul amb unitats i una comparació entre dues proves.')}<details><summary>Comprova les observacions</summary><p>${lab.check}</p></details><label class="check-label"><input type="checkbox" data-done="${lab.id}" ${state.done[lab.id] ? 'checked' : ''}> He revisat les mesures i la conclusió.</label>`) +
+    box('experiment','1 · Prediu','Abans de tocar els controls',`<p>${lab.fixed} Comença amb les proves A, B i C. Després prova què passa quan canvies els altres controls.</p>${note(lab.id+'-pred','Què passarà en cada comparació? Justifica la teva predicció.')}`) +
+    box('practice','2 · Experimenta','Prepara i compara les proves',`<p>Prepara una configuració amb els botons o ajusta els controls a mà. Calcula què hauries d’obtenir i compara-ho amb la lectura del model.</p><div class="table-wrap"><table><thead><tr><th scope="col">Prova</th><th scope="col">Controls del muntatge</th><th scope="col">Acció</th></tr></thead><tbody>${investigations[lab.id].map(([letter,title,changes],i) => `<tr><th scope="row">${letter} · ${title}</th><td>${conditions(lab, {...defaults(lab), ...changes})}</td><td><button type="button" class="btn secondary small" data-prepare="${i}">Prepara ${letter}</button></td></tr>`).join('')}</tbody></table></div>`) +
+    `<section class="lab-grid"><div class="lab-visual"><figure><div id="lab-diagram"></div><figcaption>Esquema del muntatge. Les proporcions són orientatives.</figcaption></figure></div><form id="simulation" class="lab-controls"><h2 id="simulator-title" tabindex="-1">Simulador</h2><p id="current-trial"></p>${lab.controls.map(control).join('')}<div class="lab-result"><output id="lab-result" aria-live="polite"></output></div><div class="toolbar"><button type="button" class="btn" id="record-trial">Registra aquesta prova +</button><button type="reset" class="btn secondary">Restaura els controls</button></div></form></section>` +
+    box('experiment','3 · Registra','Compara les lectures desades',`<p>Cada registre desa tots els controls, els resultats i una imatge fixa de l’esquema. També pots registrar una configuració pròpia. Les proves queden disponibles al quadern.</p><p class="save-status" id="trial-status" role="status"></p><div id="trials"></div>${legacyReadings(lab).length ? `<details><summary>Lectures de la versió anterior</summary><ul>${legacyReadings(lab).map(row => `<li>${esc(row)}</li>`).join('')}</ul></details>` : ''}`) +
+    box('practice','4 · Explica','Què demostren les dades?',`<p>${lab.reflect}</p><p>${comparisons[lab.id]}</p>${note(lab.id+'-ref','Respon amb un càlcul amb unitats i una comparació entre dues proves.')}<details><summary>Comprova les observacions</summary><p>${lab.check}</p></details><label class="check-label"><input type="checkbox" data-done="${lab.id}" ${state.done[lab.id] ? 'checked' : ''}> He revisat les mesures i la conclusió.</label>`) +
     (lab.extension ? box('example','Amplia','Reprodueix una prova a Momentor',`<p>${lab.extension}</p>${external(momentor,'Obre Momentor')}`) : '') +
     `<div class="toolbar">${next ? btn('#lab/'+next.id,'Següent · '+next.title) : btn('#formules','Practica les fórmules')}</div>`;
 }
 
+function defaults(lab) {
+  return Object.fromEntries(lab.controls.map(([id,,min,max,,value]) => [id, Array.isArray(min) ? max : value]));
+}
+
+function conditions(lab, data) {
+  return lab.controls.map(([id,label,min,,,,unit]) => {
+    const value = Array.isArray(min) ? min.find(([v]) => Number(v) === data[id])[1] : `${nf.format(data[id])}${unit ? ' '+unit : ''}`;
+    return `${label}: ${value}`;
+  }).join(' · ');
+}
+
+function legacyReadings(lab) {
+  return lab.trials.flatMap((label,i) => {
+    const value = state.readings[lab.id+'-'+i];
+    return value?.trim() ? [`${label} → ${value}`] : [];
+  });
+}
+
+function trialTable(lab, removable = false) {
+  const trials = state.trials[lab.id] || [];
+  if (!trials.length) return '<p class="empty">Encara no has registrat cap prova amb el simulador.</p>';
+  return `<div class="table-wrap"><table><thead><tr><th scope="col">Prova</th><th scope="col">Condicions</th><th scope="col">Resultat del model</th>${removable ? '<th scope="col">Acció</th>' : ''}</tr></thead><tbody>${trials.map((trial,i) => `<tr><th scope="row">${i+1} · ${esc(trial.label)}</th><td>${esc(trial.controls)}</td><td>${esc(trial.result)}${trialFigure(trial.image,i+1,esc)}</td>${removable ? `<td><button type="button" class="btn secondary small" data-remove="${i}" aria-label="Elimina la prova ${i+1}">Elimina</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+}
+
 function bindLab(lab) {
   const form = document.querySelector('#simulation');
+  const group = document.querySelector('#trials');
+  const status = document.querySelector('#trial-status');
+  const trials = state.trials[lab.id] ??= [];
+  const title = document.querySelector('#current-trial');
+  const presets = investigations[lab.id].map(([letter,name,changes]) => ({
+    label: `${letter} · ${name}`, values: {...defaults(lab), ...changes}
+  }));
+  const readControls = () => Object.fromEntries([...new FormData(form)].map(([k,v]) => [k,Number(v)]));
+  let current;
   form.addEventListener('submit', e => e.preventDefault());
-  let reading;
-  const update = () => {
-    const data = Object.fromEntries([...new FormData(form)].map(([k,v]) => [k,Number(v)]));
+
+  function update() {
+    const data = readControls();
+    const preset = presets.find(({values}) => Object.keys(data).every(key => data[key] === values[key]));
+    title.textContent = preset?.label || 'Configuració pròpia';
     for (const [id,,,,,,unit] of lab.controls) {
       const label = form.querySelector(`[data-value="${id}"]`);
       if (label) label.textContent = `${nf.format(data[id])} ${unit}`;
     }
     document.querySelector('#lab-diagram').innerHTML = diagram(lab.id, data);
     const force = `${nf.format(lab.calculate(data))} N`;
-    const extras = lab.extra?.(data);
-    const second = extras ? `${nf.format(extras[1])} ${extras[2]}` : '';
-    reading = second ? `${force} · ${second}` : force;
-    document.querySelector('#lab-result').innerHTML = `${lab.result} <strong>${force}</strong>${extras ? `<br>${extras[0]} <strong>${second}</strong>` : ''}`;
-  };
+    const extra = lab.extra?.(data);
+    const second = extra ? `${nf.format(extra[1])} ${extra[2]}` : '';
+    const result = `${lab.result}: ${force}${extra ? ` · ${extra[0]}: ${second}` : ''}`;
+    current = {label:title.textContent, controls:conditions(lab,data), result};
+    document.querySelector('#lab-result').innerHTML = `${lab.result} <strong>${force}</strong>${extra ? `<br>${extra[0]} <strong>${second}</strong>` : ''}`;
+  }
+
   form.addEventListener('input', update);
-  update();
-  main.querySelectorAll('[data-record]').forEach(button => button.addEventListener('click', () => {
-    const input = document.querySelector('#trial-'+button.dataset.record);
-    input.value = reading;
-    input.dispatchEvent(new Event('input', {bubbles:true}));
-    input.focus();
+  form.addEventListener('reset', () => requestAnimationFrame(update));
+  main.querySelectorAll('[data-prepare]').forEach(button => button.addEventListener('click', () => {
+    for (const [key,value] of Object.entries(presets[button.dataset.prepare].values)) {
+      form.elements.namedItem(key).value = value;
+    }
+    update();
+    document.querySelector('#simulator-title').focus();
   }));
+  const record = document.querySelector('#record-trial');
+  record.addEventListener('click', () => {
+    trials.push({...current, image:captureTrial(main)});
+    save();
+    group.innerHTML = trialTable(lab,true);
+    status.textContent = `Prova ${trials.length} registrada al quadern.`;
+  });
+  group.addEventListener('click', ({target}) => {
+    const remove = target.closest('[data-remove]');
+    if (!remove) return;
+    trials.splice(Number(remove.dataset.remove),1);
+    save();
+    group.innerHTML = trialTable(lab,true);
+    status.textContent = 'Prova eliminada.';
+    (group.querySelector('[data-remove]') || record).focus();
+  });
+  update();
+  group.innerHTML = trialTable(lab,true);
 }
 
 function formulas() {
@@ -146,10 +205,10 @@ function notebookEntries() {
   return [
     ['Idees inicials',state.notes.previ],
     ...labs.map(lab => {
-      const rows = lab.trials.map((trial,i) => {
-        const reading = state.readings[lab.id+'-'+i];
-        return reading?.trim() ? `${trial} → ${reading}` : '';
-      }).filter(Boolean);
+      const rows = [
+        ...legacyReadings(lab),
+        ...(state.trials[lab.id] || []).map((t,i) => `${i+1}. ${t.label}\n${t.controls}\n${t.result}`)
+      ];
       const prediction = state.notes[lab.id+'-pred'];
       const reflection = state.notes[lab.id+'-ref'];
       const lines = [prediction?.trim() && `Predicció\n${prediction}`, ...rows, reflection?.trim() && `Conclusió\n${reflection}`];
@@ -163,11 +222,12 @@ function notebook() {
   const entries = notebookEntries();
   return head('Evidències','El meu quadern','El quadern recull les teves prediccions, lectures i conclusions. En un ordinador compartit, descarrega una còpia abans de marxar.') +
     box('experiment','Reflexió individual','Què has après i què provaries ara?', `<p>Recupera la teva predicció inicial. Quina dada concreta et va fer canviar o confirmar la idea? Si haguessis de moure una càrrega real, quin límit tindries en compte i què voldries mesurar?</p>${note('final','Escriu la reflexió final.')}<div class="toolbar"><button id="download" class="btn" type="button">Descarrega el quadern (.txt)</button></div>`) +
+    labs.filter(lab => state.trials[lab.id]?.length).map(lab => `<section class="notebook-entry"><h2>${lab.title} · Captures</h2>${trialTable(lab)}</section>`).join('') +
     (entries.length ? entries.map(([title,value]) => `<section class="notebook-entry"><h2>${title}</h2><pre>${esc(value)}</pre></section>`).join('') : '<p class="empty">Les evidències apareixeran aquí quan completis les primeres proves o escriguis una reflexió.</p>');
 }
 
 const pages = {inici:home,previ:previous,sessions:sessionPage,aprendre:learn,
-  laboratori: () => head('Experimentació','Laboratoris','Canvia una variable, registra tres proves i justifica què has observat.')+cards(),
+  laboratori: () => head('Experimentació','Laboratoris','Canvia una variable, registra les proves i justifica què has observat.')+cards(),
   formules:formulas,repte:challenge,quadern:notebook};
 
 function render() {
@@ -185,9 +245,8 @@ function render() {
 }
 
 main.addEventListener('input', ({target}) => {
-  const {note,reading,practice,done} = target.dataset;
+  const {note,practice,done} = target.dataset;
   if (note) state.notes[note] = target.value;
-  else if (reading) state.readings[reading] = target.value;
   else if (practice) {
     state.practice[practice] = target.value;
     target.removeAttribute('aria-invalid');
