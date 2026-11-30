@@ -5,38 +5,38 @@ const problem = (scenario,data,formula,steps,meaning) => ({scenario,data,formula
 export const compound = problem(
   'Una caixa de 240 N puja per una rampa de 4 m fins a una alçada d’1 m. Un polispast ideal de quatre trams estira la caixa en la direcció de la rampa. Quina força aplica la persona i quanta corda estira?',
   'R = 240 N, L = 4 m, h = 1 m, k = 4. Busquem la força de la persona F i la longitud de corda d.',
-  'A la rampa, Fᵣ = R·h/L. Al polispast, F = Fᵣ/k i d = k·L.',
-  ['Fᵣ = 240 N · 1 m / 4 m = 60 N.', 'El polispast ha de transmetre aquests 60 N al llarg de la rampa. F = 60 N / 4 = 15 N.', 'd = 4 · 4 m = 16 m.'],
+  'A la rampa, F<sub>r</sub> = R·h/L. Al polispast, F = F<sub>r</sub>/k i d = k·L.',
+  ['F<sub>r</sub> = 240 N · 1 m / 4 m = 60 N.', 'El polispast ha de transmetre aquests 60 N al llarg de la rampa. F = 60 N / 4 = 15 N.', 'd = 4 · 4 m = 16 m.'],
   'El treball ideal es conserva: 15 N · 16 m = 240 J, igual que 240 N · 1 m.'
 );
 
-export const compoundSketch = '<ol class="sequence-sketch" aria-label="Esquema de les dues etapes"><li>Persona · F</li><li>Polispast · 4 trams</li><li>Tracció paral·lela a la rampa · Fᵣ</li><li>Caixa · puja 1 m</li></ol>';
+export const compoundSketch = '<ol class="sequence-sketch" aria-label="Esquema de les dues etapes"><li>Persona · F</li><li>Polispast · 4 trams</li><li>Tracció paral·lela a la rampa · F<sub>r</sub></li><li>Caixa · puja 1 m</li></ol>';
 
 export const lessons = [
   {
     id:'energia', title:'Màquines i energia', object:'Una grua que eleva una caixa',
     sketch:()=>'<ol class="sequence-sketch"><li>Electricitat</li><li>Motor i transmissió</li><li>Caixa que puja + energia dissipada</li></ol>',
     theory:'El bastidor suporta el conjunt, el motor transforma energia en moviment, els mecanismes el transmeten i els controls regulen la màquina. A la grua l’energia elèctrica es transforma en moviment i augmenta l’energia potencial de la caixa. Una pila transforma energia química en elèctrica, una placa fotovoltaica transforma llum en electricitat i un altaveu transforma electricitat en so.',
-    key:'El pes és R = m·g (g ≈ 9,81 N/kg). Si la força va en la direcció del moviment, W = F·d, en joules. La potència mitjana és P = W/t, en watts. El rendiment és η = 100·Wútil/Wconsumit, o el quocient de potències mitjanes del mateix interval. Abans de substituir, converteix kg, m i s segons correspongui.',
+    key:'El pes és R = m·g (g ≈ 9,81 N/kg). Si la força va en la direcció del moviment, W = F·d, en joules. La potència mitjana és P = W/t, en watts. El rendiment és η = 100·W<sub>útil</sub>/W<sub>consumit</sub>, o el quocient de potències mitjanes del mateix interval. Abans de substituir, converteix kg, m i s segons correspongui.',
     check:['Si aixeques la mateixa caixa a la mateixa alçada en la meitat de temps, què canvia?', 'El treball útil es manté i la potència útil mitjana es duplica.'],
     lab:'#lab/politja',
     problems:[
-      problem('Una grua eleva una caixa de 300 N a 2 m en 15 s. Consumeix 50 W de mitjana. Calcula el treball útil, la potència útil i el rendiment.', 'R = 300 N, h = 2 m, t = 15 s i Pconsumida = 50 W. Busquem Wútil, Pútil i η.', 'Wútil = R·h, Pútil = Wútil/t i η = 100·Pútil/Pconsumida.', ['Wútil = 300 N · 2 m = 600 J.', 'Pútil = 600 J / 15 s = 40 W.', 'η = 100 · 40 W / 50 W = 80%.'], 'De cada 100 J consumits, 80 J eleven la caixa. La diferència de potències és 10 W.'),
-      problem('Un elevador fa 480 J de treball útil amb una potència útil de 40 W. Quant triga?', 'Wútil = 480 J, Pútil = 40 W. Busquem t.', 'Pútil = Wútil/t → t = Wútil/Pútil.', ['t = 480 J / 40 W = 12 s.'], 'Cada segon aporta 40 J útils, de manera que necessita 12 s.'),
-      problem('Un cabrestant consumeix 900 J mentre eleva una càrrega de 120 N una alçada de 6 m. Quina part percentual de l’energia consumida aprofita?', 'Wconsumit = 900 J, R = 120 N i h = 6 m. Busquem η.', 'Wútil = R·h i η = 100·Wútil/Wconsumit.', ['Wútil = 120 N · 6 m = 720 J.', 'η = 100 · 720 J / 900 J = 80%.'], 'Els 180 J restants es dissipen o van a altres formes d’energia que no eleven la càrrega.')
+      problem('Una grua eleva una caixa de 300 N a 2 m en 15 s. Consumeix 50 W de mitjana. Calcula el treball útil, la potència útil i el rendiment.', 'R = 300 N, h = 2 m, t = 15 s i P<sub>consumida</sub> = 50 W. Busquem W<sub>útil</sub>, P<sub>útil</sub> i η.', 'W<sub>útil</sub> = R·h, P<sub>útil</sub> = W<sub>útil</sub>/t i η = 100·P<sub>útil</sub>/P<sub>consumida</sub>.', ['W<sub>útil</sub> = 300 N · 2 m = 600 J.', 'P<sub>útil</sub> = 600 J / 15 s = 40 W.', 'η = 100 · 40 W / 50 W = 80%.'], 'De cada 100 J consumits, 80 J eleven la caixa. La diferència de potències és 10 W.'),
+      problem('Un elevador fa 480 J de treball útil amb una potència útil de 40 W. Quant triga?', 'W<sub>útil</sub> = 480 J, P<sub>útil</sub> = 40 W. Busquem t.', 'P<sub>útil</sub> = W<sub>útil</sub>/t → t = W<sub>útil</sub>/P<sub>útil</sub>.', ['t = 480 J / 40 W = 12 s.'], 'Cada segon aporta 40 J útils, de manera que necessita 12 s.'),
+      problem('Un cabrestant consumeix 900 J mentre eleva una càrrega de 120 N una alçada de 6 m. Quina part percentual de l’energia consumida aprofita?', 'W<sub>consumit</sub> = 900 J, R = 120 N i h = 6 m. Busquem η.', 'W<sub>útil</sub> = R·h i η = 100·W<sub>útil</sub>/W<sub>consumit</sub>.', ['W<sub>útil</sub> = 120 N · 6 m = 720 J.', 'η = 100 · 720 J / 900 J = 80%.'], 'Els 180 J restants es dissipen o van a altres formes d’energia que no eleven la càrrega.')
     ]
   },
   {
     id:'palanca', title:'Palanca', object:'Unes tisores, un carretó i unes pinces',
     sketch:()=>leverGenre(1),
     theory:'Una barra gira al voltant d’un fulcre. A les tisores, el fulcre és entre la força i la càrrega (primer gènere). Al carretó, la càrrega és entre l’eix de la roda i les mans (segon). A les pinces de depilar, la mà aplica la força entre la unió i la punta (tercer).',
-    key:'En equilibri, F·dF = R·dR. Si les forces són perpendiculars a la barra, els braços es mesuren al llarg de la barra des del fulcre. L’avantatge mecànic i = R/F. Una palanca de tercer gènere pot donar més recorregut a la punta a canvi d’aplicar més força.',
+    key:'En equilibri, F·d<sub>F</sub> = R·d<sub>R</sub>. Si les forces són perpendiculars a la barra, els braços es mesuren al llarg de la barra des del fulcre. L’avantatge mecànic i = R/F. Una palanca de tercer gènere pot donar més recorregut a la punta a canvi d’aplicar més força.',
     check:['Què queda al mig en un carretó?', 'La càrrega. L’eix de la roda és el fulcre.'],
     lab:'#lab/palanca',
     problems:[
-      problem('En una palanca de primer gènere hi ha 120 N a 20 cm del fulcre. A l’altre costat, a 60 cm, quina força equilibra la càrrega?', 'R = 120 N, dR = 20 cm i dF = 60 cm. Busquem F.', 'F·dF = R·dR → F = R·dR/dF.', ['Fem servir cm en tots dos braços.', 'F = 120 N · 20 cm / 60 cm = 40 N.'], 'El braç de la mà és triple i la força és una tercera part de la càrrega.'),
-      problem('Un carretó porta una càrrega de 180 N a 25 cm de l’eix. On hauries d’aplicar 60 N per equilibrar-lo?', 'R = 180 N, dR = 25 cm i F = 60 N. Busquem dF.', 'F·dF = R·dR → dF = R·dR/F.', ['dF = 180 N · 25 cm / 60 N = 75 cm.'], 'El braç de la mà ha de ser tres vegades més llarg que el de la càrrega.'),
-      problem('En unes pinces, la mà pressiona a 3 cm de la unió. La punta és a 9 cm i el material hi oposa 8 N. Quina força ha de fer la mà?', 'R = 8 N, dR = 9 cm i dF = 3 cm. Busquem F.', 'F = R·dR/dF.', ['F = 8 N · 9 cm / 3 cm = 24 N.'], 'La mà aplica més força que la resistència, mentre que la punta té més recorregut.')
+      problem('En una palanca de primer gènere hi ha 120 N a 20 cm del fulcre. A l’altre costat, a 60 cm, quina força equilibra la càrrega?', 'R = 120 N, d<sub>R</sub> = 20 cm i d<sub>F</sub> = 60 cm. Busquem F.', 'F·d<sub>F</sub> = R·d<sub>R</sub> → F = R·d<sub>R</sub>/d<sub>F</sub>.', ['Fem servir cm en tots dos braços.', 'F = 120 N · 20 cm / 60 cm = 40 N.'], 'El braç de la mà és triple i la força és una tercera part de la càrrega.'),
+      problem('Un carretó porta una càrrega de 180 N a 25 cm de l’eix. On hauries d’aplicar 60 N per equilibrar-lo?', 'R = 180 N, d<sub>R</sub> = 25 cm i F = 60 N. Busquem d<sub>F</sub>.', 'F·d<sub>F</sub> = R·d<sub>R</sub> → d<sub>F</sub> = R·d<sub>R</sub>/F.', ['d<sub>F</sub> = 180 N · 25 cm / 60 N = 75 cm.'], 'El braç de la mà ha de ser tres vegades més llarg que el de la càrrega.'),
+      problem('En unes pinces, la mà pressiona a 3 cm de la unió. La punta és a 9 cm i el material hi oposa 8 N. Quina força ha de fer la mà?', 'R = 8 N, d<sub>R</sub> = 9 cm i d<sub>F</sub> = 3 cm. Busquem F.', 'F = R·d<sub>R</sub>/d<sub>F</sub>.', ['F = 8 N · 9 cm / 3 cm = 24 N.'], 'La mà aplica més força que la resistència, mentre que la punta té més recorregut.')
     ]
   },
   {

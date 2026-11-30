@@ -10,7 +10,7 @@ export function diagram(id, data) {
     case 'palanca': {
       const x = 180 - data.a*1.2;
       const y = 180 + data.b*1.8;
-      drawing = `<path d="M158 162l22-50 22 50z" fill="#ead9c6"/><path d="M43 108H315" stroke-width="8"/>${arrow(x,65)}${line(y,109,y,133)}${load(y,133)}${label(180,188,'Fulcre')}${label((x+180)/2,55,'dF')}${label((y+180)/2,55,'dR')}${line(x,62,y,62)}`;
+      drawing = `<path d="M158 162l22-50 22 50z" fill="#ead9c6"/><path d="M43 108H315" stroke-width="8"/>${arrow(x,65)}${line(y,109,y,133)}${load(y,133)}${label(180,188,'Fulcre')}${label((x+180)/2,55,'d<tspan baseline-shift="sub" font-size="9">F</tspan>')}${label((y+180)/2,55,'d<tspan baseline-shift="sub" font-size="9">R</tspan>')}${line(x,62,y,62)}`;
       break;
     }
     case 'politja':

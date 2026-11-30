@@ -21,6 +21,7 @@ state.variants ??= {};
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 }[c]));
+const formatControlText = value => esc(value).replace(/\bd([FR])\b/g, 'd<sub>$1</sub>');
 const external = (url, label) => `<a class="btn secondary" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`;
 const btn = (href, title) => `<a class="btn" href="${href}">${title} →</a>`;
 const head = (kind, title, intro) => `<header class="page-head"><p class="eyebrow">${kind}</p><h1>${title}</h1><p>${intro}</p></header>`;
@@ -69,7 +70,7 @@ function formulaReference() {
     ['Pes','R = m · g','Mesura la massa en kg. A la Terra, g ≈ 9,81 N/kg.'],
     ['Treball','W = F · d','Quan la força és constant i paral·lela al moviment. F en N, d en m i W en J.'],
     ['Potència mitjana','P = W / t','Amb W en joules i t en segons, P es mesura en watts.'],
-    ['Rendiment','η = Wútil / Wconsumit · 100','També es pot calcular amb potències útil i consumida mesurades en el mateix interval.'],
+    ['Rendiment','η = W<sub>útil</sub> / W<sub>consumit</sub> · 100','També es pot calcular amb potències útil i consumida mesurades en el mateix interval.'],
     ['Avantatge mecànic','i = R / F','La relació entre la força resistent R i l’aplicada F és adimensional.']
   ];
   return head('Autoaprenentatge','Formulari de consulta','Fes servir la taula per decidir quina relació necessites en cada prova.') +
@@ -132,7 +133,7 @@ function compoundPage() {
   return head('Aplicació','Màquines compostes','Segueix el camí de la força i resol el muntatge etapa per etapa.') +
     box('example','Exemple resolt','Una rampa amb un polispast',`<p>${compound.scenario}</p>${worked(compound,compoundSketch)}`) +
     box('practice','Aplica-ho','Canvia el nombre de trams',`<p>Amb la mateixa caixa i rampa, què passa si el polispast té sis trams de suport?</p>${note('compostes','Calcula la força i la corda que cal estirar. Compara amb quatre trams.')}
-      <details><summary>Veure la solució</summary>${worked({data:'R = 240 N, h = 1 m, L = 4 m i k = 6. Busquem F i d.',formula:'Fᵣ = R·h/L, F = Fᵣ/k i d = k·L.',steps:['Fᵣ = 240 N · 1 m / 4 m = 60 N.','F = 60 N / 6 = 10 N i d = 6 · 4 m = 24 m.'],meaning:'Amb més trams, baixa la força i augmenta la corda. El treball ideal es manté en 240 J.'})}</details>`) + btn('#repte','Aplica-ho al repte final');
+      <details><summary>Veure la solució</summary>${worked({data:'R = 240 N, h = 1 m, L = 4 m i k = 6. Busquem F i d.',formula:'F<sub>r</sub> = R·h/L, F = F<sub>r</sub>/k i d = k·L.',steps:['F<sub>r</sub> = 240 N · 1 m / 4 m = 60 N.','F = 60 N / 6 = 10 N i d = 6 · 4 m = 24 m.'],meaning:'Amb més trams, baixa la força i augmenta la corda. El treball ideal es manté en 240 J.'})}</details>`) + btn('#repte','Aplica-ho al repte final');
 }
 
 function individual() {
@@ -147,7 +148,7 @@ function control([id,label,min,max,step,value,unit]) {
   if (Array.isArray(min)) {
     return `<label for="control-${id}">${label}</label><select id="control-${id}" name="${id}">${min.map(([v,t]) => `<option value="${v}"${Number(v) === max ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
   }
-  return `<label for="control-${id}">${label} · <span data-value="${id}">${nf.format(value)} ${unit}</span></label><input id="control-${id}" name="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}">`;
+  return `<label for="control-${id}">${formatControlText(label)} · <span data-value="${id}">${nf.format(value)} ${unit}</span></label><input id="control-${id}" name="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}">`;
 }
 
 function labComparison(lab) {
@@ -171,9 +172,9 @@ function labPage(lab) {
     `<nav class="lab-tabs" aria-label="Tria un laboratori">${labs.map(l => `<a class="btn secondary small"${lab.id === l.id ? ' aria-current="page"' : ''} href="#lab/${l.id}">${l.title}</a>`).join('')}</nav>` +
     box('read','Prepara la prova','Què estem modelitzant?',`<p>${lab.idea}</p><p><strong>${lab.formula}</strong></p><p>Model ideal en equilibri o a velocitat constant, amb fregament nul i sense comptar el pes dels components.</p>`) +
     box('experiment','1 · Prediu','Abans de tocar els controls',`<p>${lab.fixed} Comença amb les proves A, B i C. Després prova què passa quan canvies els altres controls.</p>${note(lab.id+'-pred','Què passarà en cada comparació? Justifica la teva predicció.')}`) +
-    box('practice','2 · Experimenta','Prepara i compara les proves',`<p>Prepara una configuració amb els botons o ajusta els controls a mà. Calcula què hauries d’obtenir i compara-ho amb la lectura del model.</p><div class="table-wrap"><table><thead><tr><th scope="col">Prova</th><th scope="col">Controls del muntatge</th><th scope="col">Acció</th></tr></thead><tbody>${investigations[lab.id].map(([letter,title,changes],i) => `<tr><th scope="row">${letter} · ${title}</th><td>${conditions(lab, {...defaults(lab), ...changes})}</td><td><button type="button" class="btn secondary small" data-prepare="${i}">Prepara ${letter}</button></td></tr>`).join('')}</tbody></table></div>`) +
+    box('practice','2 · Experimenta','Prepara i compara les proves',`<p>Prepara una configuració amb els botons o ajusta els controls a mà. Calcula què hauries d’obtenir i compara-ho amb la lectura del model.</p><div class="table-wrap"><table><thead><tr><th scope="col">Prova</th><th scope="col">Controls del muntatge</th><th scope="col">Acció</th></tr></thead><tbody>${investigations[lab.id].map(([letter,title,changes],i) => `<tr><th scope="row">${letter} · ${title}</th><td>${formatControlText(conditions(lab, {...defaults(lab), ...changes}))}</td><td><button type="button" class="btn secondary small" data-prepare="${i}">Prepara ${letter}</button></td></tr>`).join('')}</tbody></table></div>`) +
     `<section class="lab-grid"><div class="lab-visual"><figure><div id="lab-diagram"></div><figcaption>Esquema del muntatge. Les proporcions són orientatives.</figcaption></figure></div><form id="simulation" class="lab-controls"><h2 id="simulator-title" tabindex="-1">Simulador</h2><p id="current-trial"></p>${lab.id === 'politja' || lab.id === 'polispast' ? '<fieldset><legend>Assenyala els trams de suport</legend><p>Tria els trams d’esquerra a dreta que estiren de la càrrega o del bloc mòbil. Un desviament fix pot deixar un tram lliure que només canvia la direcció de tracció.</p><div id="rope-marks"></div><button class="btn small secondary" id="check-rope" type="button">Comprova els trams</button><p id="rope-feedback" role="status"></p></fieldset>' : ''}${lab.controls.map(control).join('')}<div class="lab-result"><output id="lab-result" aria-live="polite"></output></div><div class="toolbar"><button type="button" class="btn" id="record-trial">Registra aquesta prova +</button><button type="reset" class="btn secondary">Restaura els controls</button></div></form></section>` +
-    box('experiment','3 · Registra','Compara les lectures desades',`<p>Cada registre desa tots els controls, els resultats i una imatge fixa de l’esquema. També pots registrar una configuració pròpia. Les proves queden disponibles al quadern.</p><p class="save-status" id="trial-status" role="status"></p><div id="trials"></div>${legacyReadings(lab).length ? `<details><summary>Lectures de la versió anterior</summary><ul>${legacyReadings(lab).map(row => `<li>${esc(row)}</li>`).join('')}</ul></details>` : ''}`) +
+    box('experiment','3 · Registra','Compara les lectures desades',`<p>Cada registre desa tots els controls, els resultats i una imatge fixa de l’esquema. També pots registrar una configuració pròpia. Les proves queden disponibles al quadern.</p><p class="save-status" id="trial-status" role="status"></p><div id="trials"></div>${legacyReadings(lab).length ? `<details><summary>Lectures de la versió anterior</summary><ul>${legacyReadings(lab).map(row => `<li>${formatControlText(row)}</li>`).join('')}</ul></details>` : ''}`) +
     labComparison(lab) + (lab.id === 'palanca' ? leverComparison() + rulerActivity() : '') +
     box('practice','4 · Explica','Què demostren les dades?',`<p>${lab.reflect}</p><p>${comparisons[lab.id]}</p>${note(lab.id+'-ref','Respon amb un càlcul amb unitats i una comparació entre dues proves.')}<details><summary>Comprova les observacions</summary><p>${lab.check}</p></details><label class="check-label"><input type="checkbox" data-done="${lab.id}" ${state.done[lab.id] ? 'checked' : ''}> He revisat les mesures i la conclusió.</label>`) +
     (lab.extension ? box('example','Amplia','Reprodueix una prova a Momentor',`<p>${lab.extension}</p>${external(momentor,'Obre Momentor')}`) : '') +
@@ -201,7 +202,7 @@ function legacyReadings(lab) {
 function trialTable(lab, removable = false) {
   const trials = state.trials[lab.id] || [];
   if (!trials.length) return '<p class="empty">Encara no has registrat cap prova amb el simulador.</p>';
-  return `<div class="table-wrap"><table><thead><tr><th scope="col">Prova</th><th scope="col">Condicions</th><th scope="col">Resultat del model</th>${removable ? '<th scope="col">Acció</th>' : ''}</tr></thead><tbody>${trials.map((trial,i) => `<tr><th scope="row">${i+1} · ${esc(trial.label)}</th><td>${esc(trial.controls)}</td><td>${esc(trial.result)}${trialFigure(trial.image,i+1,esc)}</td>${removable ? `<td><button type="button" class="btn secondary small" data-remove="${i}" aria-label="Elimina la prova ${i+1}">Elimina</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-wrap"><table><thead><tr><th scope="col">Prova</th><th scope="col">Condicions</th><th scope="col">Resultat del model</th>${removable ? '<th scope="col">Acció</th>' : ''}</tr></thead><tbody>${trials.map((trial,i) => `<tr><th scope="row">${i+1} · ${esc(trial.label)}</th><td>${formatControlText(trial.controls)}</td><td>${esc(trial.result)}${trialFigure(trial.image,i+1,esc)}</td>${removable ? `<td><button type="button" class="btn secondary small" data-remove="${i}" aria-label="Elimina la prova ${i+1}">Elimina</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`;
 }
 
 function bindLab(lab) {
@@ -338,7 +339,7 @@ function notebook() {
   return head('Evidències','El meu quadern','El quadern recull les teves prediccions, lectures i conclusions. En un ordinador compartit, descarrega una còpia abans de marxar.') +
     box('experiment','Reflexió individual','Què has après i què provaries ara?', `<p>Recupera la teva predicció inicial. Quina dada concreta et va fer canviar o confirmar la idea? Si haguessis de moure una càrrega real, quin límit tindries en compte i què voldries mesurar?</p>${note('final','Escriu la reflexió final.')}<div class="toolbar"><button id="download" class="btn" type="button">Descarrega el quadern (.txt)</button></div>`) +
     labs.filter(lab => state.trials[lab.id]?.length).map(lab => `<section class="notebook-entry"><h2>${lab.title} · Captures</h2>${trialTable(lab)}</section>`).join('') +
-    (entries.length ? entries.map(([title,value]) => `<section class="notebook-entry"><h2>${title}</h2><pre>${esc(value)}</pre></section>`).join('') : '<p class="empty">Les evidències apareixeran aquí quan completis les primeres proves o escriguis una reflexió.</p>');
+    (entries.length ? entries.map(([title,value]) => `<section class="notebook-entry"><h2>${title}</h2><pre>${formatControlText(value)}</pre></section>`).join('') : '<p class="empty">Les evidències apareixeran aquí quan completis les primeres proves o escriguis una reflexió.</p>');
 }
 
 const pages = {inici:home,previ:previous,sessions:sessionPage,aprendre:learn,

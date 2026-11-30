@@ -5,19 +5,19 @@ export const labs = [
   {
     id: 'palanca', icon: '⚖', title: 'Palanca', question: 'On posaries la mà per aixecar la mateixa càrrega amb menys força?',
     idea: 'El fulcre és el punt de gir. Els braços es mesuren des del fulcre fins al punt on actua cada força en aquesta palanca amb forces perpendiculars a la barra.',
-    formula: 'F · dF = R · dR', result: 'Força aplicada',
+    formula: 'F · d<sub>F</sub> = R · d<sub>R</sub>', result: 'Força aplicada',
     controls: [['R', 'Càrrega R', 20, 240, 10, 120, 'N'], ['a', 'Braç de la força dF', 10, 100, 10, 30, 'cm'], ['b', 'Braç de la càrrega dR', 10, 60, 10, 30, 'cm']],
     calculate: ({R, a, b}) => R * b / a,
-    fixed: 'Mantén R = 120 N i dR = 30 cm. Canvia només dF.',
+    fixed: 'Mantén R = 120 N i d<sub>R</sub> = 30 cm. Canvia només d<sub>F</sub>.',
     trials: ['dF = 30 cm', 'dF = 60 cm', 'dF = 90 cm'],
-    reflect: 'Què passa amb F quan dupliques dF? Quin element és al mig en aquest esquema? Investiga com canviaria l’ordre dels elements en unes pinces i en un carretó.',
+    reflect: 'Què passa amb F quan dupliques d<sub>F</sub>? Quin element és al mig en aquest esquema? Investiga com canviaria l’ordre dels elements en unes pinces i en un carretó.',
     check: 'Has d’obtenir 120 N, 60 N i 40 N. En l’esquema el fulcre és al mig. En el carretó, la càrrega és al mig. En unes pinces de depilar, la força aplicada queda al mig.',
     extension: 'A Momentor, compara els tres gèneres de palanca. Anota en quin hi ha el fulcre, la càrrega o la força aplicada entre els altres dos elements.'
   },
   {
     id: 'politja', icon: '○', title: 'Politja fixa i mòbil', question: 'Què canvia quan la politja es mou amb la càrrega?',
     idea: 'Una politja fixa canvia la direcció de tracció. Una mòbil sostinguda per dos trams de corda reparteix el pes entre tots dos.',
-    formula: 'F = R / k i dcorda = k · hcàrrega', result: 'Força de tracció',
+    formula: 'F = R / k i d<sub>corda</sub> = k · h<sub>càrrega</sub>', result: 'Força de tracció',
     controls: [['R', 'Càrrega R', 20, 240, 10, 120, 'N'], ['k', 'Muntatge', [['1', 'Politja fixa'], ['2', 'Politja mòbil']], 1], ['h', 'Alçada de la càrrega', 1, 5, 1, 1, 'm']],
     calculate: ({R, k}) => R / k,
     extra: ({k,h}) => ['Corda que cal estirar', k * h, 'm'],
@@ -30,7 +30,7 @@ export const labs = [
   {
     id: 'polispast', icon: '⛓', title: 'Polispast', question: 'Quanta corda necessites per guanyar força?',
     idea: 'Cada tram vertical que sosté el bloc mòbil aporta una tensió. En aquest muntatge amb l’extrem de corda fixat al suport superior, n politges mòbils donen 2n trams de suport.',
-    formula: 'F = R / (2n) i dcorda = 2n · hcàrrega', result: 'Força de tracció',
+    formula: 'F = R / (2n) i d<sub>corda</sub> = 2n · h<sub>càrrega</sub>', result: 'Força de tracció',
     controls: [['R', 'Càrrega R', 60, 360, 30, 240, 'N'], ['n', 'Politges mòbils n', 1, 4, 1, 1, ''], ['h', 'Alçada de la càrrega', 1, 5, 1, 2, 'm']],
     calculate: ({R, n}) => R / (2*n),
     extra: ({n,h}) => ['Corda que cal estirar', 2*n*h, 'm'],
@@ -93,9 +93,9 @@ export const sessions = [
 export const exercises = [
   ['Treball', 'Estires una caixa 3 m amb una força constant de 40 N en la direcció del moviment.', 'W = 40 × □ = □', [['Distància','m',3], ['Treball','J',120]], 'Multiplica la força per la distància en la seva direcció.'],
   ['Potència', 'Una màquina fa 600 J de treball en 20 s.', 'P = □ ÷ 20 = □', [['Treball','J',600], ['Potència','W',30]], 'La potència mesura el treball fet per segon.'],
-  ['Rendiment', 'Un muntatge consumeix 300 J i eleva una càrrega de 120 N una alçada de 2 m.', 'Wútil = 120 × 2 = □  ·  η = Wútil / 300 × 100 = □', [['Treball útil','J',240], ['Rendiment','%',80]], 'Divideix el treball útil pel consumit i multiplica per 100.'],
+  ['Rendiment', 'Un muntatge consumeix 300 J i eleva una càrrega de 120 N una alçada de 2 m.', 'W<sub>útil</sub> = 120 × 2 = □  ·  η = W<sub>útil</sub> / 300 × 100 = □', [['Treball útil','J',240], ['Rendiment','%',80]], 'Divideix el treball útil pel consumit i multiplica per 100.'],
   ['Palanca', 'La càrrega és de 120 N a 15 cm del fulcre. Pots aplicar 30 N. Troba el braç de la força.', '30 × □ = 120 × 15  ·  i = 120 / 30 = □', [['Braç de la força','cm',60], ['Avantatge mecànic','sense unitats',4]], 'Aïlla el braç de la força i mantén els dos braços en cm.'],
-  ['Politja fixa', 'Una politja fixa aixeca una càrrega de 90 N una alçada de 2 m.', 'F = R = □  ·  dcorda = h = □', [['Força','N',90], ['Corda estirada','m',2]], 'Hi ha un tram que sosté la càrrega.'],
+  ['Politja fixa', 'Una politja fixa aixeca una càrrega de 90 N una alçada de 2 m.', 'F = R = □  ·  d<sub>corda</sub> = h = □', [['Força','N',90], ['Corda estirada','m',2]], 'Hi ha un tram que sosté la càrrega.'],
   ['Polispast', 'Un muntatge amb dues politges mòbils, dos trams de suport per politja mòbil i una càrrega de 240 N.', 'k = 2 × 2 = □  ·  F = 240 / k = □', [['Trams','trams',4], ['Força','N',60]], 'Compta els trams que estiren del bloc mòbil cap amunt.'],
   ['Torn', 'Una força de 35 N aplicada a una maneta de 20 cm aixeca una càrrega de 140 N.', '35 × 20 = 140 × □', [['Radi del tambor','cm',5]], 'Divideix el moment aplicat per la càrrega.'],
   ['Pla inclinat', 'Una càrrega de 180 N puja 1 m per una rampa amb una força de 60 N.', '60 × □ = 180 × 1', [['Longitud de la rampa','m',3]], 'Aïlla la longitud inclinada.'],
@@ -114,19 +114,19 @@ export const solutions = [
     steps: ['Substituïm el treball i el temps: P = 600 J / 20 s.', 'P = 30 J/s = 30 W.']
   },
   {
-    data: 'Treball consumit Wconsumit = 300 J, pes de la càrrega R = 120 N i alçada h = 2 m. Busquem el treball útil i el rendiment.',
-    formula: 'Wútil = R · h; η = (Wútil / Wconsumit) · 100',
-    steps: ['Wútil = 120 N · 2 m = 240 J.', 'η = (240 J / 300 J) · 100 = 80%.']
+    data: 'Treball consumit W<sub>consumit</sub> = 300 J, pes de la càrrega R = 120 N i alçada h = 2 m. Busquem el treball útil i el rendiment.',
+    formula: 'W<sub>útil</sub> = R · h; η = (W<sub>útil</sub> / W<sub>consumit</sub>) · 100',
+    steps: ['W<sub>útil</sub> = 120 N · 2 m = 240 J.', 'η = (240 J / 300 J) · 100 = 80%.']
   },
   {
-    data: 'Càrrega R = 120 N, braç de la càrrega dR = 15 cm i força aplicada F = 30 N. Busquem el braç dF i l’avantatge mecànic i.',
-    formula: 'F · dF = R · dR; dF = (R · dR) / F; i = R / F',
-    steps: ['dF = (120 N · 15 cm) / 30 N = 60 cm.', 'Comprovem l’equilibri: 30 N · 60 cm = 120 N · 15 cm = 1.800 N·cm.', 'i = 120 N / 30 N = 4, sense unitats.']
+    data: 'Càrrega R = 120 N, braç de la càrrega d<sub>R</sub> = 15 cm i força aplicada F = 30 N. Busquem el braç d<sub>F</sub> i l’avantatge mecànic i.',
+    formula: 'F · d<sub>F</sub> = R · d<sub>R</sub>; d<sub>F</sub> = (R · d<sub>R</sub>) / F; i = R / F',
+    steps: ['d<sub>F</sub> = (120 N · 15 cm) / 30 N = 60 cm.', 'Comprovem l’equilibri: 30 N · 60 cm = 120 N · 15 cm = 1.800 N·cm.', 'i = 120 N / 30 N = 4, sense unitats.']
   },
   {
     data: 'Politja fixa, càrrega R = 90 N i alçada h = 2 m. La càrrega penja d’un sol tram de corda (k = 1).',
-    formula: 'F = R / k; dcorda = k · h',
-    steps: ['F = 90 N / 1 = 90 N.', 'dcorda = 1 · 2 m = 2 m.']
+    formula: 'F = R / k; d<sub>corda</sub> = k · h',
+    steps: ['F = 90 N / 1 = 90 N.', 'd<sub>corda</sub> = 1 · 2 m = 2 m.']
   },
   {
     data: 'Càrrega R = 240 N, dues politges mòbils (n = 2) i dos trams de suport per politja mòbil. Busquem el nombre total de trams k i la força F.',
@@ -183,7 +183,7 @@ export const investigations = {
 };
 
 export const comparisons = {
-  palanca: 'Compara A amb D i amb E. Duplica primer dR i després redueix R a la meitat. Com es reflecteix cada canvi en el resultat?',
+  palanca: 'Compara A amb D i amb E. Duplica primer d<sub>R</sub> i després redueix R a la meitat. Com es reflecteix cada canvi en el resultat?',
   politja: 'Compara B amb D a la mateixa alçada. Explica per què canvia la força i la longitud de corda es manté.',
   polispast: 'Compara B amb D i amb E. Quin canvi afecta la força de tracció? Quin afecta la llargada de corda estirada?',
   torn: 'Compara A amb D i amb E. Quin canvi afecta tant la força com la corda recollida per volta? Què faries si volguessis recollir més corda per volta sense augmentar la força?',
