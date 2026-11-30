@@ -20,7 +20,7 @@ export function diagram(id, data) {
     case 'torn': {
       const radius = 13+data.r*1.2;
       const end = 151+data.L*2.5;
-      drawing = `${circle(151,105,radius)}${circle(151,105,4)}${line(151,105,end,105)}${circle(end,105,5)}${arrow(end,110)}${line(151-radius,105,151-radius,164)}${load(151-radius,164)}${label((151+end)/2,87,'L')}${label(150,42,'Tambor')}`;
+      drawing = `${circle(151,105,radius)}${circle(151,105,4)}${line(151,105,end,105)}${circle(end,105,5)}${arrow(end,110)}${line(151-radius,105,151-radius,164)}${load(151-radius,164)}${label((151+end)/2,87,'ℓ')}${label(150,42,'Tambor')}`;
       break;
     }
     case 'rampa': {
@@ -28,7 +28,7 @@ export function diagram(id, data) {
       const width = 95+data.L*20;
       const x = 325-width;
       const y = 181-rise;
-      drawing = `<path d="M${x} 181H325V${y}z" fill="#ead9c6"/>${label(337,(181+y)/2,'h')}<g transform="translate(${(x+325)/2} ${(181+y)/2}) rotate(${-Math.atan2(rise,width)*180/Math.PI})"><rect x="-23" y="-38" width="46" height="38" fill="#ffdfbd"/>${label(0,-13,'R')}<path d="M-85-19h54m-8-6 8 6-8 6" stroke="#ad490b"/>${label(-65,-28,'F')}${label(36,16,'L')}</g>`;
+      drawing = `<path d="M${x} 181H325V${y}z" fill="#ead9c6"/>${label(337,(181+y)/2,'h')}<g transform="translate(${(x+325)/2} ${(181+y)/2}) rotate(${-Math.atan2(rise,width)*180/Math.PI})"><rect x="-23" y="-38" width="46" height="38" fill="#ffdfbd"/>${label(0,-13,'R')}<path d="M-85-19h54m-8-6 8 6-8 6" stroke="#ad490b"/>${label(-65,-28,'F')}${label(36,16,'ℓ')}</g>`;
       break;
     }
     case 'cargol': {
@@ -37,7 +37,7 @@ export function diagram(id, data) {
         const y = 85+i*pitch;
         return line(162,y+8,198,y);
       }).join('');
-      drawing = `<path d="M162 75v113h36V75" fill="#ead9c6"/>${turns}${line(180,75,180,57)}${line(180,57,180+data.r*1.45,57)}${label(180+data.r*.73,42,'r')}${label(216,109,'p')}${label(180,213,'Avanç axial ↓')}`;
+      drawing = `<path d="M162 75v113h36V75" fill="#ead9c6"/>${turns}${line(180,75,180,57)}${line(180,57,180+data.r*1.45,57)}${label(180+data.r*.73,42,'ℓ')}${label(216,109,'p')}${label(180,213,'Avanç axial ↓')}`;
       break;
     }
   }

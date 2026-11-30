@@ -9,7 +9,7 @@ function tokens(text) {
     if (sub) return `<msub><mi>${base}</mi><mi mathvariant="normal">${sub}</mi></msub>`;
     if (/^\d/.test(token)) return `<mn>${token}</mn>`;
     if (units.has(token)) return `<mi mathvariant="normal">${token}</mi>`;
-    if (token === 'πr') return '<mi>π</mi><mi>r</mi>';
+    if (token === 'πr' || token === 'πℓ') return `<mi>π</mi><mi>${token[1]}</mi>`;
     if (/^\p{L}+$/u.test(token)) return `<mi>${token}</mi>`;
     return `<mo>${escape(token)}</mo>`;
   }).join('');
@@ -46,7 +46,7 @@ function math(expression) {
 }
 
 export function equations(text) {
-  const formulas = text.trim().replace(/\.$/,'').split(/\s*(?:[;→]|,(?!\d)|\si\s|\s·\s(?=[\p{L}\d]+\s*(?:<sub>[^<]+<\/sub>)?\s*[=/]))\s*/u);
+  const formulas = text.trim().replace(/\.$/,'').split(/\s*(?:[;→]|,(?!\d)|\si\s)\s*/u);
   return `<div class="equations">${formulas.map(formula=>`<div class="equation">${math(formula)}</div>`).join('')}</div>`;
 }
 

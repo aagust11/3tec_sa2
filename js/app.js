@@ -71,12 +71,12 @@ function formulaReference() {
     ['Pes','R = m · g','Mesura la massa en kg. A la Terra, g ≈ 9,81 N/kg.'],
     ['Treball','W = F · d','Quan la força és constant i paral·lela al moviment. F en N, d en m i W en J.'],
     ['Potència mitjana','P = W / t','Amb W en joules i t en segons, P es mesura en watts.'],
-    ['Rendiment','η = W<sub>útil</sub> / W<sub>consumit</sub> · 100','També es pot calcular amb potències útil i consumida mesurades en el mateix interval.'],
+    ['Rendiment','η = W<sub>u</sub> / W<sub>c</sub> · 100','W<sub>u</sub> és el treball útil i W<sub>c</sub> el treball consumit. També es pot calcular amb les potències útil i consumida del mateix interval.'],
     ['Avantatge mecànic','i = R / F','La relació entre la força resistent R i l’aplicada F és adimensional.']
   ];
   return head('Autoaprenentatge','Formulari de consulta','Fes servir la taula per decidir quina relació necessites en cada prova.') +
     box('read','Idees essencials','Força, distància i energia','<p>Una màquina simple pot canviar la direcció de la força o intercanviar força per distància. En una màquina ideal es conserva el treball. En una màquina real, una part de l’energia es dissipa, per exemple, a causa del fregament.</p><p>Una palanca és de primer gènere si el fulcre és al mig (tisores), de segon si la càrrega és al mig (carretó) i de tercer si la força aplicada és al mig (pinces de depilar).</p>') +
-    box('example','Exemple resolt','La mateixa caixa per una rampa', '<p>Volem pujar una càrrega de 180 N fins a 1 m per una rampa de 3 m. Com que F · L = R · h, obtenim F = 180 × 1 / 3 = <strong>60 N</strong>. El treball útil és 180 × 1 = 180 J. Si el muntatge real ha consumit 225 J, el rendiment és 180 / 225 × 100 = <strong>80%</strong>.</p><p>Si la maniobra real dura 15 s, la potència útil mitjana és 180 / 15 = <strong>12 W</strong>.</p>') +
+    box('example','Exemple resolt','La mateixa caixa per una rampa', '<p>Volem pujar una càrrega de 180 N fins a 1 m per una rampa de 3 m. Com que F · ℓ = R · h, obtenim F = 180 × 1 / 3 = <strong>60 N</strong>. El treball útil és 180 × 1 = 180 J. Si el muntatge real ha consumit 225 J, el rendiment és 180 / 225 × 100 = <strong>80%</strong>.</p><p>Si la maniobra real dura 15 s, la potència útil mitjana és 180 / 15 = <strong>12 W</strong>.</p>') +
     box('read','Formulari','Relacions per als laboratoris', `<p>Per obtenir joules, converteix les distàncies a metres. Quan compares dos braços, radis o longituds en una mateixa equació, pots treballar en cm o mm si els expresses tots en la mateixa unitat. En les fórmules, F és la força aplicada i R la força resistent.</p><div class="table-wrap"><table><thead><tr><th scope="col">Concepte</th><th scope="col">Relació</th><th scope="col">Significat</th></tr></thead><tbody>${[...basics,...formulas].map(([name,f,meaning]) => `<tr><th scope="row">${name}</th><td>${equations(f)}</td><td>${meaning}</td></tr>`).join('')}</tbody></table></div>`) +
     `<div class="toolbar">${btn('#formules','Practica les fórmules')}${btn('#laboratori','Prova els laboratoris')}</div>`;
 }
@@ -117,14 +117,15 @@ function lessonPage(lesson) {
 function pulleyLesson() {
   return box('read','Roda i eix','La politja fixa i la politja mòbil',`
     <p>Una politja és una roda amb una canal per on passa una corda. En un pou, una politja fixa et permet estirar cap avall mentre la galleda puja. En una grua, una politja mòbil puja amb la càrrega i reparteix el pes entre els trams de corda que la sostenen.</p>
+    <p>Fem servir d<sub>1</sub> per a la distància de corda estirada i d<sub>2</sub> per a la distància que puja la càrrega.</p>
     <div class="pulley-comparison">
-      <figure><h3>Politja fixa</h3>${diagram('politja',{k:1,highlight:true})}<figcaption>L’eix queda subjecte al suport. Un sol tram sosté la càrrega, marcat en taronja. Estires amb una força igual al pes i reculls tanta corda com puja la càrrega.</figcaption>${equations('F = R; d<sub>corda</sub> = h')}</figure>
-      <figure><h3>Politja mòbil</h3>${diagram('politja',{k:2,highlight:true})}<figcaption>L’eix puja amb la càrrega. Dos trams la sostenen, marcats en taronja. Fas la meitat de força i estires el doble de corda. Pots afegir una politja fixa per estirar cap avall mantenint el mateix avantatge.</figcaption>${equations('F = R / 2; d<sub>corda</sub> = 2 · h')}</figure>
+      <figure><h3>Politja fixa</h3>${diagram('politja',{k:1,highlight:true})}<figcaption>L’eix queda subjecte al suport. Un sol tram sosté la càrrega, marcat en taronja. Estires amb una força igual al pes i reculls tanta corda com puja la càrrega.</figcaption>${equations('F = R; d<sub>1</sub> = d<sub>2</sub>')}</figure>
+      <figure><h3>Politja mòbil</h3>${diagram('politja',{k:2,highlight:true})}<figcaption>L’eix puja amb la càrrega. Dos trams la sostenen, marcats en taronja. Fas la meitat de força i estires el doble de corda. Pots afegir una politja fixa per estirar cap avall mantenint el mateix avantatge.</figcaption>${equations('F = R / 2; d<sub>1</sub> = 2 · d<sub>2</sub>')}</figure>
     </div>
     <details><summary>Exemple resolt · Elevar 120 N fins a 1 m</summary>${worked({
-      data:'Càrrega R = 120 N i alçada h = 1 m. Comparem un muntatge fix (k = 1) i un de mòbil (k = 2). Busquem la força F i la longitud de corda.',
-      formula:'F = R / k; d<sub>corda</sub> = k · h',
-      steps:['F = 120 N / 1 = 120 N; d<sub>corda</sub> = 1 · 1 m = 1 m.', 'F = 120 N / 2 = 60 N; d<sub>corda</sub> = 2 · 1 m = 2 m.'],
+      data:'Càrrega R = 120 N i alçada d<sub>2</sub> = 1 m. Comparem un muntatge fix i un de mòbil. Busquem la força F i la longitud de corda.',
+      formula:'F = R; d<sub>1</sub> = d<sub>2</sub>; F = R / 2; d<sub>1</sub> = 2 · d<sub>2</sub>',
+      steps:['F = 120 N / 1 = 120 N; d<sub>1</sub> = 1 · 1 m = 1 m.', 'F = 120 N / 2 = 60 N; d<sub>1</sub> = 2 · 1 m = 2 m.'],
       meaning:'En tots dos casos, el treball ideal és 120 J. Canviar el muntatge permet repartir l’esforç al llarg de més recorregut.'
     })}</details>
     <details><summary>Si la càrrega puja 2 m amb la politja mòbil, quanta corda has d’estirar?</summary><p>Has d’estirar 4 m de corda. La força és la mateixa que quan pujava només 1 m si el pes i el muntatge es mantenen.</p></details>
@@ -152,7 +153,7 @@ function compoundPage() {
   return head('Aplicació','Màquines compostes','Segueix el camí de la força i resol el muntatge etapa per etapa.') +
     box('example','Exemple resolt','Una rampa amb un polispast',`<p>${compound.scenario}</p>${worked(compound,compoundSketch)}`) +
     box('practice','Aplica-ho','Canvia el nombre de trams',`<p>Amb la mateixa caixa i rampa, què passa si el polispast té sis trams de suport?</p>${note('compostes','Calcula la força i la corda que cal estirar. Compara amb quatre trams.')}
-      <details><summary>Veure la solució</summary>${worked({data:'R = 240 N, h = 1 m, L = 4 m i k = 6. Busquem F i d.',formula:'F<sub>r</sub> = R·h/L, F = F<sub>r</sub>/k i d = k·L.',steps:['F<sub>r</sub> = 240 N · 1 m / 4 m = 60 N.','F = 60 N / 6 = 10 N i d = 6 · 4 m = 24 m.'],meaning:'Amb més trams, baixa la força i augmenta la corda. El treball ideal es manté en 240 J.'})}</details>`) + btn('#repte','Aplica-ho al repte final');
+      <details><summary>Veure la solució</summary>${worked({data:'R = 240 N, h = 1 m, ℓ = 4 m i n = 3. Busquem F i d<sub>1</sub>.',formula:'F<sub>r</sub> = R·h/ℓ; F = F<sub>r</sub>/(2·n); d<sub>1</sub> = d<sub>2</sub>·2·n.',steps:['F<sub>r</sub> = 240 N · 1 m / 4 m = 60 N.','F = 60 N / 6 = 10 N i d<sub>1</sub> = 4 m · 2 · 3 = 24 m.'],meaning:'Amb més trams, baixa la força i augmenta la corda. El treball ideal es manté en 240 J.'})}</details>`) + btn('#repte','Aplica-ho al repte final');
 }
 
 function individual() {
@@ -160,7 +161,7 @@ function individual() {
     box('practice','Identifica','Un carretó carregat',`<p>Quin gènere de palanca és? Indica què queda al mig i on actuen el fulcre, la força i la càrrega.</p>${note('individual-objecte','Classificació i justificació')}`) +
     box('practice','Calcula','Troba l’alçada',`<p>Una força de 50 N empeny una caixa de 200 N per una rampa ideal de 4 m. A quina alçada arriba?</p>${note('individual-calcul','Dades i esquema, fórmula, càlculs i interpretació')}`) +
     box('experiment','Reflexiona','Un límit del model',`<p>Si la rampa real és rugosa, què esperes que passi amb la força necessària? Relaciona un límit del model amb una diferència entre els càlculs d’equilibri i el que vau observar al repte de Rube Goldberg.</p>${note('individual-model','Límit del model i evidència del repte')}`) +
-    `<details><summary>Revisa els criteris i les respostes</summary><p>Carretó de segon gènere, amb càrrega entre l’eix i les mans. Per trobar l’alçada, h = F·L/R = 50 N · 4 m / 200 N = 1 m. Per la mateixa rampa, el fregament augmenta la força necessària. Al repte, els impactes i les acceleracions poden fer que el model d’equilibri sigui insuficient.</p></details>` + btn('#quadern','Revisa i descarrega les evidències');
+    `<details><summary>Revisa els criteris i les respostes</summary><p>Carretó de segon gènere, amb càrrega entre l’eix i les mans. Per trobar l’alçada, h = F·ℓ/R = 50 N · 4 m / 200 N = 1 m. Per la mateixa rampa, el fregament augmenta la força necessària. Al repte, els impactes i les acceleracions poden fer que el model d’equilibri sigui insuficient.</p></details>` + btn('#quadern','Revisa i descarrega les evidències');
 }
 
 function control([id,label,min,max,step,value,unit]) {
@@ -189,7 +190,7 @@ function labPage(lab) {
   const next = labs[labs.indexOf(lab)+1];
   return head('Laboratori guiat',lab.title,lab.question) +
     `<nav class="lab-tabs" aria-label="Tria un laboratori">${labs.map(l => `<a class="btn secondary small"${lab.id === l.id ? ' aria-current="page"' : ''} href="#lab/${l.id}">${l.title}</a>`).join('')}</nav>` +
-    box('read','Prepara la prova','Què estem modelitzant?',`<p>${lab.idea}</p>${equations(lab.formula)}<p>Model ideal en equilibri o a velocitat constant, amb fregament nul i sense comptar el pes dels components.</p>`) +
+    box('read','Prepara la prova','Què estem modelitzant?',`<p>${lab.idea}</p>${equations(lab.formula)}${lab.id === 'politja' ? `<p>Amb politja mòbil i dos trams de suport:</p>${equations('F = R / 2; d<sub>1</sub> = 2 · d<sub>2</sub>')}` : ''}<p>Model ideal en equilibri o a velocitat constant, amb fregament nul i sense comptar el pes dels components.</p>`) +
     box('experiment','1 · Prediu','Abans de tocar els controls',`<p>${lab.fixed} Comença amb les proves A, B i C. Després prova què passa quan canvies els altres controls.</p>${note(lab.id+'-pred','Què passarà en cada comparació? Justifica la teva predicció.')}`) +
     box('practice','2 · Experimenta','Prepara i compara les proves',`<p>Prepara una configuració amb els botons o ajusta els controls a mà. Calcula què hauries d’obtenir i compara-ho amb la lectura del model.</p><div class="table-wrap"><table><thead><tr><th scope="col">Prova</th><th scope="col">Controls del muntatge</th><th scope="col">Acció</th></tr></thead><tbody>${investigations[lab.id].map(([letter,title,changes],i) => `<tr><th scope="row">${letter} · ${title}</th><td>${formatControlText(conditions(lab, {...defaults(lab), ...changes}))}</td><td><button type="button" class="btn secondary small" data-prepare="${i}">Prepara ${letter}</button></td></tr>`).join('')}</tbody></table></div>`) +
     `<section class="lab-grid"><div class="lab-visual"><figure><div id="lab-diagram"></div><figcaption>Esquema del muntatge. Les proporcions són orientatives.</figcaption></figure></div><form id="simulation" class="lab-controls"><h2 id="simulator-title" tabindex="-1">Simulador</h2><p id="current-trial"></p>${lab.id === 'politja' || lab.id === 'polispast' ? '<fieldset><legend>Assenyala els trams de suport</legend><p>Tria els trams d’esquerra a dreta que estiren de la càrrega o del bloc mòbil. Un desviament fix pot deixar un tram lliure que només canvia la direcció de tracció.</p><div id="rope-marks"></div><button class="btn small secondary" id="check-rope" type="button">Comprova els trams</button><p id="rope-feedback" role="status"></p></fieldset>' : ''}${lab.controls.map(control).join('')}<div class="lab-result"><output id="lab-result" aria-live="polite"></output></div><div class="toolbar"><button type="button" class="btn" id="record-trial">Registra aquesta prova +</button><button type="reset" class="btn secondary">Restaura els controls</button></div></form></section>` +
