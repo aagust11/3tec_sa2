@@ -101,6 +101,7 @@ function lessonPage(lesson) {
     box('read','Observa','Com funciona?',`${sketch}<p>${lesson.theory}</p><p>${lesson.key}</p>
       <details><summary>${lesson.check[0]}</summary><p>${lesson.check[1]}</p></details>`) +
     (lesson.id === 'palanca' ? leverComparison() : '') +
+    (lesson.id === 'roda' ? pulleyLesson() : '') +
     (lesson.id === 'pla' ? wedgeActivity() : '') +
     box('example','Exemple complet','Del dibuix al resultat',`<p>${example.scenario}</p>${worked(example,problemSketch(lesson,0))}`) +
     box('practice','Problema guiat','Aïlla la incògnita',`<p>${guided.scenario}</p><p>Escriu les dades, fes un esquema i aïlla la incògnita abans de substituir.</p>
@@ -111,6 +112,23 @@ function lessonPage(lesson) {
       ${note('autonom-'+lesson.id,'Dades i esquema, fórmula, càlculs i interpretació')}
       <details><summary>Veure la solució</summary>${worked(independent,problemSketch(lesson,2))}</details>`) +
     `<div class="toolbar">${btn(lesson.lab,'Ves al laboratori')}${btn('#formules','Practica amb més exercicis')}${lesson.id === 'roda' ? btn('#lab/torn','Obre el torn')+btn('#lab/polispast','Obre el polispast') : ''}${lesson.id === 'pla' ? btn('#lab/cargol','Obre el cargol') : ''}</div>`;
+}
+
+function pulleyLesson() {
+  return box('read','Roda i eix','La politja fixa i la politja mòbil',`
+    <p>Una politja és una roda amb una canal per on passa una corda. En un pou, una politja fixa et permet estirar cap avall mentre la galleda puja. En una grua, una politja mòbil puja amb la càrrega i reparteix el pes entre els trams de corda que la sostenen.</p>
+    <div class="pulley-comparison">
+      <figure><h3>Politja fixa</h3>${diagram('politja',{k:1,highlight:true})}<figcaption>L’eix queda subjecte al suport. Un sol tram sosté la càrrega, marcat en taronja. Estires amb una força igual al pes i reculls tanta corda com puja la càrrega.</figcaption>${equations('F = R; d<sub>corda</sub> = h')}</figure>
+      <figure><h3>Politja mòbil</h3>${diagram('politja',{k:2,highlight:true})}<figcaption>L’eix puja amb la càrrega. Dos trams la sostenen, marcats en taronja. Fas la meitat de força i estires el doble de corda. Pots afegir una politja fixa per estirar cap avall mantenint el mateix avantatge.</figcaption>${equations('F = R / 2; d<sub>corda</sub> = 2 · h')}</figure>
+    </div>
+    <details><summary>Exemple resolt · Elevar 120 N fins a 1 m</summary>${worked({
+      data:'Càrrega R = 120 N i alçada h = 1 m. Comparem un muntatge fix (k = 1) i un de mòbil (k = 2). Busquem la força F i la longitud de corda.',
+      formula:'F = R / k; d<sub>corda</sub> = k · h',
+      steps:['F = 120 N / 1 = 120 N; d<sub>corda</sub> = 1 · 1 m = 1 m.', 'F = 120 N / 2 = 60 N; d<sub>corda</sub> = 2 · 1 m = 2 m.'],
+      meaning:'En tots dos casos, el treball ideal és 120 J. Canviar el muntatge permet repartir l’esforç al llarg de més recorregut.'
+    })}</details>
+    <details><summary>Si la càrrega puja 2 m amb la politja mòbil, quanta corda has d’estirar?</summary><p>Has d’estirar 4 m de corda. La força és la mateixa que quan pujava només 1 m si el pes i el muntatge es mantenen.</p></details>
+    ${btn('#lab/politja','Compara els muntatges al simulador')}`);
 }
 
 function leverComparison() {

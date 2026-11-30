@@ -31,3 +31,28 @@ details + details { margin-top: 12px; }
 .table-wrap .equations { grid-template-columns: minmax(0, 1fr); }
 .table-wrap .equation { min-width: 145px; }
 @media (max-width: 600px) { .equations { grid-template-columns: minmax(0, 1fr); } }
+/* Native controls retain the platform keyboard and touch behavior. */
+.shell main select {
+  appearance: none;
+  width: auto;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .55rem 2.5rem .55rem .8rem;
+  border: 1px solid #b4bcc3;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23913b08' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .75rem center;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shell main select:hover { border-color: var(--red); }
+.shell main select:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+#lever-genre { margin: .35rem .5rem .65rem; }
+#lever-middle { margin: .65rem .5rem .35rem; }
+.pulley-comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.pulley-comparison figure { margin: 0; padding: .85rem; background: #f5f0e8; border-radius: 8px; }
+.pulley-comparison h3 { margin: 0; }
+.pulley-comparison svg { display: block; width: 100%; max-height: 190px; }
+@media (max-width: 640px) { .pulley-comparison { grid-template-columns: 1fr; } }
+@media (forced-colors: active) { .shell main select { appearance: auto; background: Canvas; } }
