@@ -37,7 +37,7 @@ export function bindTrainer() {
         answers.push(t);
         return `<select aria-label="Símbol del buit ${answers.length}" required name="answer"><option value="">?</option>${choices.map(c=>`<option value="${c}">${display(c).replace(/<[^>]+>/g,'')}</option>`).join('')}</select>`;
       }).join('')}</div>`;
-      solution = tokens.map(display).join(' ');
+      solution = equations(tokens.map(display).join(' '));
     } else {
       const R = index===1 ? rand(2,12)*24 : rand(4,25)*10, n = rand(1,4), r = rand(1,4)*5, p = rand(1,6);
       const genre = rand(1,3), b = rand(2,8)*5;
@@ -67,14 +67,21 @@ export function bindTrainer() {
       if(index===0){body+='<label>Gènere de la palanca<select name="answer" required><option value="">Tria</option><option>Primer</option><option>Segon</option><option>Tercer</option></select></label>';answers.push(['Primer','Segon','Tercer'][genre-1]);}
       for(const [label,value] of fields){body+=`<label class="note-label">${label} <input required name="answer" inputmode="decimal"></label>`;answers.push(value);}
       const formula=[0,2,3,4,4,5][index];
-      solution = '<h3>Dades de l’enunciat</h3>'+keys.filter(k=>k!==unknown).map(k=>show(k)+' = '+fmt(values[k])+' '+unit[k]).join(' · ')+'<h3>Fórmula a fer servir</h3>'+equations((index===4?'ℓ² = x² + h²; ':'')+formulas[formula].split(' ').map(display).join(' ')+'; i = R / F')+'<h3>Càlculs</h3>';
+      solution = '<h3>Dades de l’enunciat</h3>'+equations(keys.filter(k=>k!==unknown).map(k=>show(k)+' = '+fmt(values[k])+' '+unit[k]).join('; '))+'<h3>Fórmula a fer servir</h3>'+equations((index===4?'ℓ² = x² + h²; ':'')+formulas[formula].split(' ').map(display).join(' ')+'; i = R / F')+'<h3>Càlculs</h3>';
       const v=k=>fmt(values[k]);
       const expr = [
         {F:`${v('R')} × ${v('b')} / ${v('a')}`,R:`${v('F')} × ${v('a')} / ${v('b')}`,a:`${v('R')} × ${v('b')} / ${v('F')}`,b:`${v('F')} × ${v('a')} / ${v('R')}`},
         {F:`${R} / (2 × ${n})`,R:`${v('F')} × 2 × ${n}`,n:`${R} / (2 × ${v('F')})`},
         ...[r,h,h,p].map((small,j)=>{const factor=j===3?20*Math.PI:1;const arm=factor===1?v('l'):`(2π × 10 × ${v('l')})`;return {F:`${R} × ${small} / ${arm}`,R:`${v('F')} × ${arm} / ${small}`,l:`${R} × ${small} / (${v('F')}${j===3?' × 2π × 10':''})`,[['r','h','h','p'][j]]:`${v('F')} × ${arm} / ${R}`};})
       ][index];
-      solution+=(index===4?`<p>ℓ = √(${fmt(x)}² + ${fmt(h)}²) = ${fmt(l)} cm</p>`:'')+`<p>${show(unknown)} = ${expr[unknown]} ≈ ${fmt(values[unknown])} ${unit[unknown]}</p><p>i = R / F ≈ ${fmt(values.R/values.F)}</p>`;
+      const relation = value => Math.abs(value - Number(value.toFixed(2))) < 1e-10 ? '=' : '≈';
+      const value = values[unknown];
+      const ratio = values.R / values.F;
+      const steps = [];
+      if (index === 4) steps.push(`ℓ = √(${fmt(x)}² + ${fmt(h)}²) = ${fmt(l)} cm`);
+      steps.push(`${show(unknown)} = ${expr[unknown]} ${relation(value)} ${fmt(value)} ${unit[unknown]}`);
+      steps.push(`i = R / F ${relation(values.F) === '=' && relation(values.R) === '=' ? '=' : '≈'} ${v('R')} / ${v('F')} ${relation(ratio) === '=' && relation(values.F) === '=' && relation(values.R) === '=' ? '=' : '≈'} ${fmt(ratio)}`);
+      solution += equations(steps.join('; '));
     }
     task.innerHTML=`<form class="formula-form"><h2>${names[index]}</h2>${body}<div class="toolbar"><button class="btn">Comprova</button><button type="button" class="btn secondary" id="trainer-next">Nou exercici</button></div><p role="status"></p></form><details><summary>Veure la solució</summary>${solution}</details>`;
     task.querySelector('form').onsubmit=e=>{e.preventDefault();const inputs=[...task.querySelectorAll('[name=answer]')];let passed=0;inputs.forEach((input,i)=>{const raw=input.value.trim().replace(',','.');const ok=typeof answers[i]==='string'?raw===answers[i]:/^[0-9]+(?:\.[0-9]+)?$/.test(raw)&&Math.abs(Number(raw)-answers[i])<=.00501;input.setAttribute('aria-invalid',String(!ok));if(ok)passed++;});task.querySelector('[role=status]').textContent=passed===answers.length?'Correcte!':`${passed} de ${answers.length} respostes correctes. Revisa els camps marcats.`;};

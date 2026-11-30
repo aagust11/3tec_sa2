@@ -19,6 +19,8 @@ const row = content => `<mrow>${content}</mrow>`;
 const ungroup = text => text.trim().replace(/^\(([^()]*)\)$/,'$1');
 
 function term(source) {
+  const radical = /^√\(([^()]*)\)$/.exec(source.trim());
+  if (radical) return `<msqrt>${tokens(radical[1])}</msqrt>`;
   const text = ungroup(source).replace(/^\(([^()]*(?:\/)[^()]*)\)(?=\s*[·×])/,'$1');
   let depth = 0;
   let slash = -1;
