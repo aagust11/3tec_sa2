@@ -56,3 +56,4 @@ details + details { margin-top: 12px; }
 .pulley-comparison svg { display: block; width: 100%; max-height: 190px; }
 @media (max-width: 640px) { .pulley-comparison { grid-template-columns: 1fr; } }
 @media (forced-colors: active) { .shell main select { appearance: auto; background: Canvas; } }
+#trainer-task [aria-invalid=true] { outline: 2px solid #ad3434; }

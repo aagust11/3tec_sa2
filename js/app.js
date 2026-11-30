@@ -1,3 +1,4 @@
+import { trainerPage, bindTrainer } from './trainer.js';
 import { equations, calculation } from './math.js';
 import { lessons, problemSketch, compound, compoundSketch } from './lessons.js';
 import { formulaExercise } from './variants.js';
@@ -314,6 +315,7 @@ const practiceKey = (i,j) => state.variants[i] ? `v-${i}-${j}` : `${i}-${j}`;
 
 function formulas() {
   return head('Pràctica autocorrectiva','Practica les fórmules','Omple els buits amb números. Llegeix les unitats al costat de cada camp. Pots usar coma o punt decimal. Si cal arrodonir, dona dos decimals.') +
+    btn('#entrena','Entrena amb problemes de dades aleatòries') +
     exercises.map((_,i) => {
       const {title,scenario,equation,fields,hint,solution} = exerciseAt(i);
       return box('practice',`Exercici ${i+1} · ${state.variants[i] ? 'Variant' : 'Original'}`,title,`
@@ -364,7 +366,7 @@ function notebook() {
 
 const pages = {inici:home,previ:previous,sessions:sessionPage,aprendre:learn,
   laboratori: () => head('Experimentació','Laboratoris','Canvia una variable, registra les proves i justifica què has observat.')+cards(),
-  formules:formulas,formulari:formulaReference,compostes:compoundPage,individual,repte:challenge,quadern:notebook};
+  entrena:trainerPage,formules:formulas,formulari:formulaReference,compostes:compoundPage,individual,repte:challenge,quadern:notebook};
 
 function render() {
   const [route,id] = location.hash.slice(1).split('/');
@@ -378,6 +380,7 @@ function render() {
   });
   main.innerHTML = lab ? labPage(lab) : lesson ? lessonPage(lesson) : pages[page]();
   if (lab) bindLab(lab);
+  if (page === "entrena") bindTrainer();
   const genre = document.querySelector('#lever-genre');
   if (genre) {
     const middle = document.querySelector('#lever-middle');
