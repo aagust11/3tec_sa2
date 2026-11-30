@@ -130,7 +130,7 @@ export const solutions = [
   },
   {
     data: 'Càrrega R = 240 N, dues politges mòbils (n = 2) i dos trams de suport per politja mòbil. Busquem el nombre total de trams k i la força F.',
-    formula: 'k = 2 · n en aquest muntatge; F = R / k',
+    formula: 'k = 2 · n; F = R / k',
     steps: ['k = 2 · 2 = 4 trams de suport.', 'F = 240 N / 4 = 60 N. Cada tram suporta una quarta part de la càrrega.']
   },
   {

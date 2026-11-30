@@ -5,7 +5,7 @@ const problem = (scenario,data,formula,steps,meaning) => ({scenario,data,formula
 export const compound = problem(
   'Una caixa de 240 N puja per una rampa de 4 m fins a una alçada d’1 m. Un polispast ideal de quatre trams estira la caixa en la direcció de la rampa. Quina força aplica la persona i quanta corda estira?',
   'R = 240 N, L = 4 m, h = 1 m, k = 4. Busquem la força de la persona F i la longitud de corda d.',
-  'A la rampa, F<sub>r</sub> = R·h/L. Al polispast, F = F<sub>r</sub>/k i d = k·L.',
+  'F<sub>r</sub> = R·h/L; F = F<sub>r</sub>/k; d = k·L.',
   ['F<sub>r</sub> = 240 N · 1 m / 4 m = 60 N.', 'El polispast ha de transmetre aquests 60 N al llarg de la rampa. F = 60 N / 4 = 15 N.', 'd = 4 · 4 m = 16 m.'],
   'El treball ideal es conserva: 15 N · 16 m = 240 J, igual que 240 N · 1 m.'
 );

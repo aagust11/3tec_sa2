@@ -25,3 +25,9 @@ details + details { margin-top: 12px; }
 #rope-marks { display: grid; grid-template-columns: repeat(auto-fit,minmax(80px,1fr)); }
 #rope-marks .check-label { display: flex; margin: .2rem; align-items: center; }
 .lab-controls fieldset { min-width: 0; margin: .75rem 0; border: 1px solid var(--line); }
+.equations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .5rem 1rem; margin: .6rem 0 1rem; }
+.equation { display: grid; align-items: center; min-width: 0; overflow: auto; padding: .35rem .2rem; }
+.equation math { margin: 0; font-size: 1.14em; }
+.table-wrap .equations { grid-template-columns: minmax(0, 1fr); }
+.table-wrap .equation { min-width: 145px; }
+@media (max-width: 600px) { .equations { grid-template-columns: minmax(0, 1fr); } }

@@ -1,3 +1,4 @@
+import { equations, calculation } from './math.js';
 import { lessons, problemSketch, compound, compoundSketch } from './lessons.js';
 import { formulaExercise } from './variants.js';
 import { labs, sessions, exercises, solutions, investigations, comparisons, momentor, rube } from './content.js';
@@ -76,14 +77,14 @@ function formulaReference() {
   return head('Autoaprenentatge','Formulari de consulta','Fes servir la taula per decidir quina relació necessites en cada prova.') +
     box('read','Idees essencials','Força, distància i energia','<p>Una màquina simple pot canviar la direcció de la força o intercanviar força per distància. En una màquina ideal es conserva el treball. En una màquina real, una part de l’energia es dissipa, per exemple, a causa del fregament.</p><p>Una palanca és de primer gènere si el fulcre és al mig (tisores), de segon si la càrrega és al mig (carretó) i de tercer si la força aplicada és al mig (pinces de depilar).</p>') +
     box('example','Exemple resolt','La mateixa caixa per una rampa', '<p>Volem pujar una càrrega de 180 N fins a 1 m per una rampa de 3 m. Com que F · L = R · h, obtenim F = 180 × 1 / 3 = <strong>60 N</strong>. El treball útil és 180 × 1 = 180 J. Si el muntatge real ha consumit 225 J, el rendiment és 180 / 225 × 100 = <strong>80%</strong>.</p><p>Si la maniobra real dura 15 s, la potència útil mitjana és 180 / 15 = <strong>12 W</strong>.</p>') +
-    box('read','Formulari','Relacions per als laboratoris', `<p>Per obtenir joules, converteix les distàncies a metres. Quan compares dos braços, radis o longituds en una mateixa equació, pots treballar en cm o mm si els expresses tots en la mateixa unitat. En les fórmules, F és la força aplicada i R la força resistent.</p><div class="table-wrap"><table><thead><tr><th scope="col">Concepte</th><th scope="col">Relació</th><th scope="col">Significat</th></tr></thead><tbody>${[...basics,...formulas].map(([name,f,meaning]) => `<tr><th scope="row">${name}</th><td>${f}</td><td>${meaning}</td></tr>`).join('')}</tbody></table></div>`) +
+    box('read','Formulari','Relacions per als laboratoris', `<p>Per obtenir joules, converteix les distàncies a metres. Quan compares dos braços, radis o longituds en una mateixa equació, pots treballar en cm o mm si els expresses tots en la mateixa unitat. En les fórmules, F és la força aplicada i R la força resistent.</p><div class="table-wrap"><table><thead><tr><th scope="col">Concepte</th><th scope="col">Relació</th><th scope="col">Significat</th></tr></thead><tbody>${[...basics,...formulas].map(([name,f,meaning]) => `<tr><th scope="row">${name}</th><td>${equations(f)}</td><td>${meaning}</td></tr>`).join('')}</tbody></table></div>`) +
     `<div class="toolbar">${btn('#formules','Practica les fórmules')}${btn('#laboratori','Prova els laboratoris')}</div>`;
 }
 
 function worked(problem, sketch = '') {
   return `<h3>Dades de l’enunciat</h3><p>${problem.data}</p>${sketch}
-    <h3>Fórmula a fer servir</h3><p><strong>${problem.formula}</strong></p>
-    <h3>Càlculs</h3><ol>${problem.steps.map(step=>`<li>${step}</li>`).join('')}</ol>
+    <h3>Fórmula a fer servir</h3>${equations(problem.formula)}
+    <h3>Càlculs</h3><ol>${problem.steps.map(step=>`<li>${calculation(step)}</li>`).join('')}</ol>
     ${problem.meaning ? `<p><strong>Interpretació</strong> ${problem.meaning}</p>` : ''}`;
 }
 
@@ -170,7 +171,7 @@ function labPage(lab) {
   const next = labs[labs.indexOf(lab)+1];
   return head('Laboratori guiat',lab.title,lab.question) +
     `<nav class="lab-tabs" aria-label="Tria un laboratori">${labs.map(l => `<a class="btn secondary small"${lab.id === l.id ? ' aria-current="page"' : ''} href="#lab/${l.id}">${l.title}</a>`).join('')}</nav>` +
-    box('read','Prepara la prova','Què estem modelitzant?',`<p>${lab.idea}</p><p><strong>${lab.formula}</strong></p><p>Model ideal en equilibri o a velocitat constant, amb fregament nul i sense comptar el pes dels components.</p>`) +
+    box('read','Prepara la prova','Què estem modelitzant?',`<p>${lab.idea}</p>${equations(lab.formula)}<p>Model ideal en equilibri o a velocitat constant, amb fregament nul i sense comptar el pes dels components.</p>`) +
     box('experiment','1 · Prediu','Abans de tocar els controls',`<p>${lab.fixed} Comença amb les proves A, B i C. Després prova què passa quan canvies els altres controls.</p>${note(lab.id+'-pred','Què passarà en cada comparació? Justifica la teva predicció.')}`) +
     box('practice','2 · Experimenta','Prepara i compara les proves',`<p>Prepara una configuració amb els botons o ajusta els controls a mà. Calcula què hauries d’obtenir i compara-ho amb la lectura del model.</p><div class="table-wrap"><table><thead><tr><th scope="col">Prova</th><th scope="col">Controls del muntatge</th><th scope="col">Acció</th></tr></thead><tbody>${investigations[lab.id].map(([letter,title,changes],i) => `<tr><th scope="row">${letter} · ${title}</th><td>${formatControlText(conditions(lab, {...defaults(lab), ...changes}))}</td><td><button type="button" class="btn secondary small" data-prepare="${i}">Prepara ${letter}</button></td></tr>`).join('')}</tbody></table></div>`) +
     `<section class="lab-grid"><div class="lab-visual"><figure><div id="lab-diagram"></div><figcaption>Esquema del muntatge. Les proporcions són orientatives.</figcaption></figure></div><form id="simulation" class="lab-controls"><h2 id="simulator-title" tabindex="-1">Simulador</h2><p id="current-trial"></p>${lab.id === 'politja' || lab.id === 'polispast' ? '<fieldset><legend>Assenyala els trams de suport</legend><p>Tria els trams d’esquerra a dreta que estiren de la càrrega o del bloc mòbil. Un desviament fix pot deixar un tram lliure que només canvia la direcció de tracció.</p><div id="rope-marks"></div><button class="btn small secondary" id="check-rope" type="button">Comprova els trams</button><p id="rope-feedback" role="status"></p></fieldset>' : ''}${lab.controls.map(control).join('')}<div class="lab-result"><output id="lab-result" aria-live="polite"></output></div><div class="toolbar"><button type="button" class="btn" id="record-trial">Registra aquesta prova +</button><button type="reset" class="btn secondary">Restaura els controls</button></div></form></section>` +
@@ -297,7 +298,7 @@ function formulas() {
     exercises.map((_,i) => {
       const {title,scenario,equation,fields,hint,solution} = exerciseAt(i);
       return box('practice',`Exercici ${i+1} · ${state.variants[i] ? 'Variant' : 'Original'}`,title,`
-      <p>${scenario}</p><p class="callout"><strong>${equation}</strong></p>
+      <p>${scenario}</p>${equations(equation)}
       <form class="formula-form" data-exercise="${i}">
         ${fields.map(([label,unit],j) => `<div class="question"><label for="f-${i}-${j}">${label}</label><input required inputmode="decimal" id="f-${i}-${j}" name="value-${j}" data-practice="${i}-${j}" aria-describedby="u-${i}-${j} e-${i}-${j}" value="${esc(state.practice[practiceKey(i,j)])}"> <span id="u-${i}-${j}">${unit}</span><p class="feedback" role="status" id="e-${i}-${j}"></p></div>`).join('')}
         <button class="btn" type="submit">Comprova</button>
