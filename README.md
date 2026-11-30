@@ -1,6 +1,6 @@
 # SA2 · Màquines simples
 
-Situació d’aprenentatge per a 3r d’ESO, amb l’estil i els components visuals de [SA1 · Forces i estructures](https://github.com/aagust11/3tec_sa1). Inclou set sessions orientatives, sis laboratoris, pràctica autocorrectiva, un repte final en parelles i un quadern individual descarregable.
+Situació d’aprenentatge per a 3r d’ESO, amb l’estil i els components visuals de [SA1 · Forces i estructures](https://github.com/aagust11/3tec_sa1). Inclou vuit sessions orientatives, sis laboratoris, quatre lliçons amb problemes graduats, pràctica autocorrectiva amb una variant per exercici, un repte final en parelles i un quadern individual descarregable.
 
 ## Prova local
 

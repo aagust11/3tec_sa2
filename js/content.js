@@ -80,13 +80,14 @@ export const labs = [
 ];
 
 export const sessions = [
-  ['Punt de partida i treball mecànic', '10 min de diagnosi, 15 min d’exemple i 25 min de pràctica. Compara dos aixecaments de la mateixa càrrega a la mateixa alçada, un de lent i un de ràpid. Acaba amb una frase que diferenciï treball i potència.', '#previ'],
-  ['Palanca', '5 min de predicció, 25 min de laboratori i 20 min per comparar amb un regle sobre un fulcre amb càrregues petites. Dibuixa el fulcre i els braços abans de fer números.', '#lab/palanca'],
-  ['Politges i polispasts', '20 min per comparar politja fixa i mòbil, 20 min per trobar una combinació que respecti els límits de força i corda, i 10 min per defensar la tria.', '#lab/politja'],
-  ['Torn i rampa', '20 min per investigar la maneta i 20 min per comparar rampes. En els últims 10 min, explica què es manté i què canvia quan guanyes avantatge mecànic.', '#lab/torn'],
-  ['Cargol i taller de fórmules', '20 min de laboratori i 30 min de pràctica individual. Resol almenys un exercici on la incògnita sigui una distància o un nombre de trams, i revisa un error.', '#lab/cargol'],
-  ['Disseny del repte', 'En parelles, dediqueu 10 min a definir la tasca i dibuixar tres passos, 30 min a prototipar i 10 min a guardar l’enllaç i documentar un problema.', '#repte'],
-  ['Proves i presentació', '20 min per comparar l’abans i el després, 20 min per mostrar el disseny i justificar-lo, i 10 min per completar la reflexió individual.', '#quadern']
+  ['Màquines, energia i treball', '10 min de diagnosi, 15 min per analitzar una grua i 25 min de problemes de treball, potència i rendiment.', '#tema/energia'],
+  ['Palanca', '15 min per comparar els tres gèneres i resoldre un exemple. Dedica 20 min al simulador i 15 min a contrastar-lo amb un regle i càrregues petites.', '#tema/palanca'],
+  ['Roda i eix', '15 min de teoria i exemple. Dedica 20 min a identificar els trams de les politges i dels polispasts, i 15 min a mesurar què canvia quan ajustes la maneta o el tambor del torn.', '#tema/roda'],
+  ['Pla inclinat', '20 min per resoldre el problema de rampa, 20 min per comparar el pas i la maneta del cargol i 10 min per justificar la diferència entre les dues falques.', '#tema/pla'],
+  ['Pràctica de fórmules', '20 min de problemes amb dades originals, 20 min amb les variants i 10 min per revisar un error de plantejament o d’unitats.', '#formules'],
+  ['Màquines compostes', '20 min per resoldre el muntatge de rampa i polispast, 15 min per calcular un canvi en el nombre de trams i 15 min per esbossar el repte.', '#compostes'],
+  ['Disseny del repte', 'En parelles, dediqueu 10 min a concretar la tasca, 30 min a construir i 10 min a guardar l’enllaç i documentar un problema.', '#repte'],
+  ['Proves, presentació i comprovació individual', '20 min per comparar l’abans i el després, 15 min per mostrar el disseny i 15 min per completar la comprovació individual.', '#individual']
 ];
 
 export const exercises = [

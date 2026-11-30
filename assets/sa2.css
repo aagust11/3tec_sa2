@@ -17,3 +17,11 @@ details + details { margin-top: 12px; }
 .trial-snapshot { margin: .65rem 0 0; padding: .5rem .75rem; }
 .trial-snapshot figure { margin: .75rem 0 0; }
 .trial-snapshot figcaption { color: var(--muted); }
+.lesson-sketch { display: flex; flex-wrap: wrap; gap: 12px; background: #f4eee5; padding: 12px; border-radius: 6px; }
+.lesson-sketch svg { width: min(100%, 290px); height: auto; }
+.sequence-sketch { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: 0; list-style: none; }
+.sequence-sketch li { border: 1px solid var(--line); padding: .4rem .7rem; background: white; border-radius: 4px; }
+.sequence-sketch li + li::before { content: '→ '; color: var(--red); }
+#rope-marks { display: grid; grid-template-columns: repeat(auto-fit,minmax(80px,1fr)); }
+#rope-marks .check-label { display: flex; margin: .2rem; align-items: center; }
+.lab-controls fieldset { min-width: 0; margin: .75rem 0; border: 1px solid var(--line); }

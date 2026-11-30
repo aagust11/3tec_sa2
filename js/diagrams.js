@@ -14,18 +14,9 @@ export function diagram(id, data) {
       break;
     }
     case 'politja':
-      drawing = data.k === 1
-        ? `<path d="M120 28H240M180 28v40M154 147V92a26 26 0 0 1 52 0v58"/>${circle(180,93,21)}${load(154,147)}${arrow(206,148)}`
-        : `<path d="M110 28H260M120 28v105a30 30 0 0 0 60 0V70M150 130v47"/>${circle(150,133,24)}${load(150,177)}${label(193,57,'F ↑')}`;
+    case 'polispast':
+      drawing = ropeSystem(id === 'politja' ? (data.k === 1 ? 0 : 1) : data.n, data.marked ?? (data.highlight ? true : []), id === 'polispast', data.numbered);
       break;
-    case 'polispast': {
-      const blocks = Array.from({length:data.n}, (_,i) => {
-        const x = 88+i*53;
-        return `${line(x-17,70,x-17,141)}${line(x+17,70,x+17,141)}${circle(x,65,17)}${circle(x,145,17)}`;
-      }).join('');
-      drawing = `<path d="M55 42H293M59 171H288M174 171v15"/>${blocks}${load(174,186)}${label(175,26,`${data.n*2} trams de suport`)}`;
-      break;
-    }
     case 'torn': {
       const radius = 13+data.r*1.2;
       const end = 151+data.L*2.5;
@@ -51,4 +42,50 @@ export function diagram(id, data) {
     }
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 232" aria-hidden="true" focusable="false"><g stroke="#66554a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" font-family="Arial,sans-serif" font-size="13">${drawing}</g></svg>`;
+}
+
+function ropeSystem(count, marked, redirect, numbered) {
+  const support = i => marked === true || marked.includes(i);
+  const highlight = (x,y,y2,i) => support(i) ? `<path d="M${x} ${y}V${y2}" stroke="#ad490b" stroke-width="6"/>` : '';
+  if (!count) {
+    return `<path d="M133 28H225M180 28V62M154 151V88a26 26 0 0 1 52 0v57"/>${circle(180,88,21)}${highlight(154,94,151,0)}${highlight(206,94,145,1)}${numbered ? label(143,125,'1')+label(217,125,'2') : ''}${load(154,151)}${arrow(206,145)}`;
+  }
+  const radius = 13;
+  const start = 172 - count*26;
+  const end = start + (2*count-1)*26;
+  let rope = `M${start} 43V140`;
+  let wheels = '';
+  let marks = '';
+  for (let i = 0; i < count; i++) {
+    const x = start + i*52;
+    rope += `a13 13 0 0 0 26 0V66`;
+    wheels += circle(x+radius,140,10) + line(x+radius,150,x+radius,168);
+    marks += highlight(x,i ? 66 : 43,140,2*i) + highlight(x+26,66,140,2*i+1);
+    if (numbered) marks += `<circle cx="${x}" cy="124" r="8" fill="#fff8ef" stroke="none"/>`+label(x,129,2*i+1)+`<circle cx="${x+26}" cy="124" r="8" fill="#fff8ef" stroke="none"/>`+label(x+26,129,2*i+2);
+    if (i < count-1 || redirect) {
+      rope += 'a13 13 0 0 1 26 0';
+      wheels += circle(x+39,66,10)+line(x+39,43,x+39,56);
+      if (i < count-1) rope += 'V140';
+    }
+  }
+  const free = redirect ? end+26 : end;
+  rope += redirect ? 'V111' : 'V49';
+  const center = (start+end)/2;
+  return `<path d="M${start-17} 43H${free+17}M${start+13} 168H${end-13}M${center} 168v17"/><path d="${rope}"/>${wheels}${marks}${redirect ? highlight(free,67,111,2*count) : ''}${redirect && numbered ? label(free+12,100,2*count+1) : ''}${load(center,185)}${redirect ? arrow(free,111) : label(free+26,53,'F ↑')}${label(start+10,31,'Ancoratge')}`;
+}
+
+export function leverGenre(genre) {
+  const order = [['F','P','R'],['P','R','F'],['P','F','R']][genre-1];
+  const marks = order.map((item,i) => {
+    const x = 65+i*115;
+    return item === 'P'
+      ? `<path d="M${x-16} 138l16-32 16 32z" fill="#f4d6ba"/>${label(x,162,'Fulcre (P)')}`
+      : `${circle(x,104,5)}${label(x,78,item === 'F' ? 'Força (F)' : 'Càrrega (R)')}`;
+  }).join('');
+  return `<svg viewBox="0 0 360 180" role="img" aria-label="D’esquerra a dreta: ${order.join(', ')}"><g stroke="#66554a" stroke-width="3" font-family="Arial"><path d="M42 104H319"/>${marks}</g></svg>`;
+}
+
+export function wedge(angle) {
+  const span = 130*Math.tan(angle*Math.PI/360);
+  return `<svg viewBox="0 0 360 160" role="img" aria-label="Falca de ${angle} graus que avança cap a la dreta i separa el material amunt i avall"><g fill="none" stroke="#66554a" stroke-width="3" font-family="Arial"><path d="M115 ${80-span}L245 80L115 ${80+span}Z" fill="#f4d6ba"/><path d="M33 80h60m-9-6 9 6-9 6M176 49V27m-6 6 6-6 6 6M176 111v22m-6-6 6 6 6-6"/>${label(275,85,angle+'°')}${label(61,62,'Avanç')}</g></svg>`;
 }
