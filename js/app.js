@@ -1,4 +1,4 @@
-import { labs, sessions, exercises, momentor, rube } from './content.js';
+import { labs, sessions, exercises, solutions, momentor, rube } from './content.js';
 import { diagram } from './diagrams.js';
 
 const main = document.querySelector('#main');
@@ -128,7 +128,11 @@ function formulas() {
       <form class="formula-form" data-exercise="${i}">
         ${fields.map(([label,unit],j) => `<div class="question"><label for="f-${i}-${j}">${label}</label><input required inputmode="decimal" id="f-${i}-${j}" name="value-${j}" data-practice="${i}-${j}" aria-describedby="u-${i}-${j} e-${i}-${j}" value="${esc(state.practice[i+'-'+j])}"> <span id="u-${i}-${j}">${unit}</span><p class="feedback" role="status" id="e-${i}-${j}"></p></div>`).join('')}
         <button class="btn" type="submit">Comprova</button>
-      </form><details><summary>Veure una pista</summary><p>${hint}</p></details><details><summary>Veure la solució</summary><ul>${fields.map(([name,unit,answer]) => `<li>${name} · ${nf.format(answer)}${unit === 'sense unitats' ? '' : ' '+unit}</li>`).join('')}</ul></details>`)).join('') +
+      </form><details><summary>Veure una pista</summary><p>${hint}</p></details><details><summary>Veure la solució</summary>
+        <h3>Dades de l’enunciat</h3><p>${solutions[i].data}</p>
+        <h3>Fórmula a fer servir</h3><p><strong>${solutions[i].formula}</strong></p>
+        <h3>Càlculs</h3><ol>${solutions[i].steps.map(step => `<li>${step}</li>`).join('')}</ol>
+      </details>`)).join('') +
     box('experiment','Revisió','Quin pas et costa més?',note('formules','Tria un error i explica com el corregiries en un problema nou.'));
 }
 

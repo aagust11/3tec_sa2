@@ -100,3 +100,51 @@ export const exercises = [
   ['Pla inclinat', 'Una càrrega de 180 N puja 1 m per una rampa amb una força de 60 N.', '60 × □ = 180 × 1', [['Longitud de la rampa','m',3]], 'Aïlla la longitud inclinada.'],
   ['Cargol', 'Una maneta de 40 mm fa girar un cargol de pas 2 mm amb una càrrega axial de 300 N.', 'F = (300 × 2) / (2π × 40) = □  ·  12 / 2 = □', [['Força','N',2.39], ['Voltes per avançar 12 mm','voltes',6]], 'Usa les mateixes unitats per al pas i el radi. Arrodoneix la força a dos decimals.']
 ];
+
+export const solutions = [
+  {
+    data: 'Força constant F = 40 N, desplaçament d = 3 m i força en la direcció del moviment. Busquem el treball W.',
+    formula: 'W = F · d',
+    steps: ['La distància ja està expressada en metres: d = 3 m.', 'W = 40 N · 3 m = 120 N·m = 120 J.']
+  },
+  {
+    data: 'Treball W = 600 J i temps t = 20 s. Busquem la potència mitjana P.',
+    formula: 'P = W / t',
+    steps: ['Substituïm el treball i el temps: P = 600 J / 20 s.', 'P = 30 J/s = 30 W.']
+  },
+  {
+    data: 'Treball consumit Wconsumit = 300 J, pes de la càrrega R = 120 N i alçada h = 2 m. Busquem el treball útil i el rendiment.',
+    formula: 'Wútil = R · h; η = (Wútil / Wconsumit) · 100',
+    steps: ['Wútil = 120 N · 2 m = 240 J.', 'η = (240 J / 300 J) · 100 = 80%.']
+  },
+  {
+    data: 'Càrrega R = 120 N, braç de la càrrega dR = 15 cm i força aplicada F = 30 N. Busquem el braç dF i l’avantatge mecànic i.',
+    formula: 'F · dF = R · dR; dF = (R · dR) / F; i = R / F',
+    steps: ['dF = (120 N · 15 cm) / 30 N = 60 cm.', 'Comprovem l’equilibri: 30 N · 60 cm = 120 N · 15 cm = 1.800 N·cm.', 'i = 120 N / 30 N = 4, sense unitats.']
+  },
+  {
+    data: 'Politja fixa, càrrega R = 90 N i alçada h = 2 m. La càrrega penja d’un sol tram de corda (k = 1).',
+    formula: 'F = R / k; dcorda = k · h',
+    steps: ['F = 90 N / 1 = 90 N.', 'dcorda = 1 · 2 m = 2 m.']
+  },
+  {
+    data: 'Càrrega R = 240 N, dues politges mòbils (n = 2) i dos trams de suport per politja mòbil. Busquem el nombre total de trams k i la força F.',
+    formula: 'k = 2 · n en aquest muntatge; F = R / k',
+    steps: ['k = 2 · 2 = 4 trams de suport.', 'F = 240 N / 4 = 60 N. Cada tram suporta una quarta part de la càrrega.']
+  },
+  {
+    data: 'Força a la maneta F = 35 N, braç de la maneta L = 20 cm i càrrega R = 140 N. Busquem el radi del tambor r.',
+    formula: 'F · L = R · r; r = (F · L) / R',
+    steps: ['El moment a la maneta és 35 N · 20 cm = 700 N·cm.', 'r = 700 N·cm / 140 N = 5 cm.']
+  },
+  {
+    data: 'Càrrega R = 180 N, alçada vertical h = 1 m i força paral·lela a la rampa F = 60 N. Busquem la longitud inclinada L.',
+    formula: 'F · L = R · h; L = (R · h) / F',
+    steps: ['El treball útil és 180 N · 1 m = 180 J.', 'L = (180 N · 1 m) / 60 N = 3 m.']
+  },
+  {
+    data: 'Càrrega axial R = 300 N, radi de la maneta r = 40 mm, avanç per volta p = 2 mm i avanç total de 12 mm.',
+    formula: 'F · 2πr = R · p; F = (R · p) / (2πr); voltes = avanç total / p',
+    steps: ['En una volta la mà recorre 2π · 40 mm ≈ 251,33 mm.', 'F = (300 N · 2 mm) / (2π · 40 mm) ≈ 2,39 N.', 'Per avançar 12 mm calen 12 mm / (2 mm per volta) = 6 voltes.']
+  }
+];
