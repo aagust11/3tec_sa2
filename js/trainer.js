@@ -13,6 +13,10 @@ const labels = { ...symbol, 'Wᵤ':'W<sub>u</sub>', 'W𝒸':'W<sub>c</sub>', 'l�
 const display = token => labels[token] || token;
 const unit = {F:'N',R:'N',a:'cm',b:'cm',l:'cm',r:'cm',h:'cm',x:'cm',p:'mm',n:'politges'};
 
+const isSymbol = token => !['·','=','/','(',')','+','2','100'].includes(token);
+const normalizeSymbol = text => text.normalize('NFKC').toLowerCase().replace(/[\s_{}^]/g,'').replaceAll('π','pi').replaceAll('η','eta');
+const canonicalToken = token => normalizeSymbol(display(token).replace(/<[^>]+>/g,''));
+
 export function trainerPage() {
   return '<header class="page-head"><p class="eyebrow">Repàs de càlcul</p><h1>Entrena amb problemes</h1><p>Tria un aplicatiu. Cada exercici genera dades noves. Calcula amb tots els decimals i arrodoneix la resposta final a dues xifres decimals.</p></header><section class="article"><label for="trainer-mode">Aplicatiu </label><select id="trainer-mode">'+names.map((n,i)=>`<option value="${i}">${n}</option>`).join('')+'</select><div id="trainer-task"></div></section>';
 }
@@ -20,7 +24,7 @@ export function trainerPage() {
 export function bindTrainer() {
   const mode = document.querySelector('#trainer-mode');
   const task = document.querySelector('#trainer-task');
-  let hard = false;
+  let level = 'easy';
   function generate() {
     const index = Number(mode.value);
     let answers = [];
@@ -28,16 +32,59 @@ export function bindTrainer() {
     if (index === 6) {
       const f = rand(0,formulas.length-1);
       const tokens = formulas[f].split(' ');
-      const candidates = tokens.map((t,i)=>({t,i})).filter(({t})=>!['·','=','/','(',')','+','2','100','π'].includes(t));
-      const hidden = [pick(candidates).i];
-      if (hard) hidden.push(pick(candidates.filter(({i})=>i!==hidden[0])).i);
-      const choices = [...new Set(formulas.flatMap(s=>s.split(' ')).filter(t=>!['·','=','/','(',')','+','2','100'].includes(t)))];
-      body = `<label><input id="trainer-hard" type="checkbox" ${hard?'checked':''}> Dos buits</label><h3>${concepts[f]}</h3><div class="toolbar">${tokens.map((t,i)=>{
-        if(!hidden.includes(i)) return '<span>'+display(t)+'</span>';
-        answers.push(t);
-        return `<select aria-label="Símbol del buit ${answers.length}" required name="answer"><option value="">?</option>${choices.map(c=>`<option value="${c}">${display(c).replace(/<[^>]+>/g,'')}</option>`).join('')}</select>`;
-      }).join('')}</div>`;
-      solution = equations(tokens.map(display).join(' '));
+      const symbols = tokens.filter(isSymbol);
+      const answer = pick(symbols);
+      const blank = tokens.indexOf(answer);
+      const easy = level === 'easy';
+      const distractors = [...new Set(formulas.flatMap(formula => formula.split(' ')).filter(isSymbol))]
+        .filter(token => canonicalToken(token) !== canonicalToken(answer));
+      const choices = [answer];
+      while (choices.length < 4) {
+        const candidate = pick(distractors);
+        if (!choices.some(token => canonicalToken(token) === canonicalToken(candidate))) choices.push(candidate);
+      }
+      for (let i = choices.length - 1; i > 0; i--) {
+        const j = rand(0,i);
+        [choices[i],choices[j]] = [choices[j],choices[i]];
+      }
+      const formula = tokens.map((token,i) => i === blank
+        ? (easy ? '<span class="symbol-drop" id="symbol-drop">?</span>' : '<input id="symbol-input" name="symbol" aria-label="Símbol que falta" required autocomplete="off" autocapitalize="off" spellcheck="false">')
+        : '<span>'+display(token)+'</span>').join(' ');
+      task.innerHTML = `<form class="formula-form"><h2>Completa les fórmules</h2>
+        <label for="formula-level">Nivell</label><select id="formula-level"><option value="easy">Fàcil</option><option value="normal">Normal</option></select>
+        <h3>${concepts[f]}</h3><p>${easy ? 'Arrossega el símbol al buit o prem una de les quatre opcions.' : 'Escriu el símbol que falta. Pots escriure els subíndexs en línia (dF o df) i π com a pi.'}</p>
+        <div class="symbol-equation">${formula}</div>
+        ${easy ? '<div class="toolbar">'+choices.map((token,i) => `<button class="btn secondary" type="button" draggable="true" data-choice="${i}">${display(token)}</button>`).join('')+'</div>' : '<button class="btn" type="submit">Comprova</button>'}
+        <p role="status"></p><button type="button" class="btn secondary" id="trainer-next">Nou exercici</button></form>
+        <details><summary>Veure la solució</summary>${equations(tokens.map(display).join(' '))}</details>`;
+      const select = task.querySelector('#formula-level');
+      select.value = level;
+      select.onchange = () => {level = select.value;generate();task.querySelector('#formula-level').focus();};
+      const report = ok => {task.querySelector('[role=status]').textContent = ok ? 'Correcte!' : 'Aquest símbol no completa la relació. Torna-ho a provar.';};
+      const drop = task.querySelector('#symbol-drop');
+      const choose = i => {drop.innerHTML = display(choices[i]);report(choices[i] === answer);};
+      if (easy) {
+        for (const button of task.querySelectorAll('[data-choice]')) {
+          button.onclick = () => choose(Number(button.dataset.choice));
+          button.ondragstart = e => e.dataTransfer.setData('application/x-sa2-choice',button.dataset.choice);
+        }
+        drop.ondragover = e => e.preventDefault();
+        drop.ondrop = e => {
+          e.preventDefault();
+          const raw = e.dataTransfer.getData('application/x-sa2-choice');
+          if (/^[0-3]$/.test(raw)) choose(Number(raw));
+        };
+      }
+      task.querySelector('form').onsubmit = e => {
+        e.preventDefault();
+        if (easy) return;
+        const raw = task.querySelector('#symbol-input').value.trim();
+        // In the winch formula R (load) and r (drum radius) are distinct.
+        const caseMatters = symbols.includes('R') && symbols.includes('r') && ['R','r'].includes(answer);
+        report(caseMatters ? raw === answer : normalizeSymbol(raw) === canonicalToken(answer));
+      };
+      task.querySelector('#trainer-next').onclick = generate;
+      return;
     } else {
       const R = index===1 ? rand(2,12)*24 : rand(4,25)*10, n = rand(1,4), r = rand(1,4)*5, p = rand(1,6);
       const genre = rand(1,3), b = rand(2,8)*5;
@@ -86,7 +133,7 @@ export function bindTrainer() {
     task.innerHTML=`<form class="formula-form"><h2>${names[index]}</h2>${body}<div class="toolbar"><button class="btn">Comprova</button><button type="button" class="btn secondary" id="trainer-next">Nou exercici</button></div><p role="status"></p></form><details><summary>Veure la solució</summary>${solution}</details>`;
     task.querySelector('form').onsubmit=e=>{e.preventDefault();const inputs=[...task.querySelectorAll('[name=answer]')];let passed=0;inputs.forEach((input,i)=>{const raw=input.value.trim().replace(',','.');const ok=typeof answers[i]==='string'?raw===answers[i]:/^[0-9]+(?:\.[0-9]+)?$/.test(raw)&&Math.abs(Number(raw)-answers[i])<=.00501;input.setAttribute('aria-invalid',String(!ok));if(ok)passed++;});task.querySelector('[role=status]').textContent=passed===answers.length?'Correcte!':`${passed} de ${answers.length} respostes correctes. Revisa els camps marcats.`;};
     task.querySelector('#trainer-next').onclick=generate;
-    const difficulty=task.querySelector('#trainer-hard');if(difficulty)difficulty.onchange=()=>{hard=difficulty.checked;generate();};
+
   }
   mode.onchange=generate;generate();
 }

@@ -57,3 +57,6 @@ details + details { margin-top: 12px; }
 @media (max-width: 640px) { .pulley-comparison { grid-template-columns: 1fr; } }
 @media (forced-colors: active) { .shell main select { appearance: auto; background: Canvas; } }
 #trainer-task [aria-invalid=true] { outline: 2px solid #ad3434; }
+.symbol-equation { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; margin:1rem 0; font:1.35rem Georgia,serif; }
+.symbol-drop { display:inline-block; text-align:center; line-height:2.6rem; min-width:4rem; min-height:2.6rem; border:2px dashed var(--red); border-radius:6px; background:#fff2e6; }
+#trainer-task [draggable=true] { cursor:grab; min-width:3rem; }
