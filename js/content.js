@@ -1,0 +1,102 @@
+export const momentor = 'https://aagust11.github.io/dev_maquines_simples/';
+export const rube = 'https://mfeu-edu.github.io/simulador-maquines-simples/';
+
+export const labs = [
+  {
+    id: 'palanca', icon: '⚖', title: 'Palanca', question: 'On posaries la mà per aixecar la mateixa càrrega amb menys força?',
+    idea: 'El fulcre és el punt de gir. Els braços es mesuren des del fulcre fins al punt on actua cada força en aquesta palanca amb forces perpendiculars a la barra.',
+    formula: 'F · dF = R · dR', result: 'Força aplicada',
+    controls: [['R', 'Càrrega R', 20, 240, 10, 120, 'N'], ['a', 'Braç de la força dF', 10, 100, 10, 30, 'cm'], ['b', 'Braç de la càrrega dR', 10, 60, 10, 30, 'cm']],
+    calculate: ({R, a, b}) => R * b / a,
+    fixed: 'Mantén R = 120 N i dR = 30 cm. Canvia només dF.',
+    trials: ['dF = 30 cm', 'dF = 60 cm', 'dF = 90 cm'],
+    reflect: 'Què passa amb F quan dupliques dF? Quin element és al mig en aquest esquema? Investiga com canviaria l’ordre dels elements en unes pinces i en un carretó.',
+    check: 'Has d’obtenir 120 N, 60 N i 40 N. En l’esquema el fulcre és al mig. En el carretó, la càrrega és al mig. En unes pinces de depilar, la força aplicada queda al mig.',
+    extension: 'A Momentor, compara els tres gèneres de palanca. Anota en quin hi ha el fulcre, la càrrega o la força aplicada entre els altres dos elements.'
+  },
+  {
+    id: 'politja', icon: '○', title: 'Politja fixa i mòbil', question: 'Què canvia quan la politja es mou amb la càrrega?',
+    idea: 'Una politja fixa canvia la direcció de tracció. Una mòbil sostinguda per dos trams de corda reparteix el pes entre tots dos.',
+    formula: 'F = R / k i dcorda = k · hcàrrega', result: 'Força de tracció',
+    controls: [['R', 'Càrrega R', 20, 240, 10, 120, 'N'], ['k', 'Muntatge', [['1', 'Politja fixa'], ['2', 'Politja mòbil']], 1], ['h', 'Alçada de la càrrega', 1, 5, 1, 1, 'm']],
+    calculate: ({R, k}) => R / k,
+    extra: ({k,h}) => ['Corda que cal estirar', k * h, 'm'],
+    fixed: 'Fixa R = 120 N. Compara primer els muntatges a la mateixa alçada. Després dobla l’alçada amb el muntatge mòbil.',
+    trials: ['Fixa · 1 m', 'Mòbil · 1 m', 'Mòbil · 2 m'],
+    reflect: 'Compara la força i la corda estirada. En quin muntatge pots estirar cap avall? Què canvia si hi afegeixes una politja fixa com a desviament?',
+    check: 'Els parells força i corda són 120 N i 1 m, 60 N i 2 m, i 60 N i 4 m. Una politja fixa de desviament canvia la direcció sense afegir un tram de suport.',
+    extension: 'A Momentor, obre o munta una politja fixa i una mòbil. Identifica els trams de corda que sostenen el bloc mòbil.'
+  },
+  {
+    id: 'polispast', icon: '⛓', title: 'Polispast', question: 'Quanta corda necessites per guanyar força?',
+    idea: 'Cada tram vertical que sosté el bloc mòbil aporta una tensió. En aquest muntatge amb l’extrem de corda fixat al suport superior, n politges mòbils donen 2n trams de suport.',
+    formula: 'F = R / (2n) i dcorda = 2n · hcàrrega', result: 'Força de tracció',
+    controls: [['R', 'Càrrega R', 60, 360, 30, 240, 'N'], ['n', 'Politges mòbils n', 1, 4, 1, 1, ''], ['h', 'Alçada de la càrrega', 1, 5, 1, 2, 'm']],
+    calculate: ({R, n}) => R / (2*n),
+    extra: ({n,h}) => ['Corda que cal estirar', 2*n*h, 'm'],
+    fixed: 'Mantén R = 240 N i una alçada de 2 m. Canvia el nombre de politges mòbils.',
+    trials: ['1 politja mòbil', '2 politges mòbils', '3 politges mòbils'],
+    reflect: 'Multiplica F per la longitud de corda en cada prova. Què observes? Quin muntatge tries amb un límit de 70 N i només 9 m de corda disponible per estirar?',
+    check: 'Obtindràs 120 N i 4 m, 60 N i 8 m, i 40 N i 12 m. El treball ideal és 480 J cada vegada. Amb els dos límits, tria el muntatge de dues politges mòbils.',
+    extension: 'A Momentor, analitza un polispast i compta els trams que sostenen la càrrega. Compara el recompte amb 2n i fixa’t en el recorregut de la corda.'
+  },
+  {
+    id: 'torn', icon: '⟳', title: 'Torn i maneta', question: 'Una maneta més llarga sempre és la millor opció?',
+    idea: 'Un torn enrotlla una corda en un tambor. El radi de la maneta és la distància de l’eix al punt on hi apliquem la força tangencial.',
+    formula: 'F · L = R · r', result: 'Força a la maneta',
+    controls: [['R', 'Càrrega R', 20, 240, 10, 120, 'N'], ['L', 'Braç de la maneta L', 10, 60, 5, 20, 'cm'], ['r', 'Radi del tambor r', 5, 20, 5, 10, 'cm']],
+    calculate: ({R,L,r}) => R*r/L,
+    extra: ({r}) => ['Corda recollida per volta', 2*Math.PI*r, 'cm'],
+    fixed: 'Mantén R = 120 N i un radi de tambor de 10 cm. Modifica el braç de la maneta.',
+    trials: ['L = 20 cm', 'L = 30 cm', 'L = 40 cm'],
+    reflect: 'Amb quina maneta et cal menys força? Canvia la corda recollida en una volta? Què passaria si augmentessis el radi del tambor?',
+    check: 'Obtindràs 60, 40 i 30 N. Es recullen uns 62,83 cm per volta en tots els casos. Un tambor més gros recull més corda per volta i exigeix més força amb la mateixa maneta.',
+    extension: 'A Momentor, reprodueix un dels casos i comprova quins radis corresponen al braç de la força i al de la càrrega.'
+  },
+  {
+    id: 'rampa', icon: '◿', title: 'Pla inclinat', question: 'Quina rampa et permet moure una caixa si tens poc espai?',
+    idea: 'En una rampa ideal empenys paral·lelament al pendent. L és la longitud inclinada i h l’alçada vertical.',
+    formula: 'F · L = R · h', result: 'Força paral·lela al pendent',
+    controls: [['R', 'Càrrega R', 30, 300, 30, 180, 'N'], ['L', 'Longitud de la rampa L', 2, 10, 1, 2, 'm'], ['h', 'Alçada h', .5, 1.5, .5, 1, 'm']],
+    calculate: ({R,L,h}) => R*h/L,
+    extra: ({R,h}) => ['Treball ideal', R*h, 'J'],
+    fixed: 'Mantén R = 180 N i h = 1 m. Prova tres longituds.',
+    trials: ['L = 2 m', 'L = 3 m', 'L = 6 m'],
+    reflect: 'Quina rampa triaries amb una força màxima de 70 N i una longitud disponible de 4 m? Què podria canviar si la superfície és rugosa?',
+    check: 'Obtindràs 90, 60 i 30 N, amb 180 J cada vegada. La rampa de 3 m compleix els límits. El fregament fa augmentar la força necessària.'
+  },
+  {
+    id: 'cargol', icon: '◎', title: 'Cargol', question: 'Què guanyes i què perds si el cargol avança menys a cada volta?',
+    idea: 'La rosca actua com un pla inclinat enrotllat. En un cargol d’una entrada, el pas p és l’avanç axial per volta. Amb una maneta de radi r, la mà recorre 2πr per volta.',
+    formula: 'F · 2πr = R · p', result: 'Força tangencial ideal',
+    controls: [['R', 'Càrrega axial R', 100, 600, 100, 300, 'N'], ['r', 'Braç de la maneta r', 20, 100, 10, 40, 'mm'], ['p', 'Pas de rosca p', 1, 6, 1, 2, 'mm']],
+    calculate: ({R,r,p}) => R*p/(2*Math.PI*r),
+    extra: ({p}) => ['Voltes per avançar 12 mm', 12/p, 'voltes'],
+    fixed: 'Mantén R = 300 N i r = 40 mm. Calcula F abans de canviar el pas.',
+    trials: ['p = 1 mm', 'p = 2 mm', 'p = 4 mm'],
+    reflect: 'Quin pas permet fer menys força? Quantes voltes addicionals exigeix respecte al pas de 4 mm? Per què un cargol real pot donar valors tan diferents?',
+    check: 'Obtindràs aproximadament 1,19, 2,39 i 4,77 N, amb 12, 6 i 3 voltes. Amb el pas més fi fas 9 voltes addicionals. El fregament de la rosca queda fora del model ideal.'
+  }
+];
+
+export const sessions = [
+  ['Punt de partida i treball mecànic', '10 min de diagnosi, 15 min d’exemple i 25 min de pràctica. Compara dos aixecaments de la mateixa càrrega a la mateixa alçada, un de lent i un de ràpid. Acaba amb una frase que diferenciï treball i potència.', '#previ'],
+  ['Palanca', '5 min de predicció, 25 min de laboratori i 20 min per comparar amb un regle sobre un fulcre amb càrregues petites. Dibuixa el fulcre i els braços abans de fer números.', '#lab/palanca'],
+  ['Politges i polispasts', '20 min per comparar politja fixa i mòbil, 20 min per trobar una combinació que respecti els límits de força i corda, i 10 min per defensar la tria.', '#lab/politja'],
+  ['Torn i rampa', '20 min per investigar la maneta i 20 min per comparar rampes. En els últims 10 min, explica què es manté i què canvia quan guanyes avantatge mecànic.', '#lab/torn'],
+  ['Cargol i taller de fórmules', '20 min de laboratori i 30 min de pràctica individual. Resol almenys un exercici on la incògnita sigui una distància o un nombre de trams, i revisa un error.', '#lab/cargol'],
+  ['Disseny del repte', 'En parelles, dediqueu 10 min a definir la tasca i dibuixar tres passos, 30 min a prototipar i 10 min a guardar l’enllaç i documentar un problema.', '#repte'],
+  ['Proves i presentació', '20 min per comparar l’abans i el després, 20 min per mostrar el disseny i justificar-lo, i 10 min per completar la reflexió individual.', '#quadern']
+];
+
+export const exercises = [
+  ['Treball', 'Estires una caixa 3 m amb una força constant de 40 N en la direcció del moviment.', 'W = 40 × □ = □', [['Distància','m',3], ['Treball','J',120]], 'Multiplica la força per la distància en la seva direcció.'],
+  ['Potència', 'Una màquina fa 600 J de treball en 20 s.', 'P = □ ÷ 20 = □', [['Treball','J',600], ['Potència','W',30]], 'La potència mesura el treball fet per segon.'],
+  ['Rendiment', 'Un muntatge consumeix 300 J i eleva una càrrega de 120 N una alçada de 2 m.', 'Wútil = 120 × 2 = □  ·  η = Wútil / 300 × 100 = □', [['Treball útil','J',240], ['Rendiment','%',80]], 'Divideix el treball útil pel consumit i multiplica per 100.'],
+  ['Palanca', 'La càrrega és de 120 N a 15 cm del fulcre. Pots aplicar 30 N. Troba el braç de la força.', '30 × □ = 120 × 15  ·  i = 120 / 30 = □', [['Braç de la força','cm',60], ['Avantatge mecànic','sense unitats',4]], 'Aïlla el braç de la força i mantén els dos braços en cm.'],
+  ['Politja fixa', 'Una politja fixa aixeca una càrrega de 90 N una alçada de 2 m.', 'F = R = □  ·  dcorda = h = □', [['Força','N',90], ['Corda estirada','m',2]], 'Hi ha un tram que sosté la càrrega.'],
+  ['Polispast', 'Un muntatge amb dues politges mòbils, dos trams de suport per politja mòbil i una càrrega de 240 N.', 'k = 2 × 2 = □  ·  F = 240 / k = □', [['Trams','trams',4], ['Força','N',60]], 'Compta els trams que estiren del bloc mòbil cap amunt.'],
+  ['Torn', 'Una força de 35 N aplicada a una maneta de 20 cm aixeca una càrrega de 140 N.', '35 × 20 = 140 × □', [['Radi del tambor','cm',5]], 'Divideix el moment aplicat per la càrrega.'],
+  ['Pla inclinat', 'Una càrrega de 180 N puja 1 m per una rampa amb una força de 60 N.', '60 × □ = 180 × 1', [['Longitud de la rampa','m',3]], 'Aïlla la longitud inclinada.'],
+  ['Cargol', 'Una maneta de 40 mm fa girar un cargol de pas 2 mm amb una càrrega axial de 300 N.', 'F = (300 × 2) / (2π × 40) = □  ·  12 / 2 = □', [['Força','N',2.39], ['Voltes per avançar 12 mm','voltes',6]], 'Usa les mateixes unitats per al pas i el radi. Arrodoneix la força a dos decimals.']
+];

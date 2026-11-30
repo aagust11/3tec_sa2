@@ -1,0 +1,16 @@
+.sidebar nav a[aria-current="page"] { background: #fff0e4; color: #873705; font-weight: 700; }
+.blueprint, .lab-visual { background-color: #f4eee5; background-image: linear-gradient(#ded6ca 1px, transparent 1px), linear-gradient(90deg, #ded6ca 1px, transparent 1px); background-size: 24px 24px; }
+.blueprint { align-self: stretch; display: grid; place-items: center; min-height: 260px; }
+.blueprint svg { width: min(100%, 550px); }
+.lab-tabs a { display: inline-block; }
+.lab-visual figure { width: 100%; margin: 0; text-align: center; }
+.lab-visual figcaption { font-size: .8rem; color: #525b63; }
+.lab-controls select, .formula-form input, .experiment-record input { padding: .45rem; border: 1px solid #a7afb5; border-radius: 5px; background: white; color: var(--ink); }
+.experiment-record input { width: 100%; }
+.experiment-record td { min-width: 110px; }
+.formula-form label { display: block; font-weight: bold; }
+.formula-form input { width: 8rem; }
+.formula-form .feedback[data-correct="false"] { color: #922735; }
+.formula-form .feedback[data-correct="true"] { color: #2f6241; font-weight: bold; }
+.notebook-entry pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+details + details { margin-top: 12px; }
