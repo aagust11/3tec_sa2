@@ -1,3 +1,4 @@
+import { exerciseScenario } from './scenarios.js';
 import { recordAttempt } from './journal.js';
 import { diagram, leverGenre } from './diagrams.js';
 import { equations } from './math.js';
@@ -26,6 +27,8 @@ export function bindTrainer() {
   const mode = document.querySelector('#trainer-mode');
   const task = document.querySelector('#trainer-task');
   let level = 'easy';
+  const scenarioTurns = [0,0,0,0,0,0];
+  let previousGenre;
   let queue = [];
   let missed = new Set();
   let reviewing = false;
@@ -110,7 +113,8 @@ export function bindTrainer() {
       return;
     } else {
       const R = index===1 ? rand(2,12)*24 : rand(4,25)*10, n = rand(1,4), r = rand(1,4)*5, p = rand(1,6);
-      const genre = rand(1,3), b = rand(2,8)*5;
+      const genre = pick([1,2,3].filter(value=>value!==previousGenre)), b = rand(2,8)*5;
+      if (index===0) previousGenre=genre;
       const a = genre===3 ? b/2 : b*rand(2,4);
       const h = rand(1,6)*3, x = h*4/3;
       const l = index===4 ? Math.hypot(x,h) : index===3 ? h*rand(2,5) : rand(3,8)*10;
@@ -136,7 +140,12 @@ export function bindTrainer() {
       const figures=[()=>leverGenre(genre),()=>diagram('polispast',{n}),()=>diagram('torn',{L:l,r}),()=>diagram('rampa',{L:5,h:1.5}),()=>diagram('rampa',{L:5,h:1.5,base:true}),()=>diagram('cargol',{r:l,p})];
       const captionKeys = [['a','b','F','R'],['n','F','R'],['l','r','F','R'],['l','h','F','R'],['x','h','l','F','R'],['l','p','F','R']][index];
       const sketch = `<figure class="lesson-sketch training-figure">${figures[index]()}<figcaption>${captionKeys.map(legend).join(' · ')}</figcaption></figure>`;
-      body=`${sketch}<p>${keys.filter(k=>k!==unknown).map(k=>`${show(k)} = ${fmt(values[k])} ${unit[k]}`).join(' · ')}</p>${index===4?'<p>x és la base horitzontal. Calcula primer la longitud inclinada amb Pitàgores.</p>':''}${index===5?'<p>Expressa el braç de la clau i el pas en la mateixa unitat.</p>':''}`;
+      const scenario=exerciseScenario(index,genre,scenarioTurns[index]++);
+      const known=keys.filter(key=>key!==unknown);
+      const prompt=`<h3>${scenario.title}</h3><p>${scenario.intro} Aplica el model ideal.</p>
+        <ul>${known.map(key=>`<li>${scenario.labels[key]} · ${legend(key)}</li>`).join('')}</ul>
+        <p>${index===4?'Calcula primer la llargada inclinada amb Pitàgores. ':''}Troba <strong>${scenario.labels[unknown]} (${show(unknown)})</strong> i l’avantatge mecànic. ${index===5?'Expressa el braç de la maneta i el pas en la mateixa unitat.':''}</p>${sketch}`;
+      body=prompt;
       if(index===0){body+='<label>Gènere de la palanca<select name="answer" required><option value="">Tria</option><option>Primer</option><option>Segon</option><option>Tercer</option></select></label>';answers.push(['Primer','Segon','Tercer'][genre-1]);}
       for(const [label,value] of fields){body+=`<label class="note-label">${label} <input required name="answer" inputmode="decimal"></label>`;answers.push(value);}
       const formula=[0,2,3,4,4,5][index];
@@ -178,7 +187,7 @@ export function bindTrainer() {
         return fallback;
       };
       if (index===0) hints.unshift('Observa quin dels tres elements queda al mig.');
-      problem = {id:crypto.randomUUID(),title:names[index],prompt:sketch,solution};
+      problem = {id:crypto.randomUUID(),title:scenario.title,prompt,solution};
     }
     task.innerHTML=`<form class="formula-form"><h2>${names[index]}</h2>${body}<div class="toolbar"><button class="btn">Comprova</button><button type="button" class="btn secondary" id="trainer-next">Nou exercici</button></div><p role="status"></p></form><details><summary>Veure la solució</summary>${solution}</details>`;
     task.querySelector('form').onsubmit = e => {
