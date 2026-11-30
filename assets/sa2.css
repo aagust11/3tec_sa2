@@ -60,3 +60,7 @@ details + details { margin-top: 12px; }
 .symbol-equation { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; margin:1rem 0; font:1.35rem Georgia,serif; }
 .symbol-drop { display:inline-block; text-align:center; line-height:2.6rem; min-width:4rem; min-height:2.6rem; border:2px dashed var(--red); border-radius:6px; background:#fff2e6; }
 #trainer-task [draggable=true] { cursor:grab; min-width:3rem; }
+.training-figure { margin-inline:0; }
+.training-figure figcaption { flex-basis:100%; }
+.problem-review fieldset { border:1px solid var(--line); border-radius:6px; }
+.problem-review textarea { min-height:5rem; }

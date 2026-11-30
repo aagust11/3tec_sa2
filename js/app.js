@@ -1,3 +1,4 @@
+import { recordAttempt, savedReview, journalHTML, copyJournal, exportJournal } from './journal.js';
 import { trainerPage, bindTrainer } from './trainer.js';
 import { equations, calculation } from './math.js';
 import { lessons, problemSketch, compound, compoundSketch } from './lessons.js';
@@ -360,6 +361,7 @@ function notebook() {
   const entries = notebookEntries();
   return head('Evidències','El meu quadern','El quadern recull les teves prediccions, lectures i conclusions. En un ordinador compartit, descarrega una còpia abans de marxar.') +
     box('experiment','Reflexió individual','Què has après i què provaries ara?', `<p>Recupera la teva predicció inicial. Quina dada concreta et va fer canviar o confirmar la idea? Si haguessis de moure una càrrega real, quin límit tindries en compte i què voldries mesurar?</p>${note('final','Escriu la reflexió final.')}<div class="toolbar"><button id="download" class="btn" type="button">Descarrega el quadern (.txt)</button></div>`) +
+    box('practice','Historial','Problemes autocorregibles',`<p>L’HTML conserva un desplegable per problema. Pots obrir-lo o incrustar-ne el codi a Google Sites.</p><div class="toolbar"><button class="btn" id="copy-problems" type="button">Copia per a Google Sites</button><button class="btn secondary" id="export-problems" type="button">Descarrega HTML</button></div><p id="export-problems-status" role="status"></p><textarea id="export-problems-code" aria-label="Codi HTML per a Google Sites" hidden readonly></textarea>${journalHTML() || '<p>Els intents apareixeran quan comprovis un exercici.</p>'}`) +
     labs.filter(lab => state.trials[lab.id]?.length).map(lab => `<section class="notebook-entry"><h2>${lab.title} · Captures</h2>${trialTable(lab)}</section>`).join('') +
     (entries.length ? entries.map(([title,value]) => `<section class="notebook-entry"><h2>${title}</h2><pre>${formatControlText(value)}</pre></section>`).join('') : '<p class="empty">Les evidències apareixeran aquí quan completis les primeres proves o escriguis una reflexió.</p>');
 }
@@ -381,6 +383,7 @@ function render() {
   main.innerHTML = lab ? labPage(lab) : lesson ? lessonPage(lesson) : pages[page]();
   if (lab) bindLab(lab);
   if (page === "entrena") bindTrainer();
+  if (page === 'formules') main.querySelectorAll('[data-exercise]').forEach(form=>savedReview('fixed-'+practiceKey(form.dataset.exercise,0),form.parentElement));
   const genre = document.querySelector('#lever-genre');
   if (genre) {
     const middle = document.querySelector('#lever-middle');
@@ -417,7 +420,8 @@ main.addEventListener('submit', event => {
   const i = event.target.dataset.exercise;
   if (i === undefined) return;
   event.preventDefault();
-  exerciseAt(i).fields.forEach(([, ,answer],j) => {
+  const exercise = exerciseAt(i);
+  const fields = exercise.fields.map(([label,unit,answer],j) => {
     const input = event.target.elements.namedItem('value-'+j);
     const raw = input.value.trim();
     const numeric = /^-?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(raw);
@@ -426,7 +430,10 @@ main.addEventListener('submit', event => {
     const feedback = document.getElementById(`e-${i}-${j}`);
     feedback.dataset.correct = String(correct);
     feedback.textContent = correct ? 'Correcte.' : 'Revisa el càlcul i les unitats. Pots obrir la pista i tornar-ho a provar.';
+    return {label,response:raw+' '+unit,ok:correct};
   });
+  recordAttempt({id:'fixed-'+practiceKey(i,0),title:exercise.title+(state.variants[i]?' · Variant':' · Original'),
+    prompt:`<p>${exercise.scenario}</p>${equations(exercise.equation)}`,solution:worked(exercise.solution)},fields,event.target.parentElement);
 });
 
 main.addEventListener('click', ({target}) => {
@@ -438,6 +445,8 @@ main.addEventListener('click', ({target}) => {
     document.querySelector('#variant-'+variant).focus();
     return;
   }
+  if (target.id === 'copy-problems') copyJournal();
+  if (target.id === 'export-problems') exportJournal();
   if (target.id !== 'download') return;
   const body = notebookEntries().map(([title,entry]) => title+'\n'+entry).join('\n\n');
   const url = URL.createObjectURL(new Blob(['SA2 · Màquines simples\n\n'+body], {type:'text/plain;charset=utf-8'}));

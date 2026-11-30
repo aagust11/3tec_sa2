@@ -1,3 +1,4 @@
+import { recordAttempt } from './journal.js';
 import { diagram, leverGenre } from './diagrams.js';
 import { equations } from './math.js';
 
@@ -25,15 +26,31 @@ export function bindTrainer() {
   const mode = document.querySelector('#trainer-mode');
   const task = document.querySelector('#trainer-task');
   let level = 'easy';
+  let queue = [];
+  let missed = new Set();
+  let reviewing = false;
+  let round = 0;
+  function nextFormula() {
+    if (!queue.length) {
+      reviewing = missed.size > 0;
+      if (!reviewing) round++;
+      queue = reviewing ? [...missed] : formulas.map((_,i)=>i);
+      missed = new Set();
+    }
+    return queue.splice(rand(0,queue.length-1),1)[0];
+  }
   function generate() {
     const index = Number(mode.value);
     let answers = [];
-    let body, solution;
+    let body, solution, problem, hints, fieldLabels;
     if (index === 6) {
-      const f = rand(0,formulas.length-1);
+      const f = nextFormula();
+      let checked = false;
+      const id = crypto.randomUUID();
       const tokens = formulas[f].split(' ');
       const symbols = tokens.filter(isSymbol);
-      const answer = pick(symbols);
+      const confusing = symbols.filter(token=>['d₁','d₂','R','r','a','b'].includes(token));
+      const answer = pick(level === 'normal' && confusing.length && Math.random() < .7 ? confusing : symbols);
       const blank = tokens.indexOf(answer);
       const easy = level === 'easy';
       const distractors = [...new Set(formulas.flatMap(formula => formula.split(' ')).filter(isSymbol))]
@@ -52,17 +69,23 @@ export function bindTrainer() {
         : '<span>'+display(token)+'</span>').join(' ');
       task.innerHTML = `<form class="formula-form"><h2>Completa les fórmules</h2>
         <label for="formula-level">Nivell</label><select id="formula-level"><option value="easy">Fàcil</option><option value="normal">Normal</option></select>
-        <h3>${concepts[f]}</h3><p>${easy ? 'Arrossega el símbol al buit o prem una de les quatre opcions.' : 'Escriu el símbol que falta. Pots escriure els subíndexs en línia (dF o df) i π com a pi.'}</p>
+        <p>${reviewing ? "Revisió dels errors" : "Ronda "+round} · ${queue.length} fórmules pendents després d’aquesta</p><h3>${concepts[f]}</h3><p>${easy ? 'Arrossega el símbol al buit o prem una de les quatre opcions.' : 'Escriu el símbol que falta. Pots escriure els subíndexs en línia (dF o df) i π com a pi.'}</p>
         <div class="symbol-equation">${formula}</div>
         ${easy ? '<div class="toolbar">'+choices.map((token,i) => `<button class="btn secondary" type="button" draggable="true" data-choice="${i}">${display(token)}</button>`).join('')+'</div>' : '<button class="btn" type="submit">Comprova</button>'}
         <p role="status"></p><button type="button" class="btn secondary" id="trainer-next">Nou exercici</button></form>
         <details><summary>Veure la solució</summary>${equations(tokens.map(display).join(' '))}</details>`;
       const select = task.querySelector('#formula-level');
       select.value = level;
-      select.onchange = () => {level = select.value;generate();task.querySelector('#formula-level').focus();};
-      const report = ok => {task.querySelector('[role=status]').textContent = ok ? 'Correcte!' : 'Aquest símbol no completa la relació. Torna-ho a provar.';};
+      select.onchange = () => {queue.push(f);level = select.value;generate();task.querySelector('#formula-level').focus();};
+      const report = (ok,response) => {
+        if (!ok) missed.add(f);
+        checked = true;
+        task.querySelector('[role=status]').textContent = ok ? 'Correcte!' : 'Revisa quina magnitud relaciona aquest buit amb la resta de la fórmula.';
+        recordAttempt({id,title:'Completa les fórmules · '+concepts[f],prompt:equations(tokens.map((token,i)=>i===blank?'□':display(token)).join(' ')),solution:equations(tokens.map(display).join(' '))},
+          [{label:'Símbol que falta',response,ok}],task);
+      };
       const drop = task.querySelector('#symbol-drop');
-      const choose = i => {drop.innerHTML = display(choices[i]);report(choices[i] === answer);};
+      const choose = i => {drop.innerHTML = display(choices[i]);report(choices[i] === answer, drop.textContent);};
       if (easy) {
         for (const button of task.querySelectorAll('[data-choice]')) {
           button.onclick = () => choose(Number(button.dataset.choice));
@@ -81,9 +104,9 @@ export function bindTrainer() {
         const raw = task.querySelector('#symbol-input').value.trim();
         // In the winch formula R (load) and r (drum radius) are distinct.
         const caseMatters = symbols.includes('R') && symbols.includes('r') && ['R','r'].includes(answer);
-        report(caseMatters ? raw === answer : normalizeSymbol(raw) === canonicalToken(answer));
+        report(caseMatters ? raw === answer : normalizeSymbol(raw) === canonicalToken(answer),raw);
       };
-      task.querySelector('#trainer-next').onclick = generate;
+      task.querySelector('#trainer-next').onclick = () => {if (!checked) missed.add(f);generate();};
       return;
     } else {
       const R = index===1 ? rand(2,12)*24 : rand(4,25)*10, n = rand(1,4), r = rand(1,4)*5, p = rand(1,6);
@@ -107,10 +130,13 @@ export function bindTrainer() {
         else if(unknown==='h') values.h=l/ratio;
         else if(unknown==='p') values.p=20*Math.PI*l/ratio;
       }
+      const legend = key => `${show(key)} = ${key===unknown || (index===4 && key==='l') ? '?' : fmt(values[key])+' '+unit[key]}`;
       const fields = index===4 ? [['Longitud inclinada ℓ (cm)',l]] : [];
       fields.push([`${show(unknown)} (${unit[unknown]})`,values[unknown]],['Avantatge mecànic i',values.R/values.F]);
-      const figures=[()=>leverGenre(genre),()=>diagram('polispast',{n}),()=>diagram('torn',{L:l,r}),()=>diagram('rampa',{L:4,h:1}),()=>diagram('rampa',{L:4,h:1}),()=>diagram('cargol',{r:l,p})];
-      body=`<div class="lesson-sketch">${figures[index]()}</div><p>${keys.filter(k=>k!==unknown).map(k=>`${show(k)} = ${fmt(values[k])} ${unit[k]}`).join(' · ')}</p>${index===4?'<p>x és la base horitzontal. Calcula primer la longitud inclinada amb Pitàgores.</p>':''}${index===5?'<p>Expressa el braç de la clau i el pas en la mateixa unitat.</p>':''}`;
+      const figures=[()=>leverGenre(genre),()=>diagram('polispast',{n}),()=>diagram('torn',{L:l,r}),()=>diagram('rampa',{L:5,h:1.5}),()=>diagram('rampa',{L:5,h:1.5,base:true}),()=>diagram('cargol',{r:l,p})];
+      const captionKeys = [['a','b','F','R'],['n','F','R'],['l','r','F','R'],['l','h','F','R'],['x','h','l','F','R'],['l','p','F','R']][index];
+      const sketch = `<figure class="lesson-sketch training-figure">${figures[index]()}<figcaption>${captionKeys.map(legend).join(' · ')}</figcaption></figure>`;
+      body=`${sketch}<p>${keys.filter(k=>k!==unknown).map(k=>`${show(k)} = ${fmt(values[k])} ${unit[k]}`).join(' · ')}</p>${index===4?'<p>x és la base horitzontal. Calcula primer la longitud inclinada amb Pitàgores.</p>':''}${index===5?'<p>Expressa el braç de la clau i el pas en la mateixa unitat.</p>':''}`;
       if(index===0){body+='<label>Gènere de la palanca<select name="answer" required><option value="">Tria</option><option>Primer</option><option>Segon</option><option>Tercer</option></select></label>';answers.push(['Primer','Segon','Tercer'][genre-1]);}
       for(const [label,value] of fields){body+=`<label class="note-label">${label} <input required name="answer" inputmode="decimal"></label>`;answers.push(value);}
       const formula=[0,2,3,4,4,5][index];
@@ -128,10 +154,47 @@ export function bindTrainer() {
       if (index === 4) steps.push(`ℓ = √(${fmt(x)}² + ${fmt(h)}²) = ${fmt(l)} cm`);
       steps.push(`${show(unknown)} = ${expr[unknown]} ${relation(value)} ${fmt(value)} ${unit[unknown]}`);
       steps.push(`i = R / F ${relation(values.F) === '=' && relation(values.R) === '=' ? '=' : '≈'} ${v('R')} / ${v('F')} ${relation(ratio) === '=' && relation(values.F) === '=' && relation(values.R) === '=' ? '=' : '≈'} ${fmt(ratio)}`);
-      solution += equations(steps.join('; '));
+      const isolate = [
+        {F:'R × b / a',R:'F × a / b',a:'R × b / F',b:'F × a / R'},
+        {F:'R / (2 × n)',R:'F × 2 × n',n:'R / (2 × F)'},
+        ...['r','h','h','p'].map((short,i)=>{
+          const arm=i===3?'(2 × π × 10 × l)':'l';
+          return {F:`R × ${short} / ${arm}`,R:`F × ${arm} / ${short}`,l:`R × ${short} / (F${i===3?' × 2 × π × 10':''})`,[short]:`F × ${arm} / R`};
+        })
+      ][index][unknown];
+      if (index===0) solution += '<p>Gènere: '+['primer (fulcre al mig)','segon (càrrega al mig)','tercer (força al mig)'][genre-1]+'.</p>';
+      solution = solution.replace('<h3>Càlculs</h3>', '<h3>Aïllament de la incògnita</h3>'+equations(show(unknown)+' = '+isolate.split(' ').map(display).join(' '))+'<h3>Càlculs</h3>') + equations(steps.join('; '));
+      fieldLabels = [...(index===0?['Gènere de la palanca']:[]),...fields.map(([label])=>label)];
+      hints = fields.map(([,value],i)=>{
+        if (i===fields.length-1) return 'Per a l’avantatge mecànic, divideix R per F. Les dues forces han d’estar en newtons.';
+        if (index===4 && i===0) return 'La longitud inclinada és la hipotenusa del triangle format per x i h.';
+        return ['Mesura els dos braços des del fulcre i iguala els moments.','Compta dos trams de suport per politja mòbil.','Distingeix el braç de la maneta del radi del tambor.','Distingeix la llargada inclinada de l’alçada vertical.','Calcula primer la longitud inclinada abans de relacionar F i R.','Converteix el braç de cm a mm abans de combinar-lo amb el pas.'][index];
+      });
+      const unknownIndex = index===4 ? 1 : 0;
+      const fallback = hints[unknownIndex];
+      hints[unknownIndex] = response => {
+        if (index===1 && unknown==='F' && Math.abs(response - R/n)<.00501) return 'Has dividit pel nombre de politges mòbils. Cada politja mòbil aporta dos trams de suport en aquest muntatge.';
+        if (index===5 && Math.abs(response - values[unknown]*(unknown==='F'?10:.1))<.00501) return 'La resposta difereix per un factor de deu. Revisa la conversió entre centímetres i mil·límetres.';
+        return fallback;
+      };
+      if (index===0) hints.unshift('Observa quin dels tres elements queda al mig.');
+      problem = {id:crypto.randomUUID(),title:names[index],prompt:sketch,solution};
     }
     task.innerHTML=`<form class="formula-form"><h2>${names[index]}</h2>${body}<div class="toolbar"><button class="btn">Comprova</button><button type="button" class="btn secondary" id="trainer-next">Nou exercici</button></div><p role="status"></p></form><details><summary>Veure la solució</summary>${solution}</details>`;
-    task.querySelector('form').onsubmit=e=>{e.preventDefault();const inputs=[...task.querySelectorAll('[name=answer]')];let passed=0;inputs.forEach((input,i)=>{const raw=input.value.trim().replace(',','.');const ok=typeof answers[i]==='string'?raw===answers[i]:/^[0-9]+(?:\.[0-9]+)?$/.test(raw)&&Math.abs(Number(raw)-answers[i])<=.00501;input.setAttribute('aria-invalid',String(!ok));if(ok)passed++;});task.querySelector('[role=status]').textContent=passed===answers.length?'Correcte!':`${passed} de ${answers.length} respostes correctes. Revisa els camps marcats.`;};
+    task.querySelector('form').onsubmit = e => {
+      e.preventDefault();
+      const fields = [...task.querySelectorAll('[name=answer]')].map((input,i)=>{
+        const response = input.value.trim();
+        const raw = response.replace(',','.');
+        const ok = typeof answers[i] === 'string' ? raw === answers[i]
+          : /^[0-9]+(?:\.[0-9]+)?$/.test(raw) && Math.abs(Number(raw)-answers[i]) <= .00501;
+        input.setAttribute('aria-invalid',String(!ok));
+        return {label:fieldLabels[i],response,ok};
+      });
+      const tips = [...new Set(fields.flatMap((field,i)=>field.ok ? [] : [typeof hints[i]==='function' ? hints[i](Number(field.response.replace(',','.'))) : hints[i]]))];
+      task.querySelector('[role=status]').textContent = tips.length ? tips.join(' ') : 'Correcte!';
+      recordAttempt(problem,fields,task);
+    };
     task.querySelector('#trainer-next').onclick=generate;
 
   }

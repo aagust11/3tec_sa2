@@ -28,7 +28,7 @@ export function diagram(id, data) {
       const width = 95+data.L*20;
       const x = 325-width;
       const y = 181-rise;
-      drawing = `<path d="M${x} 181H325V${y}z" fill="#ead9c6"/>${label(337,(181+y)/2,'h')}<g transform="translate(${(x+325)/2} ${(181+y)/2}) rotate(${-Math.atan2(rise,width)*180/Math.PI})"><rect x="-23" y="-38" width="46" height="38" fill="#ffdfbd"/>${label(0,-13,'R')}<path d="M-85-19h54m-8-6 8 6-8 6" stroke="#ad490b"/>${label(-65,-28,'F')}${label(36,16,'ℓ')}</g>`;
+      drawing = `<path d="M${x} 181H325V${y}z" fill="#ead9c6"/>${data.base ? label((x+325)/2,204,'x') : ''}${label(337,(181+y)/2,'h')}<g transform="translate(${(x+325)/2} ${(181+y)/2}) rotate(${-Math.atan2(rise,width)*180/Math.PI})"><rect x="-23" y="-38" width="46" height="38" fill="#ffdfbd"/>${label(0,-13,'R')}<path d="M-85-19h54m-8-6 8 6-8 6" stroke="#ad490b"/>${label(-65,-28,'F')}${label(36,16,'ℓ')}</g>`;
       break;
     }
     case 'cargol': {
