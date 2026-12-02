@@ -57,9 +57,55 @@ function home() {
     <section class="lab-banner"><div><h3>De la prova al prototip</h3><p>Aplica el que has descobert a una màquina en cadena.</p></div>${btn('#repte','Obre el repte final')}</section>`;
 }
 
+const priorQuestions = [
+  [
+    "Massa i pes",
+    "Una caixa té una massa de 18 kg. Si cada quilogram pesa aproximadament 10 N a la Terra, quin pes té la caixa? Quina unitat escriuràs?",
+    "El pes és aproximadament 180 N. Els kg mesuren massa i els N mesuren força."
+  ],
+  [
+    "Palanca",
+    "Vols aixecar una pedra amb una barra recolzada sobre un bloc. On posaries el bloc, a prop de la pedra o a prop de les mans, per fer menys força? Per què?",
+    "A prop de la pedra. El braç de la càrrega és més curt i el de les mans més llarg."
+  ],
+  [
+    "Rampa",
+    "Tens dues rampes que arriben a la mateixa alçada, una de 2 m i una de 4 m. Si ignorem el fregament, amb quina faràs menys força? En quina recorreràs més distància?",
+    "Amb la de 4 m faràs menys força i recorreràs més distància."
+  ],
+  [
+    "Politges",
+    "En un pou, la roda de la politja queda fixada a dalt i tu estires la corda cap avall. Cap on va la galleda? Una sola politja fixa et permet fer menys força en el model ideal?",
+    "La galleda puja. La politja fixa canvia la direcció de la força. En el model ideal, has de fer una força igual al pes de la galleda."
+  ],
+  [
+    "Torn i cargol",
+    "Al torn d’un pou pots fer servir una maneta curta o una de llarga. Quina et costarà menys de girar amb la mateixa galleda? Quan gires el cargol d’un gat mecànic, quin moviment fa la peça que aixeca la càrrega?",
+    "La maneta llarga permet fer menys força. El gir del cargol fa que la peça que aixeca la càrrega es desplaci en línia recta."
+  ],
+  [
+    "Treball i potència",
+    "Dues persones aixequen la mateixa caixa fins al mateix prestatge. Una tarda 5 segons i l’altra 10 segons. Qui fa més treball útil sobre la caixa? Qui desenvolupa més potència útil mitjana?",
+    "Fan el mateix treball útil sobre la caixa. Qui tarda 5 segons desenvolupa el doble de potència útil mitjana."
+  ],
+  [
+    "Força i energia",
+    "En una rampa ideal fas menys força que si aixeques la caixa directament. Això vol dir que fas menys treball? Què pot canviar si la rampa és rugosa?",
+    "El treball ideal és el mateix: la disminució de força es compensa amb més recorregut. Amb fregament cal aportar més treball per arribar a la mateixa alçada."
+  ]
+];
+
 function previous() {
-  return head('Abans de començar','Què sabem?','Fes una primera estimació i revisa-la després dels laboratoris.') +
-    box('practice','Diagnosi','Què canvia quan fem servir una màquina?', `<ol class="steps"><li>Una caixa de 10 kg pesa aproximadament 100 N si fem servir g ≈ 10 N/kg. Quin pes tindria una caixa de 18 kg?</li><li>Tens dues rampes que arriben a la mateixa alçada. Quina et demanarà menys força si ignorem el fregament?</li><li>Què creus que passa amb el treball si necessites menys força però recorres més distància?</li></ol>${note('previ','Escriu les respostes i la teva justificació.')}<details><summary>Comprova les teves idees</summary><p>La caixa pesa uns 180 N. La rampa més llarga requereix menys força. En el model ideal el treball d’entrada és igual al treball útil, perquè la distància augmenta en la mateixa proporció que es redueix la força.</p></details>${btn('#aprendre','Repassa les idees i les fórmules')}`);
+  const questions = priorQuestions.map(([title,question,answer], i) =>
+    box('practice','Pregunta '+(i+1),title,`<p>${question}</p>
+      ${note('previ-'+i,'La meva resposta i el perquè')}
+      <details><summary>Comprova la teva idea</summary><p>${answer}</p></details>`)
+  ).join('');
+  return head('Abans de començar','Què en sabem?','Dedica uns 15 minuts a fer les teves prediccions. Escriu què creus que passarà i per què abans d’obrir l’explicació.') +
+    (state.notes.previ ? box('practice','Resposta desada','Les meves primeres idees',note('previ','Resposta de l’activitat inicial')) : '') +
+    questions +
+    box('practice','Torna-hi després dels laboratoris','Quina idea has canviat?',note('previ-reflexio','Tria una predicció i explica què t’ha fet confirmar-la o canviar-la.')) +
+    btn('#aprendre','Continua a Aprèn i consulta');
 }
 
 function sessionPage() {
@@ -340,6 +386,8 @@ function challenge() {
 function notebookEntries() {
   return [
     ['Idees inicials',state.notes.previ],
+    ...priorQuestions.map(([title,question],i)=>['Què en sabem? · '+title,state.notes['previ-'+i] ? question+'\n'+state.notes['previ-'+i] : '']),
+    ['Què en sabem? · Reflexió',state.notes['previ-reflexio']],
     ...labs.map(lab => {
       const rows = [
         ...legacyReadings(lab),
