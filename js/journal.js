@@ -52,8 +52,8 @@ export function savedReview(id,mount) {
   if (records[id]) mountReview(records[id],mount);
 }
 
-export function journalHTML() {
-  return Object.values(records).reverse().map(entry=>{
+export function journalHTML(filter = () => true) {
+  return Object.values(records).filter(filter).reverse().map(entry=>{
     const last=entry.attempts.at(-1);
     const result=last.fields.every(field=>field.ok)?'Correcte':'A corregir';
     return `<details><summary>${escape(entry.title)} · ${date(last.date)} · ${result}</summary>
@@ -65,8 +65,12 @@ export function journalHTML() {
   }).join('');
 }
 
+export function sitesHTML(title, content) {
+  return `<!doctype html><html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SA2 · ${escape(title)}</title><style>body{font:1rem/1.55 system-ui;color:#282727;margin:1rem auto;padding:0 1rem;max-width:780px}details{margin:1rem 0;padding:.75rem;border:1px solid #ddd;border-radius:8px}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;font:inherit}svg{max-width:320px;width:100%;height:auto}.equations{display:flex;flex-wrap:wrap;gap:1rem}</style><h1>${escape(title)}</h1>${content}</html>`;
+}
+
 function exportHTML() {
-  return `<!doctype html><html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SA2 · Problemes resolts</title><style>body{font:1rem/1.55 system-ui;color:#282727;margin:1rem auto;padding:0 1rem;max-width:780px}details{margin:1rem 0;padding:.75rem;border:1px solid #ddd;border-radius:8px}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;font:inherit}svg{max-width:320px;width:100%;height:auto}.equations{display:flex;flex-wrap:wrap;gap:1rem}</style><h1>SA2 · Problemes resolts</h1>${journalHTML() || '<p>Encara no hi ha intents desats.</p>'}</html>`;
+  return sitesHTML('Problemes resolts', journalHTML() || '<p>Encara no hi ha intents desats.</p>');
 }
 
 export async function copyJournal() {

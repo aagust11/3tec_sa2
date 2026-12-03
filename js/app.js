@@ -1,4 +1,4 @@
-import { recordAttempt, savedReview, journalHTML, copyJournal, exportJournal } from './journal.js';
+import { recordAttempt, savedReview, journalHTML, sitesHTML, copyJournal, exportJournal } from './journal.js';
 import { trainerPage, bindTrainer } from './trainer.js';
 import { equations, calculation } from './math.js';
 import { lessons, problemSketch, compound, compoundSketch } from './lessons.js';
@@ -428,6 +428,66 @@ const pages = {inici:home,previ:previous,sessions:sessionPage,aprendre:learn,
   laboratori: () => head('Experimentació','Laboratoris','Canvia una variable, registra les proves i justifica què has observat.')+cards(),
   entrena:trainerPage,formules:formulas,formulari:formulaReference,compostes:compoundPage,individual,repte:challenge,quadern:notebook};
 
+function addSitesExport(lab, page) {
+  const hasJournal = page === 'formules' || page === 'entrena' || page === 'quadern';
+  if (!lab && !hasJournal && !main.querySelector('[data-note]')) return;
+
+  const bar = document.createElement('section');
+  bar.className = 'card';
+  bar.setAttribute('aria-label','Exportació de l’activitat');
+  bar.innerHTML = `<button class="btn" type="button">Copia per a Google Sites</button>
+    <p>Enganxa el codi a Google Sites → Insereix → Insereix contingut → Codi d’inserció.</p>
+    <p role="status"></p><textarea aria-label="Codi HTML per a Google Sites" readonly hidden></textarea>`;
+  main.querySelector('h1').closest('.page-head').after(bar);
+  const status = bar.querySelector('[role=status]');
+  const field = bar.querySelector('textarea');
+
+  bar.querySelector('button').onclick = async () => {
+    field.hidden = true;
+    const sections = new Map();
+    for (const input of page === 'quadern' ? [] : main.querySelectorAll('[data-note]')) {
+      if (!input.value.trim()) continue;
+      const section = input.closest('.idevice') || input.parentElement;
+      const fields = sections.get(section) || [];
+      fields.push(`<p><strong>${esc(input.labels[0]?.textContent || 'Resposta')}</strong></p><pre>${esc(input.value)}</pre>`);
+      sections.set(section, fields);
+    }
+    const parts = [...sections].map(([section,fields]) => {
+      const title = section.querySelector('h2')?.textContent || 'Resposta';
+      const context = [...section.querySelectorAll('p, ol, ul, svg')].filter(el =>
+        !el.closest('details, li, svg svg') && !el.matches('.device-kind, [role=status]') &&
+        (el.tagName.toLowerCase() !== 'svg' || page === 'previ'));
+      return `<details><summary>${esc(title)}</summary>${context.map(el =>
+        el.tagName.toLowerCase() === 'svg' ? el.outerHTML : `<p>${esc(el.innerText)}</p>`
+      ).join('')}${fields.join('')}</details>`;
+    });
+    if (lab && state.trials[lab.id]?.length) parts.push(`<details><summary>Proves del laboratori</summary>${trialTable(lab)}</details>`);
+    if (hasJournal) parts.push(journalHTML(entry => page === 'quadern' || String(entry.id).startsWith('fixed-') === (page === 'formules')));
+    if (page === 'quadern') {
+      parts.push(...notebookEntries().map(([title,value])=>`<details><summary>${esc(title)}</summary><pre>${esc(value)}</pre></details>`));
+      for (const item of labs.filter(item=>state.trials[item.id]?.length)) {
+        parts.push(`<details><summary>${esc(item.title)} · Proves del laboratori</summary>${trialTable(item)}</details>`);
+      }
+    }
+    const content = parts.join('');
+    if (!content) {
+      status.textContent = 'Escriu una resposta, comprova un exercici o registra una prova abans de copiar.';
+      return;
+    }
+    const code = sitesHTML(main.querySelector('h1').textContent, content);
+    try {
+      await navigator.clipboard.writeText(code);
+      status.textContent = 'Codi copiat.';
+    } catch {
+      field.value = code;
+      field.hidden = false;
+      field.focus();
+      field.select();
+      status.textContent = 'Copia manualment el codi seleccionat.';
+    }
+  };
+}
+
 function render() {
   const [route,id] = location.hash.slice(1).split('/');
   const lab = route === 'lab' && labs.find(l => l.id === id);
@@ -441,6 +501,7 @@ function render() {
   main.innerHTML = lab ? labPage(lab) : lesson ? lessonPage(lesson) : pages[page]();
   if (lab) bindLab(lab);
   if (page === "entrena") bindTrainer();
+  addSitesExport(lab, page);
   if (page === 'formules') main.querySelectorAll('[data-exercise]').forEach(form=>savedReview('fixed-'+practiceKey(form.dataset.exercise,0),form.parentElement));
   const genre = document.querySelector('#lever-genre');
   if (genre) {
