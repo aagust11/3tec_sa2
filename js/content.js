@@ -114,8 +114,8 @@ export const solutions = [
     steps: ['Substituïm el treball i el temps: P = 600 J / 20 s.', 'P = 30 J/s = 30 W.']
   },
   {
-    data: 'Treball consumit W<sub>c</sub> = 300 J, pes de la càrrega R = 120 N i alçada h = 2 m. Busquem el treball útil i el rendiment.',
-    formula: 'W<sub>u</sub> = R · h; η = (W<sub>u</sub> / W<sub>c</sub>) · 100',
+    data: 'Treball consumit W<sub>c</sub> = 300 J, pes de la càrrega de 120 N, força d’elevació F = 120 N i distància vertical d = 2 m. Busquem el treball útil i el rendiment.',
+    formula: 'W = F · d; W<sub>u</sub> = F · d; η = (W<sub>u</sub> / W<sub>c</sub>) · 100',
     steps: ['W<sub>u</sub> = 120 N · 2 m = 240 J.', 'η = (240 J / 300 J) · 100 = 80%.']
   },
   {
