@@ -1,4 +1,5 @@
-import { recordAttempt, savedReview, journalHTML, sitesHTML, copyJournal, exportJournal } from './journal.js';
+import { installSitesExport } from './sites-export.js';
+import { recordAttempt, savedReview, journalHTML, copyJournal, exportJournal } from './journal.js';
 import { trainerPage, bindTrainer } from './trainer.js';
 import { equations, calculation } from './math.js';
 import { lessons, problemSketch, compound, compoundSketch } from './lessons.js';
@@ -432,18 +433,7 @@ function addSitesExport(lab, page) {
   const hasJournal = page === 'formules' || page === 'entrena' || page === 'quadern';
   if (!lab && !hasJournal && !main.querySelector('[data-note]')) return;
 
-  const bar = document.createElement('section');
-  bar.className = 'card';
-  bar.setAttribute('aria-label','Exportació de l’activitat');
-  bar.innerHTML = `<button class="btn" type="button">Copia per a Google Sites</button>
-    <p>Enganxa el codi a Google Sites → Insereix → Insereix contingut → Codi d’inserció.</p>
-    <p role="status"></p><textarea aria-label="Codi HTML per a Google Sites" readonly hidden></textarea>`;
-  main.querySelector('h1').closest('.page-head').after(bar);
-  const status = bar.querySelector('[role=status]');
-  const field = bar.querySelector('textarea');
-
-  bar.querySelector('button').onclick = async () => {
-    field.hidden = true;
+  mountSitesExport(() => {
     const sections = new Map();
     for (const input of page === 'quadern' ? [] : main.querySelectorAll('[data-note]')) {
       if (!input.value.trim()) continue;
@@ -462,30 +452,16 @@ function addSitesExport(lab, page) {
       ).join('')}${fields.join('')}</details>`;
     });
     if (lab && state.trials[lab.id]?.length) parts.push(`<details><summary>Proves del laboratori</summary>${trialTable(lab)}</details>`);
-    if (hasJournal) parts.push(journalHTML(entry => page === 'quadern' || String(entry.id).startsWith('fixed-') === (page === 'formules')));
+    if (hasJournal) parts.push(journalHTML(entry => page === 'quadern' || String(entry.id).startsWith('fixed-') === (page === 'formules'), false));
     if (page === 'quadern') {
       parts.push(...notebookEntries().map(([title,value])=>`<details><summary>${esc(title)}</summary><pre>${esc(value)}</pre></details>`));
       for (const item of labs.filter(item=>state.trials[item.id]?.length)) {
         parts.push(`<details><summary>${esc(item.title)} · Proves del laboratori</summary>${trialTable(item)}</details>`);
       }
     }
-    const content = parts.join('');
-    if (!content) {
-      status.textContent = 'Escriu una resposta, comprova un exercici o registra una prova abans de copiar.';
-      return;
-    }
-    const code = sitesHTML(main.querySelector('h1').textContent, content);
-    try {
-      await navigator.clipboard.writeText(code);
-      status.textContent = 'Codi copiat.';
-    } catch {
-      field.value = code;
-      field.hidden = false;
-      field.focus();
-      field.select();
-      status.textContent = 'Copia manualment el codi seleccionat.';
-    }
-  };
+    return '<h1>'+esc(main.querySelector('h1').textContent)+'</h1>' +
+      (parts.join('') || '<p>Encara no hi ha respostes o proves per copiar.</p>');
+  });
 }
 
 function render() {
@@ -582,4 +558,5 @@ window.addEventListener('hashchange', () => {
   main.focus({preventScroll:true});
   window.scrollTo(0,0);
 });
+const mountSitesExport = installSitesExport(main,state,save);
 render();

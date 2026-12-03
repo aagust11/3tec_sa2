@@ -52,14 +52,14 @@ export function savedReview(id,mount) {
   if (records[id]) mountReview(records[id],mount);
 }
 
-export function journalHTML(filter = () => true) {
+export function journalHTML(filter = () => true, includeSolution = true) {
   return Object.values(records).filter(filter).reverse().map(entry=>{
     const last=entry.attempts.at(-1);
     const result=last.fields.every(field=>field.ok)?'Correcte':'A corregir';
     return `<details><summary>${escape(entry.title)} · ${date(last.date)} · ${result}</summary>
       <h3>Dades de l’enunciat</h3>${entry.prompt}
       ${entry.attempts.map(attempt=>`<h3>Intent · ${date(attempt.date)}</h3><ul>${attempt.fields.map(field=>`<li>${escape(plain(field.label))} — ${escape(field.response)} · ${field.ok?'Correcte':'Incorrecte'}</li>`).join('')}</ul>`).join('')}
-      <details><summary>Solució</summary>${entry.solution}</details>
+      ${includeSolution ? `<details><summary>Solució</summary>${entry.solution}</details>` : ''}
       <h3>Revisió del procediment</h3><ul>${reviewLabels.map((label,i)=>`<li>${label} · ${escape(entry.review[i] || 'Per revisar')}</li>`).join('')}</ul>
       <p><strong>Error i correcció</strong></p><pre>${escape(entry.error)}</pre><p><strong>Què he après?</strong></p><pre>${escape(entry.learning)}</pre></details>`;
   }).join('');
