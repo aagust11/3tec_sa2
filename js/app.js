@@ -60,44 +60,54 @@ function home() {
 const priorQuestions = [
   [
     "Massa i pes",
-    "Una caixa té una massa de 18 kg. Si cada quilogram pesa aproximadament 10 N a la Terra, quin pes té la caixa? Quina unitat escriuràs?",
-    "El pes és aproximadament 180 N. Els kg mesuren massa i els N mesuren força."
+    "Una caixa de llibres té una massa de 18 kg. A la Terra, cada quilogram pesa uns 10 N. Calcula el pes de la caixa i escriu-ne la unitat.",
+    "El pes és aproximadament 180 N. Els kg mesuren massa i els N mesuren força.",
+    "<rect x='97' y='16' width='104' height='37'/><text x='149' y='40'>18 kg</text><path d='M149 55v20l-5-5m5 5 5-5'/><text x='204' y='76'>Pes?</text>"
   ],
   [
     "Palanca",
-    "Vols aixecar una pedra amb una barra recolzada sobre un bloc. On posaries el bloc, a prop de la pedra o a prop de les mans, per fer menys força? Per què?",
-    "A prop de la pedra. El braç de la càrrega és més curt i el de les mans més llarg."
+    "Vols aixecar una pedra empenyent cap avall l’altre extrem d’una barra. Pots posar el bloc de suport a A o a B. Amb quina posició hauràs de fer menys força amb les mans? Per què?",
+    "A la posició A, més a prop de la pedra. Així la distància del bloc a les mans és més gran i la distància del bloc a la pedra és més petita.",
+    "<path d='M31 48h238m-192 4-10 15h20zm147 0-10 15h20zM246 17v24l-5-5m5 5 5-5'/><text x='53' y='36'>Pedra</text><text x='77' y='84'>A</text><text x='214' y='84'>B</text><text x='247' y='14'>Mans</text>"
   ],
   [
     "Rampa",
-    "Tens dues rampes que arriben a la mateixa alçada, una de 2 m i una de 4 m. Si ignorem el fregament, amb quina faràs menys força? En quina recorreràs més distància?",
-    "Amb la de 4 m faràs menys força i recorreràs més distància."
+    "Has de pujar la mateixa caixa fins a una plataforma d’1 m d’alçada. La rampa A fa 2 m de llarg i la B en fa 4 m. Mesurem la llargada sobre el pendent, des del peu de la rampa fins a la plataforma (la hipotenusa del triangle). Si ignorem el fregament, amb quina faràs menys força? Amb quina caminaràs més metres?",
+    "Amb la rampa B (4 m de pendent) faràs menys força i recorreràs més distància. Totes dues pugen 1 m en vertical.",
+    "<path d='M12 72h90V20zM128 72h172V20z'/><text x='49' y='38'>A · 2 m</text><text x='208' y='38'>B · 4 m</text><text x='115' y='60'>1 m</text><text x='314' y='60'>1 m</text>"
   ],
   [
-    "Politges",
-    "En un pou, la roda de la politja queda fixada a dalt i tu estires la corda cap avall. Cap on va la galleda? Una sola politja fixa et permet fer menys força en el model ideal?",
-    "La galleda puja. La politja fixa canvia la direcció de la força. En el model ideal, has de fer una força igual al pes de la galleda."
+    "Politja fixa",
+    "La politja està subjecta a la biga i no es mou. La galleda penja d’un extrem de la corda. Tu estires l’altre extrem cap avall. Cap on va la galleda? Si la corda i la roda no freguen, fas menys força que si aixequessis la galleda directament?",
+    "La galleda puja. La politja fixa canvia la direcció de la força. En el model ideal, has de fer una força igual al pes de la galleda.",
+    "<path d='M116 9h70m-35 0v15M132 64V39a19 19 0 0 1 38 0v25m-5-5 5 5 5-5'/><circle cx='151' cy='39' r='14'/><rect x='119' y='64' width='26' height='17'/><text x='81' y='78'>Galleda</text><text x='224' y='62'>Estires avall</text>"
   ],
   [
     "Torn i cargol",
-    "Al torn d’un pou pots fer servir una maneta curta o una de llarga. Quina et costarà menys de girar amb la mateixa galleda? Quan gires el cargol d’un gat mecànic, quin moviment fa la peça que aixeca la càrrega?",
-    "La maneta llarga permet fer menys força. El gir del cargol fa que la peça que aixeca la càrrega es desplaci en línia recta."
+    "Al torn del pou, la maneta llarga deixa la mà més lluny de l’eix. Amb quina maneta hauràs de fer menys força per aixecar la mateixa galleda? Ara pensa en un serjant: quan gires el cargol per subjectar un tauló, cap on avança la punta?",
+    "Amb la maneta llarga hauràs de fer menys força. La punta del cargol avança en línia recta cap al tauló quan l’estrenys.",
+    "<circle cx='39' cy='33' r='12'/><circle cx='108' cy='33' r='12'/><path d='M39 33h21v8m48-8h43v8M222 11v48m-13-48h26m-22 13h18m-18 9h18m-18 9h18'/><rect x='195' y='65' width='54' height='9'/><text x='42' y='83'>Curta</text><text x='120' y='83'>Llarga</text><text x='280' y='73'>Tauló</text>"
   ],
   [
     "Treball i potència",
-    "Dues persones aixequen la mateixa caixa fins al mateix prestatge. Una tarda 5 segons i l’altra 10 segons. Qui fa més treball útil sobre la caixa? Qui desenvolupa més potència útil mitjana?",
-    "Fan el mateix treball útil sobre la caixa. Qui tarda 5 segons desenvolupa el doble de potència útil mitjana."
+    "L’Aina puja una caixa del terra fins a un prestatge en 5 segons. En Pol fa el mateix amb la mateixa caixa, però triga 10 segons. Qui fa més treball útil sobre la caixa? Qui fa el mateix treball en menys temps?",
+    "Tots dos fan el mateix treball útil perquè la caixa puja la mateixa alçada. L’Aina tarda la meitat i, per tant, desenvolupa el doble de potència útil mitjana.",
+    "<path d='M25 29h100M25 67h100M190 29h100m-100 38h100M75 61V36l-5 5m5-5 5 5m160 20V36l-5 5m5-5 5 5'/><text x='75' y='19'>Aina · 5 s</text><text x='240' y='19'>Pol · 10 s</text><text x='158' y='85'>Mateixa alçada</text>"
   ],
   [
-    "Força i energia",
-    "En una rampa ideal fas menys força que si aixeques la caixa directament. Això vol dir que fas menys treball? Què pot canviar si la rampa és rugosa?",
-    "El treball ideal és el mateix: la disminució de força es compensa amb més recorregut. Amb fregament cal aportar més treball per arribar a la mateixa alçada."
+    "Força i treball",
+    "Has de posar una caixa sobre una taula. Pots aixecar-la en vertical o empènyer-la per una rampa. Per la rampa llisa fas menys força però recorres més metres. Creus que fas menys treball si ignorem el fregament? Què canviaria si la rampa fregués molt?",
+    "Sense fregament, el treball és el mateix: la disminució de força es compensa amb un recorregut més llarg. Si hi ha fregament, cal aportar més treball per arribar a la mateixa alçada.",
+    "<path d='M35 44h70m-70 2v31m70-31v31m-23-4V48l-4 4m4-4 4 4M169 77l106-33h33m-33 2v31m33-31v31'/><text x='75' y='30'>En vertical</text><text x='232' y='30'>Per la rampa</text>"
   ]
 ];
 
 function previous() {
-  const questions = priorQuestions.map(([title,question,answer], i) =>
+  const questions = priorQuestions.map(([title,question,answer,sketch], i) =>
     box('practice','Pregunta '+(i+1),title,`<p>${question}</p>
+      <svg aria-hidden="true" viewBox="0 0 330 90" style="display:block;width:100%;max-width:440px;margin:12px auto;color:var(--ink)">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" style="font:12px system-ui;text-anchor:middle">${sketch.replaceAll('<text ', '<text fill="currentColor" stroke="none" ')}</g>
+      </svg>
       ${note('previ-'+i,'La meva resposta i el perquè')}
       <details><summary>Comprova la teva idea</summary><p>${answer}</p></details>`)
   ).join('');
