@@ -84,7 +84,7 @@ export function ChallengeRegister({title,entries}: {title:string; entries:Regist
     <h2>Registre de reptes</h2>
     <p>Es desa l’última comprovació de cada repte en aquest navegador. El botó copia tots els nivells d’aquest joc a Google Sites.</p>
     <button type="button" className="register-copy" onClick={copy}>Copia per a Google Sites</button>
-    {hasStorageError() && <p role="alert">No s’ha pogut desar la comprovació. Revisa l’espai disponible al navegador.</p>}
+    {hasStorageError() && <p role="alert">El navegador no ha pogut desar alguna comprovació. Pots copiar el registre a Google Sites abans de tancar aquesta pàgina.</p>}
     <div className="register-scroll"><table>
       <thead><tr><th scope="col">Nivell</th><th scope="col">Enunciat</th><th scope="col">Resultat</th></tr></thead>
       <tbody>{entries.map((entry,i)=>{

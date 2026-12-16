@@ -1,8 +1,10 @@
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import { initialiseEvidence } from './utils/evidence';
 
-createRoot(document.getElementById('root')!).render(<App />);
+const root = document.getElementById('root')!;
+void initialiseEvidence().finally(() => createRoot(root).render(<App />));
 
 const fontKey = 'sa2-mida-lletra';
 function applyFont() {
@@ -13,7 +15,6 @@ function applyFont() {
 applyFont();
 window.addEventListener('storage', event=>{if(event.key===fontKey)applyFont();});
 if (window.parent !== window) {
-  const root = document.getElementById('root')!;
   const observer = new ResizeObserver(()=>{
     window.parent.postMessage({type:'sa2-reptes-height',height:Math.ceil(root.getBoundingClientRect().height)},location.origin);
   });
