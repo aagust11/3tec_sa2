@@ -117,7 +117,7 @@ export const WinchSim: React.FC<WinchSimProps> = ({
       if (!canTurnForward) {
         soundFX.playError();
         setFeedbackMessage(
-          `Parell insuficient! Fas ${appliedTorque.toFixed(1)} N·m (P · Rm), però la càrrega fa ${loadTorque.toFixed(1)} N·m (R · r).`
+          `Parell insuficient! Fas ${appliedTorque.toFixed(1)} N·m (F · Rm), però la càrrega fa ${loadTorque.toFixed(1)} N·m (R · r).`
         );
       } else {
         setFeedbackMessage(null);
@@ -571,7 +571,7 @@ export const WinchSim: React.FC<WinchSimProps> = ({
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '700 10px "IBM Plex Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('P', handleX, handleY + 4);
+      ctx.fillText('F', handleX, handleY + 4);
 
       if (!s.canTurnForward) {
         ctx.fillStyle = '#B91C1C';
@@ -586,7 +586,7 @@ export const WinchSim: React.FC<WinchSimProps> = ({
       ctx.fillStyle = '#0F172A';
       ctx.font = '600 11px "IBM Plex Mono", monospace';
       ctx.fillText(
-        `r = ${s.drumRadiusCm} cm   |   Rm = ${s.crankRadiusCm} cm   |   P = ${s.appliedForce} N`,
+        `r = ${s.drumRadiusCm} cm   |   Rm = ${s.crankRadiusCm} cm   |   F = ${s.appliedForce} N`,
         crankCenterX,
         H - 14
       );
@@ -652,7 +652,6 @@ export const WinchSim: React.FC<WinchSimProps> = ({
           title={challenge.title}
           description={challenge.description}
           hint={challenge.hint}
-          attempts={attempts}
           result={progress[challenge.id]}
           isSolvedNow={solvedNow}
           earnedStarsNow={earnedStarsNow}
@@ -676,7 +675,7 @@ export const WinchSim: React.FC<WinchSimProps> = ({
               <span aria-hidden="true" className="mx-2 text-slate-400">·</span>
               <span className="text-slate-600">Gira la maneta fent cercles amb el ratolí o mantén el botó</span>
             </div>
-            <span className="font-mono font-semibold text-sky-700">P · Rm &gt; R · r</span>
+            <span className="font-mono font-semibold text-sky-700">F · Rm &gt; R · r</span>
           </div>
 
           <div className="relative w-full h-[420px] xl:h-[500px]">
@@ -692,7 +691,7 @@ export const WinchSim: React.FC<WinchSimProps> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-slate-200 bg-slate-50 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
             <div className="p-3.5">
-              <div className="text-xs text-slate-500">Parell aplicat (P·Rm)</div>
+              <div className="text-xs text-slate-500">Parell aplicat (F·Rm)</div>
               <div className={`font-mono text-base font-semibold mt-0.5 ${canTurnForward ? 'text-sky-700' : 'text-red-600'}`}>
                 {appliedTorque.toFixed(1)} N·m
               </div>
@@ -725,7 +724,7 @@ export const WinchSim: React.FC<WinchSimProps> = ({
               Força i dimensions del torn
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Si el parell P·Rm no supera R·r, la maneta no pot aixecar la càrrega!
+              Si el parell F·Rm no supera R·r, la maneta no pot aixecar la càrrega!
             </p>
           </div>
 
@@ -733,7 +732,7 @@ export const WinchSim: React.FC<WinchSimProps> = ({
           <div className="space-y-1.5">
             <div className="flex justify-between text-xs">
               <label htmlFor="winch-force" className="font-medium text-slate-700">
-                Força aplicada (P)
+                Força aplicada (F)
               </label>
               <span className="font-mono font-semibold text-sky-700">{appliedForce} N</span>
             </div>

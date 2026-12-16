@@ -26,42 +26,42 @@ const PULLEY_CONFIGS: Record<
     label: 'Politja fixa',
     category: 'fixa',
     am: 1,
-    formula: 'P = R',
+    formula: 'F = R',
     desc: '1 politja fixa al sostre. Només canvia el sentit de la força (AM = 1).',
   },
   mobil: {
     label: 'Politja mòbil',
     category: 'mobil',
     am: 2,
-    formula: 'P = R / 2',
+    formula: 'F = R / 2',
     desc: '2 trams de corda sostenen la càrrega. Redueix l’esforç a la meitat (AM = 2).',
   },
   'factorial-4': {
     label: 'Polispast factorial (4)',
     category: 'factorial',
     am: 4,
-    formula: 'P = R / 4',
+    formula: 'F = R / 4',
     desc: '2 politges fixes + 2 mòbils amb una sola corda contínua (4 trams actius).',
   },
   'factorial-6': {
     label: 'Polispast factorial (6)',
     category: 'factorial',
     am: 6,
-    formula: 'P = R / 6',
+    formula: 'F = R / 6',
     desc: '3 politges fixes + 3 mòbils amb una sola corda (6 trams actius).',
   },
   'exponencial-2': {
     label: 'Polispast exponencial (2 mòbils)',
     category: 'exponencial',
     am: 4,
-    formula: 'P = R / 2² = R / 4',
+    formula: 'F = R / 2² = R / 4',
     desc: 'Cada politja mòbil divideix la força a la meitat en cascada.',
   },
   'exponencial-3': {
     label: 'Polispast exponencial (3 mòbils)',
     category: 'exponencial',
     am: 8,
-    formula: 'P = R / 2³ = R / 8',
+    formula: 'F = R / 2³ = R / 8',
     desc: '3 politges mòbils en sèrie multipliquen la força per 8!',
   },
 };
@@ -151,7 +151,7 @@ export const PulleySim: React.FC<PulleySimProps> = ({
       if (!canPhysicallyLift) {
         soundFX.playError();
         setFeedbackMessage(
-          `Amb ${appliedForce} N només generes ${effectiveUpwardForce} N d’impuls (P × AM), insuficient per aixecar ${loadForce} N!`
+          `Amb ${appliedForce} N només generes ${effectiveUpwardForce} N d’impuls (F × AM), insuficient per aixecar ${loadForce} N!`
         );
       } else {
         setFeedbackMessage(null);
@@ -609,7 +609,6 @@ export const PulleySim: React.FC<PulleySimProps> = ({
           title={challenge.title}
           description={challenge.description}
           hint={challenge.hint}
-          attempts={attempts}
           result={progress[challenge.id]}
           isSolvedNow={solvedNow}
           earnedStarsNow={earnedStarsNow}
@@ -649,13 +648,13 @@ export const PulleySim: React.FC<PulleySimProps> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-slate-200 bg-slate-50 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
             <div className="p-3.5">
-              <div className="text-xs text-slate-500">Força que apliques (P)</div>
+              <div className="text-xs text-slate-500">Força que apliques (F)</div>
               <div className={`font-mono text-base font-semibold mt-0.5 ${canPhysicallyLift ? 'text-sky-700' : 'text-red-600'}`}>
                 {appliedForce} N
               </div>
             </div>
             <div className="p-3.5">
-              <div className="text-xs text-slate-500">Impuls real (P × AM)</div>
+              <div className="text-xs text-slate-500">Impuls real (F × AM)</div>
               <div className={`font-mono text-base font-semibold mt-0.5 ${canPhysicallyLift ? 'text-emerald-700' : 'text-red-600'}`}>
                 {effectiveUpwardForce} N / {loadForce} N
               </div>
@@ -686,7 +685,7 @@ export const PulleySim: React.FC<PulleySimProps> = ({
               Força i configuració
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Tria el muntatge, ajusta quanta força fas (P) i mantén premut per estirar!
+              Tria el muntatge, ajusta quanta força fas (F) i mantén premut per estirar!
             </p>
           </div>
 
@@ -694,7 +693,7 @@ export const PulleySim: React.FC<PulleySimProps> = ({
           <div className="space-y-1.5">
             <div className="flex justify-between text-xs">
               <label htmlFor="pulley-applied" className="font-medium text-slate-700">
-                Força aplicada (P)
+                Força aplicada (F)
               </label>
               <span className="font-mono font-semibold text-sky-700">{appliedForce} N</span>
             </div>
@@ -840,7 +839,7 @@ function drawPullHandle(
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '700 10px "IBM Plex Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('↓ P', x, y + 14);
+  ctx.fillText('↓ F', x, y + 14);
 
   ctx.fillStyle = ok ? '#913c08' : '#B91C1C';
   ctx.font = '700 11px "IBM Plex Mono", monospace';

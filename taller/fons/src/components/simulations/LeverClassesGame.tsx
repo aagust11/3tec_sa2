@@ -11,6 +11,7 @@ interface LeverClassesGameProps {
 }
 
 type RoleKey = 'F' | 'R' | 'P';
+const roleLabel = (role: RoleKey) => ({F:'Fulcre',R:'R',P:'F'})[role];
 
 export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
   progress,
@@ -152,9 +153,9 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
     const attempts = savedAttempts(id,progress[id]?.attempts) + 1;
     const ok = slots.every(Boolean) && slots[1] === expected;
     recordEvidence(id, ok, {
-      Esquerra:slots[0], Centre:slots[1], Dreta:slots[2], Intent:attempts,
+      Esquerra:slots[0] && roleLabel(slots[0]), Centre:slots[1] && roleLabel(slots[1]), Dreta:slots[2] && roleLabel(slots[2]), Intent:attempts,
       ...(ok ? {Estrelles:3} : {}),
-    }, builderSnapshot(slots));
+    }, builderSnapshot(slots.map(role=>role && roleLabel(role))));
 
     if (ok) {
       soundFX.playSuccess();
@@ -193,7 +194,7 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
             Laboratori dels Gèneres de les Palanques
           </h2>
           <p className="text-xs text-slate-600 mt-0.5">
-            Identifica el Fulcre (F), la Resistència (R) i la Potència (P) en objectes quotidians ·{' '}
+            Identifica el fulcre, la resistència (R) i la força aplicada (F) en objectes quotidians ·{' '}
             <span className="font-mono font-semibold text-slate-800">
               {completedCount} / {LEVER_OBJECTS.length} objectes resolts
             </span>
@@ -400,9 +401,9 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
                   <div className="flex flex-wrap gap-2">
                     {(
                       [
-                        { key: 'F', label: 'F · Fulcre', color: 'bg-slate-900 text-white' },
+                        { key: 'F', label: 'Fulcre', color: 'bg-slate-900 text-white' },
                         { key: 'R', label: 'R · Resistència', color: 'bg-amber-600 text-white' },
-                        { key: 'P', label: 'P · Potència', color: 'bg-sky-600 text-white' },
+                        { key: 'P', label: 'F · Força', color: 'bg-sky-600 text-white' },
                       ] as const
                     ).map((tool) => {
                       const active = activeTool === tool.key;
@@ -482,7 +483,7 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
                 {verifiedState === 'wrong' && (
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600">
                     <XCircle className="w-4 h-4" aria-hidden="true" />
-                    Revisa on has situat F, R, P o el gènere seleccionat.
+                    Revisa on has situat el fulcre, R, F o el gènere seleccionat.
                   </span>
                 )}
               </div>
@@ -513,7 +514,7 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
               {currentBuilder.prompt}
             </h3>
             <p className="text-xs text-slate-600 mt-1">
-              Assigna F (Fulcre), R (Resistència) i P (Potència) a les tres posicions de la barra. Recorda que el gènere depèn de quin element queda al mig!
+              Assigna el fulcre, R (resistència) i F (força aplicada) a les tres posicions de la barra. Recorda que el gènere depèn de quin element queda al mig!
             </p>
           </div>
 
@@ -545,12 +546,12 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
                           : 'bg-slate-50 text-slate-400 border-dashed border-slate-300'
                       }`}
                     >
-                      {val ?? '?'}
+                      {val ? roleLabel(val) : '?'}
                     </div>
                     <div className="flex gap-1">
                       {(['F', 'R', 'P'] as RoleKey[]).map((role) => (
                         <button
-                          key={role}
+                          key={roleLabel(role)}
                           type="button"
                           onClick={() => handleAssignBuilderSlot(slotIdx, role)}
                           className={`px-2 py-1 text-xs font-mono font-semibold rounded border cursor-pointer transition-colors ${
@@ -559,7 +560,7 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
                               : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                           }`}
                         >
-                          {role}
+                          {roleLabel(role)}
                         </button>
                       ))}
                     </div>
@@ -610,7 +611,7 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
             {builderFeedback === 'wrong' && (
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600">
                 <XCircle className="w-4 h-4" aria-hidden="true" />
-                Recorda: 1r gènere = F al mig · 2n gènere = R al mig · 3r gènere = P al mig.
+                Recorda: 1r gènere: fulcre al mig · 2n gènere: R al mig · 3r gènere: F al mig.
               </span>
             )}
           </div>

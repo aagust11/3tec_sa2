@@ -28,7 +28,7 @@ const TAB_TITLES: Record<MachineTab, { heading: string; lead: string }> = {
   },
   generes: {
     heading: 'Gèneres de les palanques en objectes reals',
-    lead: 'Localitza el fulcre (F), la resistència (R) i la potència (P) en eines quotidianes i classifica-les.',
+    lead: 'Localitza el fulcre, la resistència (R) i la potència (P) en eines quotidianes i classifica-les.',
   },
   'pla-inclinat': {
     heading: 'Pla inclinat i fregament',
@@ -48,7 +48,7 @@ const entries: Record<MachineTab, RegisterEntry[]> = {
   palanques:LEVER_CHALLENGES,
   generes:[
     ...LEVER_OBJECTS.map(object=>({id:'genere-'+object.id,title:object.name,
-      description:'Marca el fulcre (F), la resistència (R) i el punt d’aplicació de la força (P). Indica el gènere de la palanca.'})),
+      description:'Marca el fulcre, la resistència (R) i el punt d’aplicació de la força (F). Indica el gènere de la palanca.'})),
     ...BUILDER_PROMPTS.map((item,i)=>({id:'builder-'+i,title:`Muntatge ${i+1}`,description:item.prompt})),
   ],
   'pla-inclinat':INCLINED_CHALLENGES,
@@ -206,14 +206,7 @@ export default function App() {
               <span className="font-mono">
                 {stats.completed}/{stats.total} reptes fets
               </span>
-              {stats.totalAttempts > 0 && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono text-slate-500">
-                    {stats.totalAttempts} intents
-                  </span>
-                </>
-              )}
+
             </div>
 
             {activeTab !== 'generes' && (

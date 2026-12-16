@@ -41,12 +41,12 @@ export const FormulaGuideModal: React.FC<FormulaGuideModalProps> = ({
             </h3>
             <p>
               Una màquina simple no crea energia: redueix la força necessària (
-              <strong className="text-sky-700">Potència, P</strong>) per vèncer una càrrega (
+              <strong className="text-sky-700">Força aplicada, F</strong>) per vèncer una càrrega (
               <strong className="text-amber-700">Resistència, R</strong>) a canvi d’augmentar la
-              distància recorreguda (<em>W = P · dP = R · dR</em>).
+              distància recorreguda (<em>W = F · dF = R · dR</em>).
             </p>
             <div className="font-mono text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-900">
-              AM = R / P &nbsp;&nbsp;|&nbsp;&nbsp; Si AM &gt; 1: guanyem força &nbsp;&nbsp;|&nbsp;&nbsp; Si AM &lt; 1: guanyem velocitat o precisió
+              AM = R / F &nbsp;&nbsp;|&nbsp;&nbsp; Si AM &gt; 1: guanyem força &nbsp;&nbsp;|&nbsp;&nbsp; Si AM &lt; 1: guanyem velocitat o precisió
             </div>
           </section>
 
@@ -58,23 +58,23 @@ export const FormulaGuideModal: React.FC<FormulaGuideModalProps> = ({
               En equilibri, el moment de la potència iguala el moment de la resistència respecte del fulcre (F):
             </p>
             <div className="font-mono text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-900">
-              P · bP = R · bR
+              F · dF = R · dR
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
                 <div className="font-semibold text-slate-900">1r gènere (F al mig)</div>
                 <p className="text-xs text-slate-600 mt-1">
-                  El fulcre és entre P i R. Segons on sigui F, l’AM pot ser major, igual o menor que 1. Ex.: tisores, balancí, rem.
+                  El fulcre és entre F i R. Segons on sigui el fulcre, l’AM pot ser major, igual o menor que 1. Ex.: tisores, balancí, rem.
                 </p>
               </div>
               <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
                 <div className="font-semibold text-slate-900">2n gènere (R al mig)</div>
                 <p className="text-xs text-slate-600 mt-1">
-                  La resistència és entre F i P. Com que bP &gt; bR sempre, sempre té AM &gt; 1. Ex.: carretó, trencanous.
+                  La resistència és entre el fulcre i F. Com que dF &gt; dR sempre, sempre té AM &gt; 1. Ex.: carretó, trencanous.
                 </p>
               </div>
               <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
-                <div className="font-semibold text-slate-900">3r gènere (P al mig)</div>
+                <div className="font-semibold text-slate-900">3r gènere (F al mig)</div>
                 <p className="text-xs text-slate-600 mt-1">
                   La potència s’aplica entre F i R. Sempre té AM &lt; 1, però dona precisió i recorregut. Ex.: pinces, braç, canya.
                 </p>
@@ -90,7 +90,7 @@ export const FormulaGuideModal: React.FC<FormulaGuideModalProps> = ({
               En una rampa d’angle <em>α</em> (o altura <em>h</em> i longitud <em>L</em>) amb coeficient de fregament <em>μ</em>:
             </p>
             <div className="font-mono text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-900">
-              F∥ = m · g · sin(α) &nbsp;&nbsp;|&nbsp;&nbsp; FN = m · g · cos(α) &nbsp;&nbsp;|&nbsp;&nbsp; Ff = μ · FN &nbsp;&nbsp;|&nbsp;&nbsp; P ≥ F∥ + Ff
+              F∥ = m · g · sin(α) &nbsp;&nbsp;|&nbsp;&nbsp; FN = m · g · cos(α) &nbsp;&nbsp;|&nbsp;&nbsp; Ff = μ · FN &nbsp;&nbsp;|&nbsp;&nbsp; F ≥ F∥ + Ff
             </div>
           </section>
 
@@ -101,19 +101,19 @@ export const FormulaGuideModal: React.FC<FormulaGuideModalProps> = ({
             <ul className="list-disc pl-5 space-y-1 text-slate-600">
               <li>
                 <strong className="text-slate-900">Politja fixa:</strong>{' '}
-                <span className="font-mono text-slate-800">P = R</span> (AM = 1). Només canvia la direcció de la força.
+                <span className="font-mono text-slate-800">F = R</span> (AM = 1). Només canvia la direcció de la força.
               </li>
               <li>
                 <strong className="text-slate-900">Politja mòbil:</strong>{' '}
-                <span className="font-mono text-slate-800">P = R / 2</span> (AM = 2). Estires el doble de corda.
+                <span className="font-mono text-slate-800">F = R / 2</span> (AM = 2). Estires el doble de corda.
               </li>
               <li>
                 <strong className="text-slate-900">Polispast factorial:</strong>{' '}
-                <span className="font-mono text-slate-800">P = R / n</span> (on <em>n</em> és el nombre total de politges o trams de corda).
+                <span className="font-mono text-slate-800">F = R / n</span> (on <em>n</em> és el nombre total de politges o trams de corda).
               </li>
               <li>
                 <strong className="text-slate-900">Polispast exponencial:</strong>{' '}
-                <span className="font-mono text-slate-800">P = R / 2ⁿ</span> (on <em>n</em> és el nombre de politges mòbils).
+                <span className="font-mono text-slate-800">F = R / 2ⁿ</span> (on <em>n</em> és el nombre de politges mòbils).
               </li>
             </ul>
           </section>
@@ -126,7 +126,7 @@ export const FormulaGuideModal: React.FC<FormulaGuideModalProps> = ({
               És un cilindre de radi <em>r</em> unit a una maneta de radi <em>Rm</em>. L’equilibri de moments segueix la llei de la palanca rotacional:
             </p>
             <div className="font-mono text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-900">
-              P · Rm = R · r &nbsp;&nbsp;⇒&nbsp;&nbsp; P = R · (r / Rm) &nbsp;&nbsp;|&nbsp;&nbsp; AM = Rm / r
+              F · Rm = R · r &nbsp;&nbsp;⇒&nbsp;&nbsp; F = R · (r / Rm) &nbsp;&nbsp;|&nbsp;&nbsp; AM = Rm / r
             </div>
           </section>
         </div>

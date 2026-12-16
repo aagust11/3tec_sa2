@@ -10,7 +10,6 @@ interface ChallengeBannerProps {
   title: string;
   description: string;
   hint: string;
-  attempts: number;
   result?: ChallengeResult;
   isSolvedNow: boolean;
   earnedStarsNow?: 1 | 2 | 3;
@@ -28,7 +27,6 @@ export const ChallengeBanner: React.FC<ChallengeBannerProps> = ({
   title,
   description,
   hint,
-  attempts,
   result,
   isSolvedNow,
   earnedStarsNow,
@@ -53,10 +51,6 @@ export const ChallengeBanner: React.FC<ChallengeBannerProps> = ({
               {kind === 'limit' ? 'Repte de valor límit' : 'Repte pràctic'}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono text-slate-700">
-              Intents: {attempts}
-            </span>
-            <span aria-hidden="true">·</span>
             {isSolvedNow ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -65,7 +59,7 @@ export const ChallengeBanner: React.FC<ChallengeBannerProps> = ({
             ) : result?.completed ? (
               <span className="inline-flex items-center gap-1 text-emerald-700">
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                Completat ({result.stars}★{result.bestAttempts ? ` · mín. ${result.bestAttempts} intents` : ''})
+                Completat ({result.stars}★)
               </span>
             ) : (
               <span>En curs</span>
@@ -166,7 +160,6 @@ export const ChallengeBanner: React.FC<ChallengeBannerProps> = ({
                 />
               ))}
             </span>
-            <span className="font-mono text-emerald-700">· Resolt en {attempts} intents</span>
           </div>
           <span className="font-mono text-emerald-700">
             Progrés desat automàticament

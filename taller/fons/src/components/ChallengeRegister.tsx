@@ -32,10 +32,8 @@ function result(entry: RegisterEntry, evidence: ReturnType<typeof readEvidence>)
 function score(evidence: ReturnType<typeof readEvidence>) {
   if (!evidence?.completed) return '';
   const stars = evidence.values.Estrelles;
-  const attempts = evidence.values.Intent;
   const parts: string[] = [];
   if (typeof stars === 'number') parts.push(`Puntuació obtinguda: ${stars}/3 ★`);
-  if (typeof attempts === 'number') parts.push(attempts === 1 ? 'Resolt en 1 intent' : `Resolt en ${attempts} intents`);
   return parts.join(' · ');
 }
 
@@ -43,7 +41,7 @@ function exportCode(title: string, entries: RegisterEntry[]) {
   const rows = entries.map((entry,i)=>{
   const evidence = readEvidence(entry.id);
   const statement = emphasized(entry.description).map((part,i)=>i%2?`<strong>${escape(part)}</strong>`:escape(part)).join('');
-  const data = evidence ? `<p>${date(evidence.date)}</p><dl>${Object.entries(evidence.values).map(([label,value])=>
+  const data = evidence ? `<p>${date(evidence.date)}</p><dl>${Object.entries(evidence.values).filter(([label])=>label !== 'Intent').map(([label,value])=>
     `<dt>${escape(label)}</dt><dd>${escape(display(value))}</dd>`).join('')}</dl>${evidence.image ? `<img alt="Captura de la comprovació" src="${escape(evidence.image)}">` : ''}` :
     '<p>Encara no hi ha cap comprovació registrada.</p>';
   const previous = isEarlierVariant(entry,evidence) ? `<p>Comprovació amb una càrrega anterior · ${status(evidence)}${score(evidence) ? ' · '+score(evidence) : ''}</p>` : '';
@@ -96,7 +94,7 @@ export function ChallengeRegister({title,entries}: {title:string; entries:Regist
             {!isEarlierVariant(entry,evidence) && score(evidence) && <p>{score(evidence)}</p>}
             {evidence && <details><summary>Dades de l’última comprovació</summary>
               {isEarlierVariant(entry,evidence) && <p>Comprovació amb una càrrega anterior · {status(evidence)}{score(evidence) && ` · ${score(evidence)}`}</p>}
-              <p>{date(evidence.date)}</p><dl>{Object.entries(evidence.values).map(([label,value])=>
+              <p>{date(evidence.date)}</p><dl>{Object.entries(evidence.values).filter(([label])=>label !== 'Intent').map(([label,value])=>
                 <div key={label}><dt>{label}</dt><dd>{display(value)}</dd></div>)}</dl>
               {evidence.image && <img alt="Captura de la comprovació" loading="lazy" src={evidence.image}/>}
             </details>}

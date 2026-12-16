@@ -14,8 +14,8 @@ export const LEVER_CHALLENGES: LeverChallenge[] = vary<LeverChallenge>([
     kind: 'standard',
     title: 'El balancí del pati (1r gènere)',
     description:
-      'Equilibra una càrrega de 300 N situant el fulcre al mig (1r gènere) i fent una potència màxima de 150 N.',
-    hint: 'En una palanca de 1r gènere, el fulcre (F) està entre R i P. Per reduir P a la meitat, el braç de potència (bP) ha de ser el doble que el de resistència (bR).',
+      'Equilibra una càrrega de 300 N situant el fulcre al mig (1r gènere) i fent una força aplicada màxima de 150 N.',
+    hint: 'En una palanca de 1r gènere, el fulcre està entre R i F. Per reduir F a la meitat, el braç de força aplicada (dF) ha de ser el doble que el de resistència (dR).',
     requiredClass: 1,
     resistanceForce: 300,
     maxEffortForce: 150,
@@ -34,8 +34,8 @@ export const LEVER_CHALLENGES: LeverChallenge[] = vary<LeverChallenge>([
     kind: 'standard',
     title: 'El carretó d’obra (2n gènere)',
     description:
-      'Construeix una palanca de 2n gènere (resistència entre fulcre i potència) per equilibrar 400 N sense superar 140 N.',
-    hint: 'Col·loca el fulcre (F) a un extrem, la resistència (R) prop del fulcre i estira la potència (P) cap amunt a l’altre extrem!',
+      'Construeix una palanca de 2n gènere (resistència entre fulcre i força aplicada) per equilibrar 400 N sense superar 140 N.',
+    hint: 'Col·loca el fulcre a un extrem, la resistència (R) prop del fulcre i estira la força aplicada (F) cap amunt a l’altre extrem!',
     requiredClass: 2,
     resistanceForce: 400,
     maxEffortForce: 140,
@@ -54,8 +54,8 @@ export const LEVER_CHALLENGES: LeverChallenge[] = vary<LeverChallenge>([
     kind: 'standard',
     title: 'Pinces de precisió (3r gènere)',
     description:
-      'Configura una palanca de 3r gènere (la potència al mig!) que sostingui una resistència de 90 N aplicant com a màxim 240 N.',
-    hint: 'En el 3r gènere sempre cal més força que resistència (AM < 1), perquè guanyem precisió i recorregut. Apropa P a R perquè bP sigui el màxim de gran possible.',
+      'Configura una palanca de 3r gènere (la força aplicada al mig!) que sostingui una resistència de 90 N aplicant com a màxim 240 N.',
+    hint: 'En el 3r gènere sempre cal més força que resistència (AM < 1), perquè guanyem precisió i recorregut. Apropa F a R perquè dF sigui el màxim de gran possible.',
     requiredClass: 3,
     resistanceForce: 90,
     maxEffortForce: 240,
@@ -74,8 +74,8 @@ export const LEVER_CHALLENGES: LeverChallenge[] = vary<LeverChallenge>([
     kind: 'limit',
     title: 'Valor límit: Aixecar el roc gegant',
     description:
-      'Les posicions estan fixades (F = 1,4 m, R = 0,6 m, P = 5,4 m). Troba la potència límit mínima (amb el marge de la comprovació) a partir de la qual la palanca venç els 600 N!',
-    hint: 'Calcula o prova per assaig-error: bR = 0,8 m i bP = 4,0 m. A partir de quina P exacta es compleix P · bP ≥ R · bR?',
+      'La palanca té les distàncies fixades: dR = 0,8 m i dF = 4,0 m. Troba la força aplicada límit mínima (amb el marge de la comprovació) a partir de la qual la palanca venç els 600 N!',
+    hint: 'Calcula o prova per assaig-error: dR = 0,8 m i dF = 4,0 m. A partir de quina F exacta es compleix F · dF ≥ R · dR?',
     requiredClass: 1,
     resistanceForce: 600,
     maxEffortForce: 600,
@@ -96,8 +96,8 @@ export const LEVER_CHALLENGES: LeverChallenge[] = vary<LeverChallenge>([
     kind: 'limit',
     title: 'Valor límit: El trencanous exacte',
     description:
-      'Palanca de 2n gènere fixa (F = 0,5 m, R = 1,7 m, P = 5,3 m). La nou resisteix 480 N. Troba la força mínima exacta (amb el marge de la comprovació) per aixecar-la!',
-    hint: 'bR = 1,2 m i bP = 4,8 m (AM = 4). Prova forces creixents fins veure en quin valor exacte la barra comença a girar cap amunt.',
+      'Palanca de 2n gènere amb distàncies fixades: dR = 1,2 m i dF = 4,8 m. La nou resisteix 480 N. Troba la força mínima exacta (amb el marge de la comprovació) per aixecar-la!',
+    hint: 'dR = 1,2 m i dF = 4,8 m (AM = 4). Prova forces creixents fins veure en quin valor exacte la barra comença a girar cap amunt.',
     requiredClass: 2,
     resistanceForce: 480,
     maxEffortForce: 480,
@@ -118,8 +118,8 @@ export const LEVER_CHALLENGES: LeverChallenge[] = vary<LeverChallenge>([
     kind: 'standard',
     title: 'Avantatge mecànic extrem (6:1)',
     description:
-      'Mou el fulcre, la càrrega i la potència lliurement per aixecar 540 N amb només 90 N com a màxim.',
-    hint: 'Necessites que bP sigui com a mínim 6 vegades més gran que bR (ex.: bR = 0,7 m i bP = 4,5 m).',
+      'Mou el fulcre, la càrrega i la força aplicada lliurement per aixecar 540 N amb només 90 N com a màxim.',
+    hint: 'Necessites que dF sigui com a mínim 6 vegades més gran que dR (ex.: dR = 0,7 m i dF = 4,5 m).',
     resistanceForce: 540,
     maxEffortForce: 90,
     initialFulcrum: 3.0,
@@ -144,7 +144,7 @@ export const INCLINED_CHALLENGES: InclinedChallenge[] = vary<InclinedChallenge>(
     title: 'La rampa del camió',
     description:
       'Puja una caixa de 40 kg (392 N) fins a 2,0 m sobre fusta polida sense superar els 220 N de força de tracció.',
-    hint: 'Redueix l’angle de la rampa per baixar F∥, i ajusta la força de tracció (P) perquè superi F∥ + Ff.',
+    hint: 'Redueix l’angle de la rampa per baixar F∥, i ajusta la força de tracció (F) perquè superi F∥ + Ff.',
     massKg: 40,
     targetHeight: 2.0,
     maxEffortForce: 220,
@@ -204,7 +204,7 @@ export const INCLINED_CHALLENGES: InclinedChallenge[] = vary<InclinedChallenge>(
     title: 'Valor límit: Angle màxim de la rampa',
     description:
       'El motor només pot fer 210 N sobre fusta (μ = 0,22) amb 40 kg. Troba l’angle màxim (marge ±2°) amb què encara aconsegueixes pujar la caixa!',
-    hint: 'Amb P = 210 N fixat, prova angles al voltant de 18°–26° fins trobar el pendent límit abans que deixi de pujar.',
+    hint: 'Amb F = 210 N fixat, prova angles al voltant de 18°–26° fins trobar el pendent límit abans que deixi de pujar.',
     massKg: 40,
     targetHeight: 2.0,
     maxEffortForce: 210,
@@ -246,7 +246,7 @@ export const PULLEY_CHALLENGES: PulleyChallenge[] = vary<PulleyChallenge>([
     title: 'Canvi de direcció (Politja fixa)',
     description:
       'Aixeca 120 N fins a 2,2 m amb una politja fixa. Regula tu mateix la força aplicada (sense superar 150 N) per comprovar quan puja!',
-    hint: 'En una politja fixa, P ha de superar R (120 N). Si poses 100 N veuràs que no té prou força!',
+    hint: 'En una politja fixa, F ha de superar R (120 N). Si poses 100 N veuràs que no té prou força!',
     loadForce: 120,
     maxEffortForce: 150,
     targetLiftHeight: 2.2,
@@ -339,7 +339,7 @@ export const WINCH_CHALLENGES: WinchChallenge[] = vary<WinchChallenge>([
     title: 'Treure aigua del pou',
     description:
       'Ajusta la maneta i la força que hi fas (màx. 85 N) per pujar una galleda de 240 N fins a 3,0 m.',
-    hint: 'La llei del torn diu P · Rm ≥ R · r. Si fas poca força o la maneta és massa curta, el pes guanyarà i la galleda caurà!',
+    hint: 'La llei del torn diu F · Rm ≥ R · r. Si fas poca força o la maneta és massa curta, el pes guanyarà i la galleda caurà!',
     loadForce: 240,
     maxEffortForce: 85,
     targetHeight: 3.0,
@@ -398,7 +398,7 @@ export const WINCH_CHALLENGES: WinchChallenge[] = vary<WinchChallenge>([
     title: 'Valor límit: Maneta mínima necessària',
     description:
       'Tambor fixat a r = 14 cm, càrrega de 420 N i només pots fer 120 N de força. Troba el radi mínim de maneta Rm (marge de 3 cm per sobre del mínim) perquè el torn funcioni!',
-    hint: 'Cal que Rm ≥ (R · r) / P = (420 · 14) / 120. Ves allargant la maneta fins al punt exacte on comença a aixecar!',
+    hint: 'Cal que Rm ≥ (R · r) / F = (420 · 14) / 120. Ves allargant la maneta fins al punt exacte on comença a aixecar!',
     loadForce: 420,
     maxEffortForce: 120,
     targetHeight: 2.8,
@@ -444,11 +444,11 @@ export const LEVER_OBJECTS: LeverObjectItem[] = [
     leverClass: 1,
     summary: 'El cargol central actua com a fulcre entre la mà i les fulles de tall.',
     physicsExplanation:
-      'És una palanca de 1r gènere perquè el fulcre (F, el cargol) se situa entre la potència (P, els dits als mànecs) i la resistència (R, el material que tallem).',
+      'És una palanca de 1r gènere perquè el fulcre (Suport, el cargol) se situa entre la força aplicada (F, els dits als mànecs) i la resistència (R, el material que tallem).',
     svgType: 'tisores',
     points: {
-      P: { x: 64, y: 88, label: 'Dits (P)' },
-      F: { x: 164, y: 90, label: 'Cargol (F)' },
+      P: { x: 64, y: 88, label: 'Dits (F)' },
+      F: { x: 164, y: 90, label: 'Cargol (Suport)' },
       R: { x: 254, y: 90, label: 'Fulla de tall (R)' },
     },
   },
@@ -458,12 +458,12 @@ export const LEVER_OBJECTS: LeverObjectItem[] = [
     leverClass: 2,
     summary: 'La roda davantera és el fulcre i la càrrega queda al mig entre la roda i les mans.',
     physicsExplanation:
-      'És una palanca de 2n gènere perquè la resistència (R, la sorra/càrrega) es troba entre el fulcre (F, l’eix de la roda) i la potència (P, els mànecs). Sempre té avantatge mecànic (AM > 1).',
+      'És una palanca de 2n gènere perquè la resistència (R, la sorra/càrrega) es troba entre el fulcre (Suport, l’eix de la roda) i la força aplicada (F, els mànecs). Sempre té avantatge mecànic (AM > 1).',
     svgType: 'carreto',
     points: {
-      F: { x: 66, y: 132, label: 'Roda (F)' },
+      F: { x: 66, y: 132, label: 'Roda (Suport)' },
       R: { x: 146, y: 88, label: 'Càrrega (R)' },
-      P: { x: 274, y: 74, label: 'Mànecs (P)' },
+      P: { x: 274, y: 74, label: 'Mànecs (F)' },
     },
   },
   {
@@ -472,11 +472,11 @@ export const LEVER_OBJECTS: LeverObjectItem[] = [
     leverClass: 3,
     summary: 'La unió posterior és el fulcre i pressionem al centre per subjectar amb la punta.',
     physicsExplanation:
-      'És una palanca de 3r gènere perquè la potència (P, els dits al mig) s’aplica entre el fulcre (F, l’extrem unit) i la resistència (R, la punta). Sacrifica força per guanyar precisió.',
+      'És una palanca de 3r gènere perquè la força aplicada (F, els dits al mig) s’aplica entre el fulcre (Suport, l’extrem unit) i la resistència (R, la punta). Sacrifica força per guanyar precisió.',
     svgType: 'pinces',
     points: {
-      F: { x: 48, y: 90, label: 'Unió posterior (F)' },
-      P: { x: 160, y: 84, label: 'Pressió dels dits (P)' },
+      F: { x: 48, y: 90, label: 'Unió posterior (Suport)' },
+      P: { x: 160, y: 84, label: 'Pressió dels dits (F)' },
       R: { x: 278, y: 90, label: 'Punta de subjecció (R)' },
     },
   },
@@ -486,12 +486,12 @@ export const LEVER_OBJECTS: LeverObjectItem[] = [
     leverClass: 2,
     summary: 'La frontissa queda a un extrem, la nou al centre i estrenyem des de les puntes.',
     physicsExplanation:
-      'Palanca de 2n gènere: la resistència (R, la closca de la nou) està entre el fulcre (F, la frontissa) i la potència (P, les mans als extrems). Multiplica molt la força!',
+      'Palanca de 2n gènere: la resistència (R, la closca de la nou) està entre el fulcre (Suport, la frontissa) i la força aplicada (F, les mans als extrems). Multiplica molt la força!',
     svgType: 'trencanous',
     points: {
-      F: { x: 56, y: 90, label: 'Frontissa (F)' },
+      F: { x: 56, y: 90, label: 'Frontissa (Suport)' },
       R: { x: 132, y: 90, label: 'Nou (R)' },
-      P: { x: 264, y: 76, label: 'Extrems del mànec (P)' },
+      P: { x: 264, y: 76, label: 'Extrems del mànec (F)' },
     },
   },
   {
@@ -500,12 +500,12 @@ export const LEVER_OBJECTS: LeverObjectItem[] = [
     leverClass: 1,
     summary: 'El suport central pivota amb un infant a cada extrem.',
     physicsExplanation:
-      'Clàssic exemple de 1r gènere: el fulcre (F) és al centre, amb la resistència (R) a un costat i la potència (P) a l’altre costat.',
+      'Clàssic exemple de 1r gènere: el fulcre és al centre, amb la resistència (R) a un costat i la força aplicada (F) a l’altre costat.',
     svgType: 'balanci',
     points: {
       R: { x: 56, y: 86, label: 'Càrrega (R)' },
-      F: { x: 160, y: 112, label: 'Suport central (F)' },
-      P: { x: 264, y: 86, label: 'Força aplicada (P)' },
+      F: { x: 160, y: 112, label: 'Suport central (Suport)' },
+      P: { x: 264, y: 86, label: 'Força aplicada (F)' },
     },
   },
   {
@@ -514,11 +514,11 @@ export const LEVER_OBJECTS: LeverObjectItem[] = [
     leverClass: 3,
     summary: 'La mà inferior recolza la base i la mà davantera estira cap amunt el peix.',
     physicsExplanation:
-      'Palanca de 3r gènere: el fulcre (F) és el pom recolzat al cos/mà inferior, la potència (P) és la mà que estira al mig, i la resistència (R) és el peix a la punta. Aconsegueix gran velocitat de desplaçament!',
+      'Palanca de 3r gènere: el fulcre és el pom recolzat al cos/mà inferior, la força aplicada (F) és la mà que estira al mig, i la resistència (R) és el peix a la punta. Aconsegueix gran velocitat de desplaçament!',
     svgType: 'canya',
     points: {
-      F: { x: 46, y: 128, label: 'Base recolzada (F)' },
-      P: { x: 122, y: 108, label: 'Mà que estira (P)' },
+      F: { x: 46, y: 128, label: 'Base recolzada (Suport)' },
+      P: { x: 122, y: 108, label: 'Mà que estira (F)' },
       R: { x: 274, y: 66, label: 'Peix a la punta (R)' },
     },
   },
@@ -528,11 +528,11 @@ export const LEVER_OBJECTS: LeverObjectItem[] = [
     leverClass: 3,
     summary: 'La frontissa posterior pivota, premem al cos i la grapa surt per la punta.',
     physicsExplanation:
-      'Quan l’agafem com una pinça o premem al mig del braç superior, la potència (P) està entre el fulcre posterior (F) i la grapa a la punta (R): 3r gènere!',
+      'Quan l’agafem com una pinça o premem al mig del braç superior, la força aplicada (F) està entre el fulcre posterior (F) i la grapa a la punta (R): 3r gènere!',
     svgType: 'grapadora',
     points: {
-      F: { x: 58, y: 112, label: 'Frontissa (F)' },
-      P: { x: 170, y: 74, label: 'Mà prement (P)' },
+      F: { x: 58, y: 112, label: 'Frontissa (Suport)' },
+      P: { x: 170, y: 74, label: 'Mà prement (F)' },
       R: { x: 262, y: 102, label: 'Sortida de la grapa (R)' },
     },
   },
@@ -542,11 +542,11 @@ export const LEVER_OBJECTS: LeverObjectItem[] = [
     leverClass: 1,
     summary: 'L’escalam de la barca fa de fulcre entre les mans i la pala dins l’aigua.',
     physicsExplanation:
-      'Palanca de 1r gènere: l’escalam subjectat a la barca és el fulcre (F), situat entre la potència (P, les mans del remer) i la resistència (R, l’empenta de l’aigua a la pala).',
+      'Palanca de 1r gènere: l’escalam subjectat a la barca és el fulcre, situat entre la força aplicada (F, les mans del remer) i la resistència (R, l’empenta de l’aigua a la pala).',
     svgType: 'rem',
     points: {
-      P: { x: 64, y: 72, label: 'Mans del remer (P)' },
-      F: { x: 146, y: 92, label: 'Escalam de la barca (F)' },
+      P: { x: 64, y: 72, label: 'Mans del remer (F)' },
+      F: { x: 146, y: 92, label: 'Escalam de la barca (Suport)' },
       R: { x: 256, y: 120, label: 'Pala dins l’aigua (R)' },
     },
   },
@@ -556,11 +556,11 @@ export const LEVER_OBJECTS: LeverObjectItem[] = [
     leverClass: 3,
     summary: 'El colze és l’articulació (fulcre), el bíceps estira l’avantbraç i la mà sosté el pes.',
     physicsExplanation:
-      'El nostre cos està ple de palanques de 3r gènere! El colze és el fulcre (F), el tendó del bíceps aplica la potència (P) molt a prop del colze, i la càrrega (R) és a la mà.',
+      'El nostre cos està ple de palanques de 3r gènere! El colze és el fulcre, el tendó del bíceps aplica la força aplicada (F) molt a prop del colze, i la càrrega (R) és a la mà.',
     svgType: 'brac',
     points: {
-      F: { x: 64, y: 118, label: 'Colze (F)' },
-      P: { x: 118, y: 106, label: 'Inserció del bíceps (P)' },
+      F: { x: 64, y: 118, label: 'Colze (Suport)' },
+      P: { x: 118, y: 106, label: 'Inserció del bíceps (F)' },
       R: { x: 258, y: 108, label: 'Pes a la mà (R)' },
     },
   },
@@ -577,7 +577,7 @@ export const BUILDER_PROMPTS = [
       },
       {
         targetClass: 3 as LeverClass,
-        prompt: 'Construeix una palanca de 3r gènere (com unes pinces o el braç humà). On s’aplica la potència?',
+        prompt: 'Construeix una palanca de 3r gènere (com unes pinces o el braç humà). On s’aplica la força aplicada?',
       },
       {
         targetClass: 2 as LeverClass,

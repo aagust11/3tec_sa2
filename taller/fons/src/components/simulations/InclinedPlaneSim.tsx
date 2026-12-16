@@ -268,7 +268,7 @@ export const InclinedPlaneSim: React.FC<InclinedPlaneSimProps> = ({
                   soundFX.playError();
                   setIsPulling(false);
                   setFeedbackMessage(
-                    `Puja fins dalt! Però ${s.pullForce} N és massa sobrat: abaixa P per trobar el valor límit mínim.`
+                    `Puja fins dalt! Però ${s.pullForce} N és massa sobrat: abaixa F per trobar el valor límit mínim.`
                   );
                 }
               }
@@ -477,7 +477,7 @@ export const InclinedPlaneSim: React.FC<InclinedPlaneSimProps> = ({
 
         if (s.isPulling) {
           const pLen = Math.min(82, s.pullForce * vecScale);
-          drawVec(ctx, crateCenterX, crateCenterY, crateCenterX + ux * pLen, crateCenterY + uy * pLen, '#ad490b', `P=${s.pullForce}N`);
+          drawVec(ctx, crateCenterX, crateCenterY, crateCenterX + ux * pLen, crateCenterY + uy * pLen, '#ad490b', `F=${s.pullForce}N`);
         }
 
         const parLen = wLen * Math.sin(r);
@@ -515,7 +515,6 @@ export const InclinedPlaneSim: React.FC<InclinedPlaneSimProps> = ({
           title={challenge.title}
           description={challenge.description}
           hint={challenge.hint}
-          attempts={attempts}
           result={progress[challenge.id]}
           isSolvedNow={solvedNow}
           earnedStarsNow={earnedStarsNow}
@@ -652,7 +651,7 @@ export const InclinedPlaneSim: React.FC<InclinedPlaneSimProps> = ({
           <div className="space-y-1.5">
             <div className="flex justify-between text-xs">
               <label htmlFor="incline-pull" className="font-medium text-slate-700">
-                Força de tracció (P)
+                Força de tracció (F)
               </label>
               <span className="font-mono font-semibold text-sky-700">
                 {pullForce} N {mode === 'repte' && challenge.limitMode === 'max-angle' ? '(fixa)' : ''}

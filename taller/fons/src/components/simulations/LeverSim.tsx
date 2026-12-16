@@ -25,7 +25,7 @@ function detectLeverClass(xF: number, xR: number, xP: number): {
     return {
       leverClass: null,
       name: 'Elements superposats',
-      rule: 'Separa F, R i P al llarg de la barra per formar una palanca vàlida.',
+      rule: 'Separa el fulcre, R i F al llarg de la barra per formar una palanca vàlida.',
     };
   }
   const fBetween = (xF > xR && xF < xP) || (xF > xP && xF < xR);
@@ -33,7 +33,7 @@ function detectLeverClass(xF: number, xR: number, xP: number): {
     return {
       leverClass: 1,
       name: 'Palanca de 1r gènere',
-      rule: 'El fulcre (F) és entre la resistència (R) i la potència (P).',
+      rule: 'El fulcre és entre la resistència (R) i la força aplicada (F).',
     };
   }
   const rBetween = (xR > xF && xR < xP) || (xR > xP && xR < xF);
@@ -41,13 +41,13 @@ function detectLeverClass(xF: number, xR: number, xP: number): {
     return {
       leverClass: 2,
       name: 'Palanca de 2n gènere',
-      rule: 'La resistència (R) és entre el fulcre (F) i la potència (P). Sempre té AM > 1.',
+      rule: 'La resistència (R) és entre el fulcre i la força aplicada (F). Sempre té AM > 1.',
     };
   }
   return {
     leverClass: 3,
     name: 'Palanca de 3r gènere',
-    rule: 'La potència (P) és entre el fulcre (F) i la resistència (R). Sempre té AM < 1.',
+    rule: 'La força aplicada (F) és entre el fulcre i la resistència (R). Sempre té AM < 1.',
   };
 }
 
@@ -176,7 +176,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
 
     if (classInfo.leverClass === null) {
       soundFX.playError();
-      setFeedbackMessage('Separa F, R i P al llarg de la barra per formar una palanca.');
+      setFeedbackMessage('Separa el fulcre, R i F al llarg de la barra per formar una palanca.');
       return;
     }
 
@@ -190,7 +190,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
 
     if (!opposingTorques) {
       soundFX.playError();
-      setFeedbackMessage('P i R fan girar la palanca en el mateix sentit! Canvia el sentit de la potència.');
+      setFeedbackMessage('F i R fan girar la palanca en el mateix sentit! Canvia el sentit de la força.');
       return;
     }
 
@@ -210,14 +210,14 @@ export const LeverSim: React.FC<LeverSimProps> = ({
       if (magP < magR * 0.97) {
         soundFX.playError();
         setFeedbackMessage(
-          `Encara no pot vèncer la càrrega! El moment de P (${magP.toFixed(0)} N·m) és menor que el de R (${magR.toFixed(0)} N·m).`
+          `Encara no pot vèncer la càrrega! El moment de F (${magP.toFixed(0)} N·m) és menor que el de R (${magR.toFixed(0)} N·m).`
         );
         return;
       }
       if (magP > magR * (1 + tol)) {
         soundFX.playError();
         setFeedbackMessage(
-          `Aixeca la càrrega, però ${effortForce} N és massa força! Redueix P per trobar el valor límit mínim exacte.`
+          `Aixeca la càrrega, però ${effortForce} N és massa força! Redueix F per trobar el valor límit mínim exacte.`
         );
         return;
       }
@@ -229,8 +229,8 @@ export const LeverSim: React.FC<LeverSimProps> = ({
         soundFX.playError();
         setFeedbackMessage(
           magP < magR
-            ? `Falta força o braç de potència: τP (${magP.toFixed(0)} N·m) < τR (${magR.toFixed(0)} N·m).`
-            : `Massa força! Redueix P o ajusta els braços fins equilibrar τP (${magP.toFixed(0)} N·m) amb τR (${magR.toFixed(0)} N·m).`
+            ? `Falta força o distància dF: Moment de F (${magP.toFixed(0)} N·m) < moment de R (${magR.toFixed(0)} N·m).`
+            : `Massa força! Redueix F o ajusta els braços fins equilibrar Moment de F (${magP.toFixed(0)} N·m) amb moment de R (${magR.toFixed(0)} N·m).`
         );
         return;
       }
@@ -389,7 +389,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '600 13px "IBM Plex Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('F', pivotX, groundY - 12);
+      ctx.fillText('Fulcre', pivotX, groundY - 12);
 
       ctx.save();
       ctx.translate(pivotX, pivotY);
@@ -406,23 +406,6 @@ export const LeverSim: React.FC<LeverSimProps> = ({
       ctx.roundRect(leftPx, -10, beamPxLen, 20, 4);
       ctx.fill();
       ctx.stroke();
-
-      ctx.fillStyle = '#CBD5E1';
-      ctx.font = '500 10px "IBM Plex Mono", monospace';
-      ctx.textAlign = 'center';
-      for (let m = 0; m <= BEAM_LENGTH_M + 0.001; m += 0.5) {
-        const tx = leftPx + m * pxPerM;
-        const isWhole = Math.abs(m - Math.round(m)) < 0.01;
-        ctx.strokeStyle = isWhole ? '#F8FAFC' : '#94A3B8';
-        ctx.lineWidth = isWhole ? 1.5 : 1;
-        ctx.beginPath();
-        ctx.moveTo(tx, -10);
-        ctx.lineTo(tx, isWhole ? 0 : -4);
-        ctx.stroke();
-        if (isWhole) {
-          ctx.fillText(`${m}m`, tx, 7);
-        }
-      }
 
       ctx.fillStyle = '#F8FAFC';
       ctx.strokeStyle = '#0F172A';
@@ -450,8 +433,8 @@ export const LeverSim: React.FC<LeverSimProps> = ({
         ctx.fillText(label, dx / 2, yOffset - 5);
       };
 
-      drawArmLine(s.xR, '#D97706', `bR = ${Math.abs(s.xR - s.xF).toFixed(1)} m`, 32);
-      drawArmLine(s.xP, '#ad490b', `bP = ${Math.abs(s.xP - s.xF).toFixed(1)} m`, 50);
+      drawArmLine(s.xR, '#D97706', 'dR', 32);
+      drawArmLine(s.xP, '#ad490b', 'dF', 50);
 
       const rPx = (s.xR - s.xF) * pxPerM;
       const crateSize = Math.min(54, Math.max(32, 26 + s.resistanceForce / 22));
@@ -467,8 +450,6 @@ export const LeverSim: React.FC<LeverSimProps> = ({
       ctx.font = '700 12px "IBM Plex Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText('R', rPx, -10 - crateSize / 2 - 2);
-      ctx.font = '600 11px "IBM Plex Mono", monospace';
-      ctx.fillText(`${s.resistanceForce}N`, rPx, -10 - crateSize / 2 + 13);
 
       const rArrowLen = Math.min(56, Math.max(24, s.resistanceForce / 10));
       drawForceArrow(ctx, rPx, -10 - crateSize - 4, rPx, -10 - crateSize - 4 - rArrowLen, '#D97706', true);
@@ -489,13 +470,13 @@ export const LeverSim: React.FC<LeverSimProps> = ({
         ctx.fillStyle = '#913c08';
         ctx.font = '700 12px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`P = ${s.effortForce} N ↓`, pPx, -24 - pArrowLen);
+        ctx.fillText('F ↓', pPx, -24 - pArrowLen);
       } else {
         drawForceArrow(ctx, pPx, -14, pPx, -18 - pArrowLen, '#ad490b', false);
         ctx.fillStyle = '#913c08';
         ctx.font = '700 12px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`P = ${s.effortForce} N ↑`, pPx, -24 - pArrowLen);
+        ctx.fillText('F ↑', pPx, -24 - pArrowLen);
       }
 
       ctx.restore();
@@ -503,7 +484,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
       ctx.fillStyle = '#475569';
       ctx.font = '500 11px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('Arrossega F (fulcre), R (càrrega) o P (potència) directament sobre la barra', 16, 22);
+      ctx.fillText('Arrossega el fulcre, R o F', 16, 22);
 
       const isBalancedNow =
         Math.abs(netTauLabel(s.xF, s.xR, s.xP, s.resistanceForce, s.effortForce, s.effortDir)) <
@@ -518,7 +499,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
       ctx.font = '600 12px "IBM Plex Mono", monospace';
       ctx.fillStyle = isBalancedNow ? '#059669' : '#475569';
       ctx.fillText(
-        isBalancedNow ? '● EQUILIBRI ASSOLIT' : `ANGLE: ${((phys.theta * 180) / Math.PI).toFixed(1)}°`,
+        isBalancedNow ? '● EQUILIBRI ASSOLIT' : 'PALANCA EN MOVIMENT',
         W - 16,
         22
       );
@@ -599,13 +580,12 @@ export const LeverSim: React.FC<LeverSimProps> = ({
           title={challenge.title}
           description={challenge.description}
           hint={challenge.hint}
-          attempts={attempts}
           result={progress[challenge.id]}
           isSolvedNow={solvedNow}
           earnedStarsNow={earnedStarsNow}
           statusMessage={
             challenge.kind === 'limit'
-              ? 'Troba la potència límit mínima'
+              ? 'Troba la força aplicada límit mínima'
               : `Força màx.: ${challenge.maxEffortForce} N`
           }
           feedbackMessage={feedbackMessage}
@@ -656,13 +636,13 @@ export const LeverSim: React.FC<LeverSimProps> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-slate-200 bg-slate-50 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
             <div className="p-3.5">
-              <div className="text-xs text-slate-500">Moment Resistència (R·bR)</div>
+              <div className="text-xs text-slate-500">Moment de la resistència (R · dR)</div>
               <div className="font-mono text-base font-semibold text-amber-700 mt-0.5">
                 {(resistanceForce * bR).toFixed(0)} N·m
               </div>
             </div>
             <div className="p-3.5">
-              <div className="text-xs text-slate-500">Moment Potència (P·bP)</div>
+              <div className="text-xs text-slate-500">Moment de la força (F · dF)</div>
               <div className="font-mono text-base font-semibold text-sky-700 mt-0.5">
                 {(effortForce * bP).toFixed(0)} N·m
               </div>
@@ -675,14 +655,14 @@ export const LeverSim: React.FC<LeverSimProps> = ({
             </div>
             <div className="p-3.5">
               <div className="text-xs text-slate-500">
-                {mode === 'laboratori' ? 'Potència d’equilibri' : 'Relació de braços (bP / bR)'}
+                {mode === 'laboratori' ? 'Força d’equilibri' : 'Distàncies des del fulcre'}
               </div>
               <div className="font-mono text-base font-semibold text-slate-900 mt-0.5">
                 {mode === 'laboratori'
                   ? Number.isFinite(requiredPForBalance)
                     ? `${requiredPForBalance.toFixed(0)} N`
                     : '—'
-                  : `${bP.toFixed(1)} m / ${bR.toFixed(1)} m`}
+                  : `dR = ${bR.toFixed(1)} m · dF = ${bP.toFixed(1)} m`}
               </div>
             </div>
           </div>
@@ -695,7 +675,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
               Controls de la palanca
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Ajusta les distàncies i la força aplicada per comprovar la llei: P · bP = R · bR
+              Ajusta les distàncies i la força aplicada per comprovar la llei: F · dF = R · dR
             </p>
           </div>
 
@@ -703,7 +683,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
             <div className="flex items-start gap-2.5 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" aria-hidden="true" />
               <span>
-                P i R fan girar la barra en el mateix sentit. Canvia la direcció de P!
+                F i R fan girar la barra en el mateix sentit. Canvia la direcció de F!
               </span>
             </div>
           )}
@@ -712,7 +692,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
               <label htmlFor="lever-effort-force" className="font-medium text-slate-700">
-                Potència aplicada (P)
+                Força aplicada (F)
               </label>
               <span className="font-mono font-semibold text-sky-700">{effortForce} N</span>
             </div>
@@ -753,7 +733,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
           {/* Direction toggle */}
           <div className="space-y-1.5">
             <span className="block text-xs font-medium text-slate-700">
-              Sentit de la força (P)
+              Sentit de la força (F)
             </span>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -818,7 +798,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
           <div className="pt-2 border-t border-slate-100 space-y-3">
             <div className="space-y-1">
               <div className="flex justify-between text-xs">
-                <label htmlFor="pos-f" className="text-slate-600">Posició fulcre (F)</label>
+                <label htmlFor="pos-f" className="text-slate-600">Posició fulcre</label>
                 <span className="font-mono text-slate-900">{xF.toFixed(1)} m</span>
               </div>
               <input
@@ -854,7 +834,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
 
             <div className="space-y-1">
               <div className="flex justify-between text-xs">
-                <label htmlFor="pos-p" className="text-slate-600">Posició potència (P)</label>
+                <label htmlFor="pos-p" className="text-slate-600">Posició força aplicada (F)</label>
                 <span className="font-mono text-sky-700">{xP.toFixed(1)} m</span>
               </div>
               <input
@@ -893,11 +873,11 @@ function netTauLabel(
   xR: number,
   xP: number,
   R: number,
-  P: number,
+  F: number,
   dir: 'down' | 'up'
 ): number {
   const tR = (xR - xF) * R;
-  const tP = (xP - xF) * P * (dir === 'down' ? 1 : -1);
+  const tP = (xP - xF) * F * (dir === 'down' ? 1 : -1);
   return tR + tP;
 }
 
