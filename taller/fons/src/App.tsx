@@ -312,7 +312,7 @@ export default function App() {
             onCompleteChallenge={handleCompleteChallenge}
           />
         )}
-      <ChallengeRegister key={activeTab} entries={entries[activeTab]} />
+      <ChallengeRegister key={activeTab} title={currentInfo.heading} entries={entries[activeTab]} />
       </main>
 
       <footer className="border-t border-slate-200 bg-white mt-8">

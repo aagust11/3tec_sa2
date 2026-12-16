@@ -6,6 +6,8 @@ export interface RegisterEntry {
   id: string;
   title: string;
   description: string;
+  resistanceForce?: number;
+  loadForce?: number;
 }
 
 const escape = (value: string) => value.replace(/[&<>"']/g, char =>
@@ -17,19 +19,33 @@ const date = (value: string) => new Date(value).toLocaleString('ca-ES');
 const status = (evidence: ReturnType<typeof readEvidence>) =>
   !evidence ? 'No comprovat' : evidence.completed ? 'Superat' : 'No superat';
 
-function exportCode(entry: RegisterEntry, level: number) {
+function isEarlierVariant(entry: RegisterEntry, evidence: ReturnType<typeof readEvidence>) {
+  const currentLoad = entry.resistanceForce ?? entry.loadForce;
+  return currentLoad !== undefined && evidence?.values['Càrrega (N)'] !== undefined &&
+    evidence.values['Càrrega (N)'] !== currentLoad;
+}
+
+function result(entry: RegisterEntry, evidence: ReturnType<typeof readEvidence>) {
+  return isEarlierVariant(entry,evidence) ? 'No comprovat amb aquests valors' : status(evidence);
+}
+
+function exportCode(title: string, entries: RegisterEntry[]) {
+  const rows = entries.map((entry,i)=>{
   const evidence = readEvidence(entry.id);
   const statement = emphasized(entry.description).map((part,i)=>i%2?`<strong>${escape(part)}</strong>`:escape(part)).join('');
   const data = evidence ? `<p>${date(evidence.date)}</p><dl>${Object.entries(evidence.values).map(([label,value])=>
     `<dt>${escape(label)}</dt><dd>${escape(display(value))}</dd>`).join('')}</dl>${evidence.image ? `<img alt="Captura de la comprovació" src="${escape(evidence.image)}">` : ''}` :
     '<p>Encara no hi ha cap comprovació registrada.</p>';
-  return `<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(entry.title)}</title>
+  const previous = isEarlierVariant(entry,evidence) ? `<p>Comprovació amb una càrrega anterior · ${status(evidence)}</p>` : '';
+  return `<tr><th scope="row">${i+1}</th><td><strong>${escape(entry.title)}</strong><p>${statement}</p></td><td>${result(entry,evidence)}
+    <details><summary>Dades de l’última comprovació</summary>${previous}${data}</details></td></tr>`;
+  }).join('');
+  return `<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title>
     <style>body{font:1rem/1.55 system-ui;margin:1rem;color:#282727}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:.65rem;border-bottom:1px solid #e8dfd8}th{background:#fff1e5}td:first-child{width:4rem}details{margin-top:1rem;border:1px solid #e8dfd8;border-radius:8px;padding:.7rem}summary{cursor:pointer;color:#923c07;font-weight:700}dt{font-weight:600}dd{margin:0 0 .4rem}img{display:block;width:100%;max-width:760px;height:auto}</style></head>
-    <body><table><thead><tr><th>Nivell</th><th>Enunciat</th><th>Resultat</th></tr></thead><tbody><tr><td>${level}</td><td><strong>${escape(entry.title)}</strong><p>${statement}</p></td><td>${status(evidence)}</td></tr></tbody></table>
-    <details><summary>Dades de l’última comprovació</summary>${data}</details></body></html>`;
+    <body><h1>${escape(title)}</h1><table><thead><tr><th scope="col">Nivell</th><th scope="col">Enunciat</th><th scope="col">Resultat</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
 }
 
-export function ChallengeRegister({entries}: {entries: RegisterEntry[]}) {
+export function ChallengeRegister({title,entries}: {title:string; entries:RegisterEntry[]}) {
   const [, refresh] = useState(0);
   const [message,setMessage] = useState('');
   const [manual,setManual] = useState('');
@@ -42,21 +58,22 @@ export function ChallengeRegister({entries}: {entries: RegisterEntry[]}) {
       window.removeEventListener('storage',update);
     };
   }, []);
-  const copy = async (entry: RegisterEntry, level: number) => {
-    const code = exportCode(entry,level);
+  const copy = async () => {
+    const code = exportCode(title,entries);
     setManual('');
     try {
       await navigator.clipboard.writeText(code);
-      setMessage(`Codi de «${entry.title}» copiat. A Google Sites, obre Insereix → Insereix contingut → Codi d’inserció.`);
+      setMessage(`Codi de «${title}» copiat. A Google Sites, obre Insereix → Insereix contingut → Codi d’inserció.`);
     } catch {
       setManual(code);
-      setMessage(`Selecciona i copia el codi de «${entry.title}».`);
+      setMessage(`Selecciona i copia el codi de «${title}».`);
     }
   };
 
   return <section className="challenge-register" id="registre">
     <h2>Registre de reptes</h2>
-    <p>Es desa l’última comprovació de cada repte en aquest navegador. Cada fila es pot copiar per separat a Google Sites.</p>
+    <p>Es desa l’última comprovació de cada repte en aquest navegador. El botó copia tots els nivells d’aquest joc a Google Sites.</p>
+    <button type="button" className="register-copy" onClick={copy}>Copia per a Google Sites</button>
     {hasStorageError() && <p role="alert">No s’ha pogut desar la comprovació. Revisa l’espai disponible al navegador.</p>}
     <div className="register-scroll"><table>
       <thead><tr><th scope="col">Nivell</th><th scope="col">Enunciat</th><th scope="col">Resultat</th></tr></thead>
@@ -65,13 +82,13 @@ export function ChallengeRegister({entries}: {entries: RegisterEntry[]}) {
         return <tr key={entry.id}>
           <th scope="row">{i+1}</th>
           <td><strong>{entry.title}</strong><p>{emphasized(entry.description).map((part,j)=>j%2?<strong key={j}>{part}</strong>:part)}</p></td>
-          <td><span className={evidence?.completed ? 'register-passed' : undefined}>{status(evidence)}</span>
+          <td><span className={evidence?.completed && !isEarlierVariant(entry,evidence) ? 'register-passed' : undefined}>{result(entry,evidence)}</span>
             {evidence && <details><summary>Dades de l’última comprovació</summary>
+              {isEarlierVariant(entry,evidence) && <p>Comprovació amb una càrrega anterior · {status(evidence)}</p>}
               <p>{date(evidence.date)}</p><dl>{Object.entries(evidence.values).map(([label,value])=>
                 <div key={label}><dt>{label}</dt><dd>{display(value)}</dd></div>)}</dl>
               {evidence.image && <img alt="Captura de la comprovació" loading="lazy" src={evidence.image}/>}
             </details>}
-            <button type="button" className="register-copy" onClick={()=>copy(entry,i+1)} aria-label={`Copia per a Google Sites · ${entry.title}`}>Copia per a Google Sites</button>
           </td>
         </tr>;
       })}</tbody>

@@ -132,7 +132,10 @@ export const LEVER_CHALLENGES: LeverChallenge[] = vary<LeverChallenge>([
       twoStarsMaxEffort: 88,
     },
   },
-], 'resistanceForce', 5, 'Compara els moments de les dues forces respecte del fulcre. Si el repte té un màxim, comprova també el límit de força.');
+], 'resistanceForce', {
+  // Steps preserve an exact 5 N force setting with arm ratios 2, 4, 1/2, 5, 4 and 6.
+  'lever-1':10, 'lever-2':20, 'lever-3':10, 'lever-4':25, 'lever-5':20, 'lever-6':30,
+}, 'Compara els moments de les dues forces respecte del fulcre. Si el repte té un màxim, comprova també el límit de força.');
 
 export const INCLINED_CHALLENGES: InclinedChallenge[] = vary<InclinedChallenge>([
   {
@@ -324,7 +327,10 @@ export const PULLEY_CHALLENGES: PulleyChallenge[] = vary<PulleyChallenge>([
     initialAppliedForce: 100,
     limitToleranceN: 12,
   },
-], 'loadForce', 5, 'Divideix el pes de la càrrega per l’avantatge mecànic del muntatge per estimar la força mínima.');
+], 'loadForce', {
+  // Keep the theoretical threshold on the 5 N grid for the intended pulley system.
+  'pulley-1':5, 'pulley-2':10, 'pulley-3':20, 'pulley-4':30, 'pulley-5':40, 'pulley-6':20,
+}, 'Divideix el pes de la càrrega per l’avantatge mecànic del muntatge per estimar la força mínima.');
 
 export const WINCH_CHALLENGES: WinchChallenge[] = vary<WinchChallenge>([
   {
@@ -426,7 +432,10 @@ export const WINCH_CHALLENGES: WinchChallenge[] = vary<WinchChallenge>([
       twoStarsMaxEffort: 112,
     },
   },
-], 'loadForce', 5, 'Compara el moment aplicat a la maneta i el moment resistent al tambor. Fes servir la mateixa unitat per als dos radis.');
+], 'loadForce', {
+  // Winch 2 uses 45/15, and winch 4 uses a 14 cm drum with a 120 N reference force.
+  'winch-1':20, 'winch-2':15, 'winch-3':25, 'winch-4':60, 'winch-5':30,
+}, 'Compara el moment aplicat a la maneta i el moment resistent al tambor. Fes servir la mateixa unitat per als dos radis.');
 
 export const LEVER_OBJECTS: LeverObjectItem[] = [
   {
