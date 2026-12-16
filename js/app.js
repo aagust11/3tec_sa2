@@ -425,7 +425,50 @@ function notebook() {
     (entries.length ? entries.map(([title,value]) => `<section class="notebook-entry"><h2>${title}</h2><pre>${formatControlText(value)}</pre></section>`).join('') : '<p class="empty">Les evidències apareixeran aquí quan completis les primeres proves o escriguis una reflexió.</p>');
 }
 
-const pages = {inici:home,previ:previous,sessions:sessionPage,aprendre:learn,
+const challengeGames = {
+  palanques:'Palanques i equilibri',
+  generes:'Gèneres de palanca',
+  'pla-inclinat':'Pla inclinat',
+  politges:'Politges i polispasts',
+  torn:'Torn amb maneta',
+};
+
+function challengesPage(id) {
+  const links = Object.entries(challengeGames).map(([key,title]) =>
+    `<a class="btn ${key === id ? '' : 'secondary'}" href="#reptes/${key}"${key === id ? ' aria-current="page"' : ''}>${title}</a>`).join('');
+  return head('Taller de màquines simples',challengeGames[id] || 'Reptes','Tria un joc i comprova les teves solucions. El registre de cada joc conserva l’última comprovació de cada repte.') +
+    `<nav class="lab-tabs" aria-label="Jocs de reptes">${links}</nav>` +
+    (Object.hasOwn(challengeGames,id) ? `<iframe id="challenge-frame" title="${challengeGames[id]}" src="taller/index.html?integrat=1&amp;joc=${id}" allow="clipboard-write"></iframe>` : '');
+}
+
+window.addEventListener('message', event => {
+  const frame = document.querySelector('#challenge-frame');
+  if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow) return;
+  const message = event.data;
+  if (message?.type === 'sa2-reptes-height' && Number.isFinite(message.height)) {
+    frame.style.height = Math.min(150000,Math.max(240,message.height))+'px';
+  }
+  if (message?.type === 'sa2-reptes-route' && Object.hasOwn(challengeGames,message.tab)) {
+    location.hash = 'reptes/' + message.tab;
+  }
+});
+
+const fontKey = 'sa2-mida-lletra';
+const fontControl = document.querySelector('#font-size-setting');
+try { fontControl.value = localStorage.getItem(fontKey) || '0'; } catch {}
+function applyFontSize() {
+  const steps = Number(fontControl.value) || 0;
+  document.documentElement.style.fontSize = `${100 + steps * 10}%`;
+  document.documentElement.style.setProperty('--font-scale',String(1 + steps * .1));
+}
+fontControl.addEventListener('change', () => {
+  applyFontSize();
+  try { localStorage.setItem(fontKey,fontControl.value); }
+  catch { document.querySelector('#storage-warning').hidden = false; }
+});
+applyFontSize();
+
+const pages = {reptes:challengesPage,inici:home,previ:previous,sessions:sessionPage,aprendre:learn,
   laboratori: () => head('Experimentació','Laboratoris','Canvia una variable, registra les proves i justifica què has observat.')+cards(),
   entrena:trainerPage,formules:formulas,formulari:formulaReference,compostes:compoundPage,individual,repte:challenge,quadern:notebook};
 
@@ -474,7 +517,7 @@ function render() {
     if (link.dataset.nav === active) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
-  main.innerHTML = lab ? labPage(lab) : lesson ? lessonPage(lesson) : pages[page]();
+  main.innerHTML = lab ? labPage(lab) : lesson ? lessonPage(lesson) : pages[page](id);
   if (lab) bindLab(lab);
   if (page === "entrena") bindTrainer();
   addSitesExport(lab, page);
@@ -560,3 +603,4 @@ window.addEventListener('hashchange', () => {
 });
 const mountSitesExport = installSitesExport(main,state,save);
 render();
+
