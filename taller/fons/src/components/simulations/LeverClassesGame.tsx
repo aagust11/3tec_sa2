@@ -522,7 +522,7 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
 
           {/* 3-slot schematic bar */}
           <div className="bg-[#F8FAFC] border border-slate-200 rounded-xl p-6">
-            <div className="relative flex items-center justify-between gap-4 max-w-xl mx-auto">
+            <div className="builder-slots relative flex items-center justify-between gap-4 max-w-xl mx-auto">
               <div
                 aria-hidden="true"
                 className="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-3 bg-slate-700 rounded"

@@ -97,3 +97,23 @@ input[type="range"].workshop-slider:focus-visible::-webkit-slider-thumb { outlin
 .challenge-register textarea { display:block; width:100%; border:1px solid #bba99d; }
 .register-passed { color:#25623b; font-weight:700; }
 .register-copy { background:#ad490b; color:white; border-radius:.45rem; padding:.38rem .65rem; cursor:pointer; margin-top:.4rem; }
+
+@media (max-width: 640px) {
+  .workshop-top { height:auto; flex-wrap:wrap; gap:.5rem; padding-block:.5rem; }
+  .workshop-top > a { white-space:normal; }
+  #root main .flex.items-center.gap-1 { flex-wrap:wrap; }
+}
+@media (max-width: 400px) {
+  #root main .grid-cols-2, #root main .grid-cols-3 { grid-template-columns:minmax(0,1fr); }
+  #root main .builder-slots { flex-direction:column; }
+  .builder-slots > .absolute { display:none; }
+  #root main .font-mono { overflow-wrap:anywhere; }
+  #root main button { white-space:normal; }
+}
+@media (max-width: 640px) {
+  .workshop-top > a { max-width:100%; min-width:0; }
+}
+@media (max-width: 400px) {
+  #root main .flex.items-center.gap-2 { flex-wrap:wrap; }
+  #root main .flex > button { max-width:100%; min-width:0; }
+}

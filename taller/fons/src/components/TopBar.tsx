@@ -22,7 +22,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 }) => {
   return (
     <header className="bg-white border-b border-slate-200">
-      <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="workshop-top max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         <a
           href="#inici"
           onClick={(e) => {
