@@ -29,6 +29,16 @@ function result(entry: RegisterEntry, evidence: ReturnType<typeof readEvidence>)
   return isEarlierVariant(entry,evidence) ? 'No comprovat amb aquests valors' : status(evidence);
 }
 
+function score(evidence: ReturnType<typeof readEvidence>) {
+  if (!evidence?.completed) return '';
+  const stars = evidence.values.Estrelles;
+  const attempts = evidence.values.Intent;
+  const parts: string[] = [];
+  if (typeof stars === 'number') parts.push(`Puntuació obtinguda: ${stars}/3 ★`);
+  if (typeof attempts === 'number') parts.push(attempts === 1 ? 'Resolt en 1 intent' : `Resolt en ${attempts} intents`);
+  return parts.join(' · ');
+}
+
 function exportCode(title: string, entries: RegisterEntry[]) {
   const rows = entries.map((entry,i)=>{
   const evidence = readEvidence(entry.id);
@@ -36,8 +46,8 @@ function exportCode(title: string, entries: RegisterEntry[]) {
   const data = evidence ? `<p>${date(evidence.date)}</p><dl>${Object.entries(evidence.values).map(([label,value])=>
     `<dt>${escape(label)}</dt><dd>${escape(display(value))}</dd>`).join('')}</dl>${evidence.image ? `<img alt="Captura de la comprovació" src="${escape(evidence.image)}">` : ''}` :
     '<p>Encara no hi ha cap comprovació registrada.</p>';
-  const previous = isEarlierVariant(entry,evidence) ? `<p>Comprovació amb una càrrega anterior · ${status(evidence)}</p>` : '';
-  return `<tr><th scope="row">${i+1}</th><td><strong>${escape(entry.title)}</strong><p>${statement}</p></td><td>${result(entry,evidence)}
+  const previous = isEarlierVariant(entry,evidence) ? `<p>Comprovació amb una càrrega anterior · ${status(evidence)}${score(evidence) ? ' · '+score(evidence) : ''}</p>` : '';
+  return `<tr><th scope="row">${i+1}</th><td><strong>${escape(entry.title)}</strong><p>${statement}</p></td><td>${result(entry,evidence)}${!previous && score(evidence) ? `<p>${score(evidence)}</p>` : ''}
     <details><summary>Dades de l’última comprovació</summary>${previous}${data}</details></td></tr>`;
   }).join('');
   return `<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title>
@@ -83,8 +93,9 @@ export function ChallengeRegister({title,entries}: {title:string; entries:Regist
           <th scope="row">{i+1}</th>
           <td><strong>{entry.title}</strong><p>{emphasized(entry.description).map((part,j)=>j%2?<strong key={j}>{part}</strong>:part)}</p></td>
           <td><span className={evidence?.completed && !isEarlierVariant(entry,evidence) ? 'register-passed' : undefined}>{result(entry,evidence)}</span>
+            {!isEarlierVariant(entry,evidence) && score(evidence) && <p>{score(evidence)}</p>}
             {evidence && <details><summary>Dades de l’última comprovació</summary>
-              {isEarlierVariant(entry,evidence) && <p>Comprovació amb una càrrega anterior · {status(evidence)}</p>}
+              {isEarlierVariant(entry,evidence) && <p>Comprovació amb una càrrega anterior · {status(evidence)}{score(evidence) && ` · ${score(evidence)}`}</p>}
               <p>{date(evidence.date)}</p><dl>{Object.entries(evidence.values).map(([label,value])=>
                 <div key={label}><dt>{label}</dt><dd>{display(value)}</dd></div>)}</dl>
               {evidence.image && <img alt="Captura de la comprovació" loading="lazy" src={evidence.image}/>}

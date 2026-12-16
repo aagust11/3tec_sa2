@@ -12,6 +12,13 @@ export function readEvidence(id: string): Evidence | undefined {
   catch { return undefined; }
 }
 
+export function savedAttempts(id: string, fallback = 0, expected?: [string,number]) {
+  const values = readEvidence(id)?.values;
+  if (expected && values?.[expected[0]] != null && values[expected[0]] !== expected[1]) return 0;
+  const attempts = values?.Intent;
+  return typeof attempts === 'number' && Number.isInteger(attempts) && attempts >= 0 ? attempts : fallback;
+}
+
 let storageError = false;
 export function hasStorageError() { return storageError; }
 

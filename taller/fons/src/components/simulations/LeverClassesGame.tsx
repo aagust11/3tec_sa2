@@ -1,4 +1,4 @@
-import { builderSnapshot, recordEvidence } from '../../utils/evidence';
+import { builderSnapshot, recordEvidence, savedAttempts } from '../../utils/evidence';
 import React, { useMemo, useState } from 'react';
 import { CheckCircle2, Play, RotateCcw, Sparkles, XCircle } from 'lucide-react';
 import { LEVER_OBJECTS, BUILDER_PROMPTS } from '../../data/challenges';
@@ -83,13 +83,16 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
   const handleVerifyExplorer = () => {
     const spotsOk = assignedHotspots.F === 'F' && assignedHotspots.R === 'R' && assignedHotspots.P === 'P';
     const classOk = guessedClass === selectedObj.leverClass;
-    recordEvidence(`genere-${selectedObj.id}`, spotsOk && classOk, {
+    const id = `genere-${selectedObj.id}`;
+    const nextAttempts = (objAttempts[selectedObj.id] ?? savedAttempts(id,progress[id]?.attempts)) + 1;
+    const stars = nextAttempts === 1 ? 3 : nextAttempts === 2 ? 2 : 1;
+    recordEvidence(id, spotsOk && classOk, {
+      Intent:nextAttempts, ...(spotsOk && classOk ? {Estrelles:stars} : {}),
       Objecte:selectedObj.name, 'Punt del fulcre':assignedHotspots.F ?? null,
       'Punt de la resistència':assignedHotspots.R ?? null, 'Punt de la força':assignedHotspots.P ?? null,
       'Gènere triat':guessedClass, 'Identificació dels punts correcta':spotsOk,
       'Gènere correcte':classOk,
     }, document.querySelector<SVGSVGElement>('svg[data-lever-object]'));
-    const nextAttempts = (objAttempts[selectedObj.id] ?? 0) + 1;
     setObjAttempts((prev) => ({ ...prev, [selectedObj.id]: nextAttempts }));
 
     const allPlaced =
@@ -107,7 +110,6 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
       setVerifiedState('correct');
       setAnimateAction(true);
       setTimeout(() => setAnimateAction(false), 900);
-      const stars: 1 | 2 | 3 = nextAttempts === 1 ? 3 : nextAttempts <= 2 ? 2 : 1;
       onCompleteItem(`genere-${selectedObj.id}`, {
         completed: true,
         stars,
@@ -146,28 +148,23 @@ export const LeverClassesGame: React.FC<LeverClassesGameProps> = ({
 
   const checkBuilder = () => {
     const expected = (['F','R','P'] as const)[currentBuilder.targetClass-1];
-    recordEvidence(`builder-${builderRound % builderPrompts.length}`, slots.every(Boolean) && slots[1] === expected, {
-      Esquerra:slots[0], Centre:slots[1], Dreta:slots[2],
+    const id = `builder-${builderRound % builderPrompts.length}`;
+    const attempts = savedAttempts(id,progress[id]?.attempts) + 1;
+    const ok = slots.every(Boolean) && slots[1] === expected;
+    recordEvidence(id, ok, {
+      Esquerra:slots[0], Centre:slots[1], Dreta:slots[2], Intent:attempts,
+      ...(ok ? {Estrelles:3} : {}),
     }, builderSnapshot(slots));
-    if (slots.some((s) => s === null)) {
-      soundFX.playError();
-      setBuilderFeedback('wrong');
-      return;
-    }
-    const middle = slots[1];
-    const ok =
-      (currentBuilder.targetClass === 1 && middle === 'F') ||
-      (currentBuilder.targetClass === 2 && middle === 'R') ||
-      (currentBuilder.targetClass === 3 && middle === 'P');
 
     if (ok) {
       soundFX.playSuccess();
       setBuilderFeedback('correct');
       const nextStreak = streak + 1;
       setStreak(nextStreak);
-      onCompleteItem(`builder-${builderRound % builderPrompts.length}`, {
+      onCompleteItem(id, {
         completed: true,
         stars: 3,
+        attempts,
       });
     } else {
       soundFX.playError();

@@ -1,4 +1,4 @@
-import { recordEvidence } from '../../utils/evidence';
+import { recordEvidence, savedAttempts } from '../../utils/evidence';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Play, RotateCcw } from 'lucide-react';
 import { INCLINED_CHALLENGES } from '../../data/challenges';
@@ -67,7 +67,7 @@ export const InclinedPlaneSim: React.FC<InclinedPlaneSimProps> = ({
       setMaterial(challenge.initialMaterial);
       setAngleDeg(challenge.initialAngleDeg);
       setPullForce(challenge.initialPullForce);
-      setAttempts(progress[challenge.id]?.attempts ?? 0);
+      setAttempts(savedAttempts(challenge.id, progress[challenge.id]?.attempts ?? 0, ['Massa (kg)',challenge.massKg]));
     } else {
       setMassKg(40);
       setTargetHeight(2.0);

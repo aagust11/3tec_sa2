@@ -1,4 +1,4 @@
-import { recordEvidence } from '../../utils/evidence';
+import { recordEvidence, savedAttempts } from '../../utils/evidence';
 import React, { useEffect, useRef, useState } from 'react';
 import { Lock, RotateCw, RotateCcw, Unlock } from 'lucide-react';
 import { WINCH_CHALLENGES } from '../../data/challenges';
@@ -65,7 +65,7 @@ export const WinchSim: React.FC<WinchSimProps> = ({
       setLoadForce(challenge.loadForce);
       setTargetHeight(challenge.targetHeight);
       setRatchetEnabled(!challenge.requireRatchet);
-      setAttempts(progress[challenge.id]?.attempts ?? 0);
+      setAttempts(savedAttempts(challenge.id, progress[challenge.id]?.attempts ?? 0, ['Càrrega (N)',challenge.loadForce]));
     } else {
       setDrumRadiusCm(15);
       setCrankRadiusCm(45);

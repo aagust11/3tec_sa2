@@ -1,4 +1,4 @@
-import { recordEvidence } from '../../utils/evidence';
+import { recordEvidence, savedAttempts } from '../../utils/evidence';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { LEVER_CHALLENGES } from '../../data/challenges';
@@ -95,7 +95,7 @@ export const LeverSim: React.FC<LeverSimProps> = ({
       setResistanceForce(challenge.resistanceForce);
       setEffortForce(challenge.initialEffortForce);
       setEffortDir(challenge.initialEffortDirection);
-      setAttempts(progress[challenge.id]?.attempts ?? 0);
+      setAttempts(savedAttempts(challenge.id, progress[challenge.id]?.attempts ?? 0, ['Càrrega (N)',challenge.resistanceForce]));
     } else {
       setXF(3.0);
       setXR(1.5);

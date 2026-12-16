@@ -1,4 +1,4 @@
-import { recordEvidence } from '../../utils/evidence';
+import { recordEvidence, savedAttempts } from '../../utils/evidence';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, RotateCcw } from 'lucide-react';
 import { PULLEY_CHALLENGES } from '../../data/challenges';
@@ -107,7 +107,7 @@ export const PulleySim: React.FC<PulleySimProps> = ({
       setLoadForce(challenge.loadForce);
       setTargetLiftM(challenge.targetLiftHeight);
       setAppliedForce(challenge.initialAppliedForce);
-      setAttempts(progress[challenge.id]?.attempts ?? 0);
+      setAttempts(savedAttempts(challenge.id, progress[challenge.id]?.attempts ?? 0, ['Càrrega (N)',challenge.loadForce]));
     } else {
       setPulleyMode('factorial-4');
       setLoadForce(400);
